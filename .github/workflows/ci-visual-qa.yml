@@ -1,0 +1,30 @@
+name: Playwright Visual QA
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      quality:
+        description: Graphics tier to capture (low, medium, ultra)
+        required: true
+        default: low
+
+jobs:
+  visual-qa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Build & Run Playwright Visual QA (low tier on CPU CI; SOL runs ultra/medium on RX 9070)
+        run: npm run build && npm run qa:visual:low
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playwright-visual-qa-report
+          path: tools/visual-qa/output/

@@ -1,0 +1,7 @@
+# Session Sign-Off Ledger
+
+Chronological log of all verified agent sessions across `ARI COMPUTER` and `SOL COMPUTER`. Every PR targeting `main` MUST append a row here and include its full Markdown sign-off file in `docs/sessions/`.
+
+| Date | Machine | Branch | Phase | Status | Session Report |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 2026-12-26 | `ARI COMPUTER` | `ari/chore/p0-foundation-and-governance` | Phase 0 (M0) | `COMPLETED` | [2026-12-26_ari_p0-foundation-and-governance_01.md](./2026-12-26_ari_p0-foundation-and-governance_01.md) |

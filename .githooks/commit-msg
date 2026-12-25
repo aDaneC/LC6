@@ -1,0 +1,8 @@
+#!/usr/bin/env sh
+MSG_FILE="$1"
+FIRST_LINE=$(head -n 1 "$MSG_FILE")
+echo "$FIRST_LINE" | grep -Eq '^(feat|fix|asset|world|life|transit|perf|qa|docs|chore|refactor|test)(\([a-z0-9/_-]+\))?: .{5,}' || {
+  echo "[commit-msg] ERROR: Commit message must follow Conventional Commits."
+  echo "Example: feat(ari/world): add 1-36 Dorritt St real address registry"
+  exit 1
+}

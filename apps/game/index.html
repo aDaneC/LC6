@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d131a'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='16' fill='%23f5b95b' font-family='sans-serif' font-weight='700'%3EVI%3C/text%3E%3C/svg%3E" />
+    <title>Project Cove VI — Lane Cove, NSW 2066</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body, #viewport { width: 100%; height: 100%; overflow: hidden; background: #0d131a; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+      #hud {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 20px 24px;
+        color: #f4f7fb;
+      }
+      .hud-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+      .pill {
+        background: rgba(12, 18, 26, 0.72);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 10px;
+        padding: 10px 14px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+      }
+      .title { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: #f5b95b; font-weight: 700; }
+      .address { font-size: 16px; font-weight: 600; margin-top: 2px; }
+      .sub { font-size: 12px; color: rgba(244, 247, 251, 0.76); margin-top: 2px; }
+      .badge { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #8be2b0; }
+    </style>
+  </head>
+  <body>
+    <div id="viewport"></div>
+    <div id="hud">
+      <div class="hud-row">
+        <div class="pill">
+          <div class="title">PROJECT COVE VI • LANE COVE NSW</div>
+          <div class="address" id="hud-address">12 Dorritt Street, Lane Cove NSW 2066</div>
+          <div class="sub" id="hud-landmark">Player Safehouse • Phase 0 PBR Harness</div>
+        </div>
+        <div class="pill" style="text-align: right;">
+          <div class="badge" id="hud-tier">ARI • LOW</div>
+          <div class="sub" id="hud-camera">CAM: CINEMATIC-AUTO (Press C)</div>
+        </div>
+      </div>
+      <div class="hud-row">
+        <div class="pill">
+          <div class="sub" id="hud-status">Loading Blender 5.3.1 PBR asset...</div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

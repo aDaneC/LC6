@@ -1,0 +1,20 @@
+{
+  "name": "@cove-vi/game",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@cove-vi/engine": "*",
+    "@cove-vi/shared": "*",
+    "@cove-vi/world-data": "*"
+  },
+  "devDependencies": {
+    "vite": "^6.3.5"
+  },
+  "scripts": {
+    "dev": "vite --port 5173",
+    "build": "vite build",
+    "preview": "vite preview --port 4173",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  }
+}

@@ -1,0 +1,4 @@
+#!/usr/bin/env sh
+npm run verify:branch || exit 1
+npm run verify:session || exit 1
+npm run verify:code || exit 1

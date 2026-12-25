@@ -1,0 +1,33 @@
+{
+  "name": "cove-vi",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=@cove-vi/game",
+    "dev:ari": "VITE_MACHINE_PROFILE=ari VITE_DEFAULT_QUALITY=low npm run dev --workspace=@cove-vi/game",
+    "dev:sol": "VITE_MACHINE_PROFILE=sol VITE_DEFAULT_QUALITY=ultra npm run dev --workspace=@cove-vi/game",
+    "build": "npm run build --workspace=@cove-vi/shared && npm run build --workspace=@cove-vi/world-data && npm run build --workspace=@cove-vi/engine && npm run build --workspace=@cove-vi/game",
+    "typecheck": "npm run typecheck --workspace=@cove-vi/shared && npm run typecheck --workspace=@cove-vi/world-data && npm run typecheck --workspace=@cove-vi/engine && npm run typecheck --workspace=@cove-vi/game",
+    "test:unit": "vitest run tests/unit",
+    "audit:no-primitives": "node tools/governance/audit-no-primitives.mjs",
+    "verify:branch": "node tools/governance/validate-branch.mjs",
+    "verify:session": "node tools/governance/verify-session-log.mjs",
+    "verify:code": "npm run build && npm run typecheck && npm run audit:no-primitives && npm run test:unit",
+    "verify:all": "npm run verify:code && npm run verify:branch && npm run verify:session",
+    "assets:p0": "blender --background --python tools/blender-scripts/build_p0_sandstone_plinth.py",
+    "qa:visual:low": "COVE_MACHINE=ari COVE_QUALITY=low npx playwright test --config=tools/visual-qa/playwright.config.ts",
+    "qa:visual:medium": "COVE_MACHINE=sol COVE_QUALITY=medium npx playwright test --config=tools/visual-qa/playwright.config.ts",
+    "qa:visual:ultra": "COVE_MACHINE=sol COVE_QUALITY=ultra npx playwright test --config=tools/visual-qa/playwright.config.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.52.0",
+    "@types/node": "^22.15.0",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.2"
+  }
+}

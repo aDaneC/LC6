@@ -1,0 +1,34 @@
+name: PR Quality & Session Sign-Off Gate
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  governance-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Validate machine-tagged branch naming
+        env:
+          COVE_BRANCH_NAME: ${{ github.head_ref }}
+        run: npm run verify:branch
+
+      - name: Verify mandatory agent session sign-off (.md)
+        env:
+          COVE_BASE_REF: origin/${{ github.base_ref }}
+        run: npm run verify:session
+
+      - name: Typecheck, anti-primitive audit, unit tests & build
+        run: npm run verify:code
