@@ -1,14 +1,22 @@
 # Dual-Machine Sync Board (`ARI COMPUTER` <-> `SOL COMPUTER`)
 
-Use this board to coordinate cross-machine contracts without blocking parallel work. Update whenever you publish a new shared interface, request an asset ID, or deliver compiled `.glb` / visual baselines.
+Use this board to coordinate cross-machine contracts without blocking parallel work. Both machines can execute their active tasks simultaneously right now.
 
-## Active Handoffs: `ARI` -> `SOL`
-| ID | Phase | Contract / Asset Needed | Exact Spec / Anchor | Status |
+## Ready Now for `SOL COMPUTER` (RX 9070 — Ultra & Medium)
+| ID | Task | Branch to Create | Exact Spec / Owned Path | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| `SYNC-001` | P0 | RX 9070 Ultra & Medium Playwright baselines for `p0_lane_cove_plinth.glb` | `cam_p0_sandstone_plinth` (`quality=ultra` & `quality=medium`) | `READY FOR SOL` |
-| `SYNC-002` | P1 | Master PBR surface library (Hawkesbury sandstone, asphalt, Federation brick, terracotta, Colorbond) | KTX2 UASTC normal/ORM + ETC1S albedo in `packages/assets/dist/materials/` | `QUEUED` |
+| `SYNC-001` | `SOL-01` | `sol/qa/p0-rx9070-ultra-medium-baselines` | Run `qa:visual:ultra` & `qa:visual:medium` for `p0_lane_cove_plinth.glb`, refine `DORRITT ST` sign blade UVs/typography, lock RX 9070 golden baselines | `READY FOR SOL` |
+| `SYNC-002` | `SOL-02` | `sol/asset/p1-master-pbr-material-library` | Seamless 2K Lane Cove PBR material packs (Hawkesbury sandstone, wet Sydney asphalt, Federation red brick, terracotta roof, Colorbond iron, eucalyptus bark/foliage) in `packages/assets/materials/` | `READY FOR SOL` |
+| `SYNC-003` | `SOL-03` | `sol/feat/p2-webgpu-tsl-lighting-and-rain` | Upgrade `packages/engine/src/renderer/` to `WebGPURenderer` + TSL wet asphalt, triplanar sandstone, Sydney solar sky, CSM/GTAO/SSR/AgX while preserving `quality=low` fast path for `ARI` | `READY FOR SOL` |
+| `SYNC-004` | `SOL-04` | `sol/feat/p2-cinematic-camera-dof-director` | Upgrade `packages/engine/src/camera/CinematicCameraDirector.ts` with telephoto bokeh DoF, low-angle kerbside tracking, wheel-arch rig, crane glides & Photo Mode | `READY FOR SOL` |
 
-## Active Handoffs: `SOL` -> `ARI`
-| ID | Phase | Delivered Asset / Visual Gate | Package Path | Status |
+## Ready Now for `ARI COMPUTER` (Apple A18 Pro — Low Only)
+| ID | Task | Branch to Create | Exact Spec / Owned Path | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| *(none yet — Phase 0 bootstrapping on ARI)* | — | — | — | — |
+| `SYNC-101` | `ARI-01` | `ari/world/p1-dorritt-street-gis-addresses` | ELVIS 1m LiDAR + OSM/G-NAF pipeline -> `packages/world-data/addresses/lane-cove-2066.json` (`1–36 Dorritt St`, Pottery Green, Little St, Village Core), LHD road splines, Busways stops & `docs/world-survey/` dossiers | `READY FOR ARI` |
+| `SYNC-102` | `ARI-02` | `ari/feat/p2-ecs-chunk-streamer-and-rapier` | `bitECS` 60 Hz scheduler, Rapier3D physics world & 128m/256m chunk streamer (`<= 384 MB` VRAM cap on `quality=low`) in `packages/engine/src/{ecs,physics}/` | `QUEUED` |
+
+## Completed Cross-Machine Deliveries
+| ID | Machine | Delivered | Commit / Session |
+| :--- | :--- | :--- | :--- |
+| `SYNC-000` | `ARI COMPUTER` | Phase 0 Monorepo, Dual-Machine Governance, Blender 5.3.1 PBR starter asset (`p0_lane_cove_plinth.glb`), `quality=low` Playwright green | `108aca3` / `2026-12-26_ari_p0-foundation-and-governance_01.md` |

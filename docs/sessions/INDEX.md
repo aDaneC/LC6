@@ -5,3 +5,4 @@ Chronological log of all verified agent sessions across `ARI COMPUTER` and `SOL 
 | Date | Machine | Branch | Phase | Status | Session Report |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | 2026-12-26 | `ARI COMPUTER` | `ari/chore/p0-foundation-and-governance` | Phase 0 (M0) | `COMPLETED` | [2026-12-26_ari_p0-foundation-and-governance_01.md](./2026-12-26_ari_p0-foundation-and-governance_01.md) |
+| 2026-12-26 | `ARI COMPUTER` | `ari/docs/p0-dual-machine-playbooks-and-sync` | Phase 0 (M0) | `COMPLETED` | [2026-12-26_ari_p0-dual-machine-playbooks-and-sync_02.md](./2026-12-26_ari_p0-dual-machine-playbooks-and-sync_02.md) |
