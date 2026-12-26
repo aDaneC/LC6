@@ -36,5 +36,5 @@
 - [ ] `[SOL]` Diverse custom rigged NPC archetypes, interior prop polish, Police Helicopter + volumetric searchlight & Ultra stress-test visual baselines
 
 ## Phase 7 (M7): Peninsula Expansion (Districts B & C), River Ferries & Release Polish
-- [ ] `[ARI]` Lane Cove Interchange, Epping Rd & Tunnel portal, Pacific Hwy, Burns Bay Rd west, Tambourine Bay, Longueville (`Valentia St Wharf`) & live boardable Sydney Ferries (F8)
+- [x] `[ARI]` District B & C GIS/address data (Lane Cove Interchange, Epping Rd & Tunnel portal, Pacific Hwy, Centennial Ave, Burns Bay Rd west, Tambourine Bay Reserve, Longueville `Valentia St Wharf`, Greenwich Wharf, Riverview, Bushland Park trails), water zones (`queryWaterAt`), street races, stunt jumps, Save/Load, unified 60Hz `SandboxGameController` & live interactive HUD
 - [ ] `[SOL]` District B & C hero landmarks, Sydney Ferry & watercraft PBR models, Sydney CBD skyline HLOD & full 12+ checkpoint `v1.0.0` Ultra/Medium visual sign-off

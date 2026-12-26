@@ -44,14 +44,19 @@ function sampleLaneCoveElevation(x, z) {
   const creekBasin = Math.exp(-(creekDx * creekDx + creekDz * creekDz));
   elev -= 18.5 * creekBasin;
 
-  // Western descent toward Burns Bay / Tambourine Bay (x < -160)
+  // Southern descent to Tambourine Bay, Longueville (Valentia St Wharf) & Lane Cove River (0m sea level)
+  if (z > 420) {
+    elev -= Math.min(82, ((z - 420) / 880) * 86);
+  }
+
+  // Western descent toward Burns Bay / Figtree Bridge & Riverview foreshore (x < -140)
   if (x < -140) {
-    elev -= Math.min(35, ((-140 - x) / 360) * 28);
+    elev -= Math.min(82, ((-140 - x) / 920) * 84);
   }
 
   // Subtle sandstone ridge undulation
   elev += Math.sin(x * 0.012) * 1.1 + Math.cos(z * 0.015) * 0.9;
-  return Number(Math.max(2.0, elev).toFixed(2));
+  return Number(Math.max(0.0, elev).toFixed(2));
 }
 
 function buildAddresses() {
@@ -229,6 +234,7 @@ function buildAddresses() {
       streetNumber: '1',
       streetName: 'Epping Road',
       landmarkName: 'Lane Cove Interchange (Busways Stands A & B)',
+      district: 'arterial-corridors',
       lat: -33.8130,
       lng: 151.1696,
       yaw: 180,
@@ -236,6 +242,108 @@ function buildAddresses() {
       enterable: true,
       w: 52,
       d: 18,
+    },
+    // District B — Arterial Corridors
+    {
+      id: 'lc-epping-tunnel-portal',
+      streetNumber: '280',
+      streetName: 'Epping Road',
+      landmarkName: 'Lane Cove Tunnel Portal (M2 Orbital Approach)',
+      district: 'arterial-corridors',
+      lat: -33.8116,
+      lng: 151.1605,
+      yaw: 95,
+      assetId: 'env_hero_lane_cove_tunnel_portal',
+      enterable: true,
+      w: 42,
+      d: 60,
+    },
+    {
+      id: 'lc-pacific-hwy-gore-hill',
+      streetNumber: '520',
+      streetName: 'Pacific Highway',
+      landmarkName: 'Pacific Highway & Gore Hill Freeway Junction',
+      district: 'arterial-corridors',
+      lat: -33.8140,
+      lng: 151.1782,
+      yaw: -40,
+      assetId: 'env_hero_pacific_hwy_interchange',
+      enterable: false,
+      w: 90,
+      d: 90,
+    },
+    // District C — Leafy Peninsula, Bushland & Waterfront
+    {
+      id: 'lc-tambourine-bay-reserve',
+      streetNumber: '1',
+      streetName: 'Tambourine Bay Road',
+      landmarkName: 'Tambourine Bay Reserve & Boat Launch',
+      district: 'peninsula-waterfront',
+      lat: -33.8256,
+      lng: 151.1618,
+      yaw: 160,
+      assetId: 'env_hero_tambourine_bay_reserve',
+      enterable: true,
+      w: 110,
+      d: 85,
+    },
+    {
+      id: 'lc-valentia-wharf',
+      streetNumber: '1',
+      streetName: 'Valentia Street',
+      suburb: 'Longueville',
+      landmarkName: 'Valentia Street Wharf (Sydney Ferries F8)',
+      district: 'peninsula-waterfront',
+      lat: -33.8290,
+      lng: 151.1662,
+      yaw: 180,
+      assetId: 'env_hero_valentia_st_wharf',
+      enterable: true,
+      w: 38,
+      d: 26,
+    },
+    {
+      id: 'lc-burns-bay-reserve',
+      streetNumber: '1',
+      streetName: 'Kooyong Road',
+      landmarkName: 'Burns Bay Reserve & Figtree Bridge Foreshore',
+      district: 'peninsula-waterfront',
+      lat: -33.8208,
+      lng: 151.1538,
+      yaw: -120,
+      assetId: 'env_hero_burns_bay_reserve',
+      enterable: true,
+      w: 120,
+      d: 90,
+    },
+    {
+      id: 'lc-bushland-park',
+      streetNumber: '25',
+      streetName: 'Osborne Road',
+      landmarkName: 'Lane Cove Bushland Park Sandstone Trails',
+      district: 'peninsula-waterfront',
+      lat: -33.8205,
+      lng: 151.1745,
+      yaw: 45,
+      assetId: 'env_hero_bushland_park_trails',
+      enterable: true,
+      w: 140,
+      d: 140,
+    },
+    {
+      id: 'lc-riverview-shops',
+      streetNumber: '82',
+      streetName: 'Tambourine Bay Road',
+      suburb: 'Riverview',
+      landmarkName: 'Riverview Village & Foreshore Lookout',
+      district: 'peninsula-waterfront',
+      lat: -33.8224,
+      lng: 151.1586,
+      yaw: 130,
+      assetId: 'bldg_hero_riverview_village',
+      enterable: true,
+      w: 46,
+      d: 32,
     },
   ];
 
@@ -246,12 +354,12 @@ function buildAddresses() {
       id: h.id,
       streetNumber: h.streetNumber,
       streetName: h.streetName,
-      suburb: 'Lane Cove',
+      suburb: h.suburb || 'Lane Cove',
       state: 'NSW',
       postcode: '2066',
       landmarkName: h.landmarkName,
       ...(h.localNickname ? { localNickname: h.localNickname } : {}),
-      district: 'village-core',
+      district: h.district || 'village-core',
       geo: { lat: h.lat, lng: h.lng, elevationAHD: elev },
       worldPosition: toENU(h.lat, h.lng, elev),
       facingYawDeg: h.yaw,
@@ -439,10 +547,88 @@ function buildRoadGraph() {
       hasBusLane24h: true,
       hasSpeedCushions: false,
       points: makePoints([
+        [-33.8116, 151.1605],
         [-33.8124, 151.1650],
         [-33.8130, 151.1675],
         [-33.8132, 151.1694],
         [-33.8134, 151.1718],
+        [-33.8140, 151.1782],
+      ]),
+    },
+    {
+      id: 'road-centennial-ave',
+      name: 'Centennial Avenue',
+      classification: 'sub-arterial',
+      driveSide: 'left',
+      lanesEachWay: 2,
+      laneWidthM: 3.3,
+      speedLimitKmh: 60,
+      hasSpeedCushions: false,
+      points: makePoints([
+        [-33.8122, 151.1642],
+        [-33.8142, 151.1636],
+        [-33.8162, 151.1628],
+      ]),
+    },
+    {
+      id: 'road-pacific-hwy',
+      name: 'Pacific Highway',
+      classification: 'highway-arterial',
+      driveSide: 'left',
+      lanesEachWay: 3,
+      laneWidthM: 3.5,
+      speedLimitKmh: 60,
+      hasSpeedCushions: false,
+      points: makePoints([
+        [-33.8095, 151.1768],
+        [-33.8140, 151.1782],
+        [-33.8192, 151.1806],
+      ]),
+    },
+    {
+      id: 'road-tambourine-bay-rd',
+      name: 'Tambourine Bay Road',
+      classification: 'peninsula-collector',
+      driveSide: 'left',
+      lanesEachWay: 1,
+      laneWidthM: 3.2,
+      speedLimitKmh: 50,
+      hasSpeedCushions: false,
+      points: makePoints([
+        [-33.8158, 151.1648],
+        [-33.8194, 151.1628],
+        [-33.8224, 151.1618],
+        [-33.8256, 151.1618],
+      ]),
+    },
+    {
+      id: 'road-burns-bay-west',
+      name: 'Burns Bay Road West',
+      classification: 'sub-arterial',
+      driveSide: 'left',
+      lanesEachWay: 2,
+      laneWidthM: 3.3,
+      speedLimitKmh: 60,
+      hasSpeedCushions: false,
+      points: makePoints([
+        [-33.8158, 151.1648],
+        [-33.8178, 151.1598],
+        [-33.8208, 151.1538],
+      ]),
+    },
+    {
+      id: 'road-bushland-firetrail',
+      name: 'Lane Cove Bushland Park Trail',
+      classification: 'offroad-sandstone-trail',
+      driveSide: 'left',
+      lanesEachWay: 1,
+      laneWidthM: 3.0,
+      speedLimitKmh: 30,
+      hasSpeedCushions: false,
+      points: makePoints([
+        [-33.8165, 151.1716],
+        [-33.8188, 151.1732],
+        [-33.8205, 151.1745],
       ]),
     },
   ];
@@ -486,11 +672,11 @@ function buildRoadGraph() {
 }
 
 function buildTerrainGrid() {
-  const minX = -480;
-  const maxX = 480;
-  const minZ = -384;
-  const maxZ = 384;
-  const cellSizeM = 32;
+  const minX = -1400;
+  const maxX = 1100;
+  const minZ = -700;
+  const maxZ = 1800;
+  const cellSizeM = 64;
   const cols = Math.floor((maxX - minX) / cellSizeM) + 1;
   const rows = Math.floor((maxZ - minZ) / cellSizeM) + 1;
   const heights = [];
@@ -504,7 +690,7 @@ function buildTerrainGrid() {
   }
 
   return {
-    source: 'NSW ELVIS 1m LiDAR DEM Envelope (District A Analytic Baseline)',
+    source: 'NSW ELVIS 1m LiDAR DEM Envelope (Full Peninsula Districts A+B+C)',
     originWGS84: ORIGIN,
     minX,
     maxX,
@@ -541,6 +727,7 @@ function buildTransitGraph() {
     stopPoint('stop-epping-bus-lane', 'Epping Rd 24h Bus Lane West', -33.8127, 151.1662, ['251', '253', '288', '292']),
     stopPoint('stop-burns-bay-west', 'Burns Bay Rd at Tambourine Bay Rd', -33.8158, 151.1648, ['253', '254']),
     stopPoint('wharf-valentia-st', 'Valentia Street Wharf (Longueville)', -33.8290, 151.1662, ['F8'], 'sydney-ferries-wharf'),
+    stopPoint('wharf-greenwich-pt', 'Greenwich Point Wharf', -33.8412, 151.1818, ['F8'], 'sydney-ferries-wharf'),
   ];
 
   const routes = [
@@ -596,7 +783,7 @@ function buildTransitGraph() {
       summary: 'Lane Cove River / Cockatoo Island to Circular Quay',
       headwayMinutes: 30,
       fareAud: 6.79,
-      stopIds: ['wharf-valentia-st'],
+      stopIds: ['wharf-valentia-st', 'wharf-greenwich-pt'],
     },
   ];
 

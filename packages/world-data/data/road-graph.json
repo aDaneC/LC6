@@ -157,12 +157,12 @@
         ],
         [
           -194.39,
-          53.68,
+          52.95,
           44.45
         ],
         [
           -351.75,
-          42.41,
+          39.55,
           111.13
         ]
       ]
@@ -189,7 +189,7 @@
         ],
         [
           -240.67,
-          50.11,
+          48.74,
           88.91
         ]
       ]
@@ -233,8 +233,13 @@
       "hasSpeedCushions": false,
       "points": [
         [
+          -749.79,
+          2.39,
+          -355.63
+        ],
+        [
           -333.24,
-          43.21,
+          40.6,
           -266.72
         ],
         [
@@ -251,6 +256,151 @@
           296.21,
           56.83,
           -155.59
+        ],
+        [
+          888.64,
+          57.17,
+          -88.91
+        ]
+      ]
+    },
+    {
+      "id": "road-centennial-ave",
+      "name": "Centennial Avenue",
+      "classification": "sub-arterial",
+      "driveSide": "left",
+      "lanesEachWay": 2,
+      "laneWidthM": 3.3,
+      "speedLimitKmh": 60,
+      "hasSpeedCushions": false,
+      "points": [
+        [
+          -407.29,
+          34.35,
+          -288.95
+        ],
+        [
+          -462.83,
+          29.74,
+          -66.68
+        ],
+        [
+          -536.88,
+          20.97,
+          155.59
+        ]
+      ]
+    },
+    {
+      "id": "road-pacific-hwy",
+      "name": "Pacific Highway",
+      "classification": "highway-arterial",
+      "driveSide": "left",
+      "lanesEachWay": 3,
+      "laneWidthM": 3.5,
+      "speedLimitKmh": 60,
+      "hasSpeedCushions": false,
+      "points": [
+        [
+          759.04,
+          57.59,
+          -589
+        ],
+        [
+          888.64,
+          57.17,
+          -88.91
+        ],
+        [
+          1110.8,
+          52.47,
+          488.98
+        ]
+      ]
+    },
+    {
+      "id": "road-tambourine-bay-rd",
+      "name": "Tambourine Bay Road",
+      "classification": "peninsula-collector",
+      "driveSide": "left",
+      "lanesEachWay": 1,
+      "laneWidthM": 3.2,
+      "speedLimitKmh": 50,
+      "hasSpeedCushions": false,
+      "points": [
+        [
+          -351.75,
+          39.55,
+          111.13
+        ],
+        [
+          -536.88,
+          12.84,
+          511.21
+        ],
+        [
+          -629.45,
+          0,
+          844.61
+        ],
+        [
+          -629.45,
+          0,
+          1200.24
+        ]
+      ]
+    },
+    {
+      "id": "road-burns-bay-west",
+      "name": "Burns Bay Road West",
+      "classification": "sub-arterial",
+      "driveSide": "left",
+      "lanesEachWay": 2,
+      "laneWidthM": 3.3,
+      "speedLimitKmh": 60,
+      "hasSpeedCushions": false,
+      "points": [
+        [
+          -351.75,
+          39.55,
+          111.13
+        ],
+        [
+          -814.58,
+          0,
+          333.4
+        ],
+        [
+          -1369.98,
+          0,
+          666.8
+        ]
+      ]
+    },
+    {
+      "id": "road-bushland-firetrail",
+      "name": "Lane Cove Bushland Park Trail",
+      "classification": "offroad-sandstone-trail",
+      "driveSide": "left",
+      "lanesEachWay": 1,
+      "laneWidthM": 3,
+      "speedLimitKmh": 30,
+      "hasSpeedCushions": false,
+      "points": [
+        [
+          277.7,
+          42.41,
+          188.93
+        ],
+        [
+          425.81,
+          55.42,
+          444.53
+        ],
+        [
+          546.14,
+          36.54,
+          633.46
         ]
       ]
     }

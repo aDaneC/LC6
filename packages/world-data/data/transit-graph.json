@@ -107,11 +107,11 @@
       "geo": {
         "lat": -33.8127,
         "lng": 151.1662,
-        "elevationAHD": 50.26
+        "elevationAHD": 49.15
       },
       "position": [
         -222.16,
-        50.26,
+        49.15,
         -233.38
       ],
       "routes": [
@@ -129,11 +129,11 @@
       "geo": {
         "lat": -33.8158,
         "lng": 151.1648,
-        "elevationAHD": 42.41
+        "elevationAHD": 39.55
       },
       "position": [
         -351.75,
-        42.41,
+        39.55,
         111.13
       ],
       "routes": [
@@ -149,12 +149,31 @@
       "geo": {
         "lat": -33.829,
         "lng": 151.1662,
-        "elevationAHD": 51.2
+        "elevationAHD": 0
       },
       "position": [
         -222.16,
-        51.2,
+        0,
         1578.09
+      ],
+      "routes": [
+        "F8"
+      ],
+      "shelterType": "sydney-ferries-wharf",
+      "hasOpalReader": true
+    },
+    {
+      "id": "wharf-greenwich-pt",
+      "name": "Greenwich Point Wharf",
+      "geo": {
+        "lat": -33.8412,
+        "lng": 151.1818,
+        "elevationAHD": 0
+      },
+      "position": [
+        1221.88,
+        0,
+        2933.91
       ],
       "routes": [
         "F8"
@@ -237,7 +256,8 @@
       "headwayMinutes": 30,
       "fareAud": 6.79,
       "stopIds": [
-        "wharf-valentia-st"
+        "wharf-valentia-st",
+        "wharf-greenwich-pt"
       ]
     }
   ]

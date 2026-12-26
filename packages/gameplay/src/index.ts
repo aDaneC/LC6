@@ -6,3 +6,6 @@ export * from './phone/SmartphoneOS.js';
 export * from './weapons/WeaponSystem.js';
 export * from './npcs/NpcAndPoliceSystem.js';
 export * from './life-sim/EverydayLifeActivities.js';
+export * from './activities/RaceAndStuntManager.js';
+export * from './persistence/SaveGameManager.js';
+export * from './SandboxGameController.js';

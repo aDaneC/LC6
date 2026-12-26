@@ -1143,7 +1143,7 @@
     "state": "NSW",
     "postcode": "2066",
     "landmarkName": "Lane Cove Interchange (Busways Stands A & B)",
-    "district": "village-core",
+    "district": "arterial-corridors",
     "geo": {
       "lat": -33.813,
       "lng": 151.1696,
@@ -1160,6 +1160,188 @@
     "enterable": true,
     "lotWidthM": 52,
     "lotDepthM": 18
+  },
+  {
+    "id": "lc-epping-tunnel-portal",
+    "streetNumber": "280",
+    "streetName": "Epping Road",
+    "suburb": "Lane Cove",
+    "state": "NSW",
+    "postcode": "2066",
+    "landmarkName": "Lane Cove Tunnel Portal (M2 Orbital Approach)",
+    "district": "arterial-corridors",
+    "geo": {
+      "lat": -33.8116,
+      "lng": 151.1605,
+      "elevationAHD": 2.39
+    },
+    "worldPosition": {
+      "x": -749.79,
+      "y": 2.39,
+      "z": -355.63
+    },
+    "facingYawDeg": 95,
+    "assetTier": "hero",
+    "assetId": "env_hero_lane_cove_tunnel_portal",
+    "enterable": true,
+    "lotWidthM": 42,
+    "lotDepthM": 60
+  },
+  {
+    "id": "lc-pacific-hwy-gore-hill",
+    "streetNumber": "520",
+    "streetName": "Pacific Highway",
+    "suburb": "Lane Cove",
+    "state": "NSW",
+    "postcode": "2066",
+    "landmarkName": "Pacific Highway & Gore Hill Freeway Junction",
+    "district": "arterial-corridors",
+    "geo": {
+      "lat": -33.814,
+      "lng": 151.1782,
+      "elevationAHD": 57.17
+    },
+    "worldPosition": {
+      "x": 888.64,
+      "y": 57.17,
+      "z": -88.91
+    },
+    "facingYawDeg": -40,
+    "assetTier": "hero",
+    "assetId": "env_hero_pacific_hwy_interchange",
+    "enterable": false,
+    "lotWidthM": 90,
+    "lotDepthM": 90
+  },
+  {
+    "id": "lc-tambourine-bay-reserve",
+    "streetNumber": "1",
+    "streetName": "Tambourine Bay Road",
+    "suburb": "Lane Cove",
+    "state": "NSW",
+    "postcode": "2066",
+    "landmarkName": "Tambourine Bay Reserve & Boat Launch",
+    "district": "peninsula-waterfront",
+    "geo": {
+      "lat": -33.8256,
+      "lng": 151.1618,
+      "elevationAHD": 0
+    },
+    "worldPosition": {
+      "x": -629.45,
+      "y": 0,
+      "z": 1200.24
+    },
+    "facingYawDeg": 160,
+    "assetTier": "hero",
+    "assetId": "env_hero_tambourine_bay_reserve",
+    "enterable": true,
+    "lotWidthM": 110,
+    "lotDepthM": 85
+  },
+  {
+    "id": "lc-valentia-wharf",
+    "streetNumber": "1",
+    "streetName": "Valentia Street",
+    "suburb": "Longueville",
+    "state": "NSW",
+    "postcode": "2066",
+    "landmarkName": "Valentia Street Wharf (Sydney Ferries F8)",
+    "district": "peninsula-waterfront",
+    "geo": {
+      "lat": -33.829,
+      "lng": 151.1662,
+      "elevationAHD": 0
+    },
+    "worldPosition": {
+      "x": -222.16,
+      "y": 0,
+      "z": 1578.09
+    },
+    "facingYawDeg": 180,
+    "assetTier": "hero",
+    "assetId": "env_hero_valentia_st_wharf",
+    "enterable": true,
+    "lotWidthM": 38,
+    "lotDepthM": 26
+  },
+  {
+    "id": "lc-burns-bay-reserve",
+    "streetNumber": "1",
+    "streetName": "Kooyong Road",
+    "suburb": "Lane Cove",
+    "state": "NSW",
+    "postcode": "2066",
+    "landmarkName": "Burns Bay Reserve & Figtree Bridge Foreshore",
+    "district": "peninsula-waterfront",
+    "geo": {
+      "lat": -33.8208,
+      "lng": 151.1538,
+      "elevationAHD": 0
+    },
+    "worldPosition": {
+      "x": -1369.98,
+      "y": 0,
+      "z": 666.8
+    },
+    "facingYawDeg": -120,
+    "assetTier": "hero",
+    "assetId": "env_hero_burns_bay_reserve",
+    "enterable": true,
+    "lotWidthM": 120,
+    "lotDepthM": 90
+  },
+  {
+    "id": "lc-bushland-park",
+    "streetNumber": "25",
+    "streetName": "Osborne Road",
+    "suburb": "Lane Cove",
+    "state": "NSW",
+    "postcode": "2066",
+    "landmarkName": "Lane Cove Bushland Park Sandstone Trails",
+    "district": "peninsula-waterfront",
+    "geo": {
+      "lat": -33.8205,
+      "lng": 151.1745,
+      "elevationAHD": 36.54
+    },
+    "worldPosition": {
+      "x": 546.14,
+      "y": 36.54,
+      "z": 633.46
+    },
+    "facingYawDeg": 45,
+    "assetTier": "hero",
+    "assetId": "env_hero_bushland_park_trails",
+    "enterable": true,
+    "lotWidthM": 140,
+    "lotDepthM": 140
+  },
+  {
+    "id": "lc-riverview-shops",
+    "streetNumber": "82",
+    "streetName": "Tambourine Bay Road",
+    "suburb": "Riverview",
+    "state": "NSW",
+    "postcode": "2066",
+    "landmarkName": "Riverview Village & Foreshore Lookout",
+    "district": "peninsula-waterfront",
+    "geo": {
+      "lat": -33.8224,
+      "lng": 151.1586,
+      "elevationAHD": 0
+    },
+    "worldPosition": {
+      "x": -925.66,
+      "y": 0,
+      "z": 844.61
+    },
+    "facingYawDeg": 130,
+    "assetTier": "hero",
+    "assetId": "bldg_hero_riverview_village",
+    "enterable": true,
+    "lotWidthM": 46,
+    "lotDepthM": 32
   },
   {
     "id": "lc-longueville-road-056",
@@ -1522,11 +1704,11 @@
     "geo": {
       "lat": -33.81505,
       "lng": 151.16695,
-      "elevationAHD": 62.1
+      "elevationAHD": 61.93
     },
     "worldPosition": {
       "x": -152.73,
-      "y": 62.1,
+      "y": 61.93,
       "z": 27.78
     },
     "facingYawDeg": 168,
@@ -1547,11 +1729,11 @@
     "geo": {
       "lat": -33.815167,
       "lng": 151.1665,
-      "elevationAHD": 53.71
+      "elevationAHD": 52.98
     },
     "worldPosition": {
       "x": -194.39,
-      "y": 53.71,
+      "y": 52.98,
       "z": 40.75
     },
     "facingYawDeg": 168,
@@ -1572,11 +1754,11 @@
     "geo": {
       "lat": -33.815283,
       "lng": 151.16605,
-      "elevationAHD": 50.82
+      "elevationAHD": 49.52
     },
     "worldPosition": {
       "x": -236.04,
-      "y": 50.82,
+      "y": 49.52,
       "z": 53.71
     },
     "facingYawDeg": 168,
@@ -1597,11 +1779,11 @@
     "geo": {
       "lat": -33.8154,
       "lng": 151.1656,
-      "elevationAHD": 47.98
+      "elevationAHD": 46.12
     },
     "worldPosition": {
       "x": -277.7,
-      "y": 47.98,
+      "y": 46.12,
       "z": 66.68
     },
     "facingYawDeg": 168,
@@ -1622,11 +1804,11 @@
     "geo": {
       "lat": -33.8153,
       "lng": 151.167,
-      "elevationAHD": 63.16
+      "elevationAHD": 63.05
     },
     "worldPosition": {
       "x": -148.11,
-      "y": 63.16,
+      "y": 63.05,
       "z": 55.57
     },
     "facingYawDeg": 175,
@@ -1647,11 +1829,11 @@
     "geo": {
       "lat": -33.815433,
       "lng": 151.1666,
-      "elevationAHD": 54.06
+      "elevationAHD": 53.45
     },
     "worldPosition": {
       "x": -185.13,
-      "y": 54.06,
+      "y": 53.45,
       "z": 70.38
     },
     "facingYawDeg": 175,
@@ -1672,11 +1854,11 @@
     "geo": {
       "lat": -33.815567,
       "lng": 151.1662,
-      "elevationAHD": 51.37
+      "elevationAHD": 50.25
     },
     "worldPosition": {
       "x": -222.16,
-      "y": 51.37,
+      "y": 50.25,
       "z": 85.2
     },
     "facingYawDeg": 175,
@@ -1697,11 +1879,11 @@
     "geo": {
       "lat": -33.8157,
       "lng": 151.1658,
-      "elevationAHD": 48.76
+      "elevationAHD": 47.15
     },
     "worldPosition": {
       "x": -259.19,
-      "y": 48.76,
+      "y": 47.15,
       "z": 100.02
     },
     "facingYawDeg": 175,
