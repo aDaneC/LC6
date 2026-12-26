@@ -1,0 +1,244 @@
+{
+  "stops": [
+    {
+      "id": "stop-lc-interchange-a",
+      "name": "Lane Cove Interchange Stand A",
+      "geo": {
+        "lat": -33.813,
+        "lng": 151.1695,
+        "elevationAHD": 83.47
+      },
+      "position": [
+        83.31,
+        83.47,
+        -200.04
+      ],
+      "routes": [
+        "261",
+        "254",
+        "288"
+      ],
+      "shelterType": "tfnsw-glass-shelter",
+      "hasOpalReader": true
+    },
+    {
+      "id": "stop-lc-interchange-b",
+      "name": "Lane Cove Interchange Stand B",
+      "geo": {
+        "lat": -33.8131,
+        "lng": 151.1698,
+        "elevationAHD": 82.32
+      },
+      "position": [
+        111.08,
+        82.32,
+        -188.93
+      ],
+      "routes": [
+        "251",
+        "253",
+        "292"
+      ],
+      "shelterType": "tfnsw-glass-shelter",
+      "hasOpalReader": true
+    },
+    {
+      "id": "stop-longy-south",
+      "name": "Longueville Rd at The Longy (#80)",
+      "geo": {
+        "lat": -33.8143,
+        "lng": 151.169,
+        "elevationAHD": 84.97
+      },
+      "position": [
+        37.03,
+        84.97,
+        -55.57
+      ],
+      "routes": [
+        "261",
+        "254"
+      ],
+      "shelterType": "tfnsw-glass-shelter",
+      "hasOpalReader": true
+    },
+    {
+      "id": "stop-village-burns-bay",
+      "name": "Burns Bay Rd opp Lane Cove Plaza",
+      "geo": {
+        "lat": -33.8148,
+        "lng": 151.168,
+        "elevationAHD": 78.62
+      },
+      "position": [
+        -55.54,
+        78.62,
+        0
+      ],
+      "routes": [
+        "253",
+        "254"
+      ],
+      "shelterType": "tfnsw-glass-shelter",
+      "hasOpalReader": true
+    },
+    {
+      "id": "stop-longueville-south",
+      "name": "Longueville Rd near Little St / Aquatic",
+      "geo": {
+        "lat": -33.8155,
+        "lng": 151.1691,
+        "elevationAHD": 84.67
+      },
+      "position": [
+        46.28,
+        84.67,
+        77.79
+      ],
+      "routes": [
+        "261"
+      ],
+      "shelterType": "tfnsw-glass-shelter",
+      "hasOpalReader": true
+    },
+    {
+      "id": "stop-epping-bus-lane",
+      "name": "Epping Rd 24h Bus Lane West",
+      "geo": {
+        "lat": -33.8127,
+        "lng": 151.1662,
+        "elevationAHD": 50.26
+      },
+      "position": [
+        -222.16,
+        50.26,
+        -233.38
+      ],
+      "routes": [
+        "251",
+        "253",
+        "288",
+        "292"
+      ],
+      "shelterType": "tfnsw-glass-shelter",
+      "hasOpalReader": true
+    },
+    {
+      "id": "stop-burns-bay-west",
+      "name": "Burns Bay Rd at Tambourine Bay Rd",
+      "geo": {
+        "lat": -33.8158,
+        "lng": 151.1648,
+        "elevationAHD": 42.41
+      },
+      "position": [
+        -351.75,
+        42.41,
+        111.13
+      ],
+      "routes": [
+        "253",
+        "254"
+      ],
+      "shelterType": "tfnsw-glass-shelter",
+      "hasOpalReader": true
+    },
+    {
+      "id": "wharf-valentia-st",
+      "name": "Valentia Street Wharf (Longueville)",
+      "geo": {
+        "lat": -33.829,
+        "lng": 151.1662,
+        "elevationAHD": 51.2
+      },
+      "position": [
+        -222.16,
+        51.2,
+        1578.09
+      ],
+      "routes": [
+        "F8"
+      ],
+      "shelterType": "sydney-ferries-wharf",
+      "hasOpalReader": true
+    }
+  ],
+  "routes": [
+    {
+      "routeNumber": "261",
+      "operator": "Busways / TfNSW",
+      "mode": "bus",
+      "summary": "Lane Cove Village to City King St Wharf via Longueville",
+      "headwayMinutes": 10,
+      "fareAud": 3.79,
+      "stopIds": [
+        "stop-lc-interchange-a",
+        "stop-longy-south",
+        "stop-longueville-south"
+      ]
+    },
+    {
+      "routeNumber": "253",
+      "operator": "Busways / TfNSW",
+      "mode": "bus",
+      "summary": "Riverview to City Wynyard via Lane Cove & Epping Rd",
+      "headwayMinutes": 12,
+      "fareAud": 3.79,
+      "stopIds": [
+        "stop-burns-bay-west",
+        "stop-village-burns-bay",
+        "stop-lc-interchange-b",
+        "stop-epping-bus-lane"
+      ]
+    },
+    {
+      "routeNumber": "254",
+      "operator": "Busways / TfNSW",
+      "mode": "bus",
+      "summary": "Riverview to McMahons Point via Lane Cove Village",
+      "headwayMinutes": 15,
+      "fareAud": 3.79,
+      "stopIds": [
+        "stop-burns-bay-west",
+        "stop-village-burns-bay",
+        "stop-longy-south",
+        "stop-lc-interchange-a"
+      ]
+    },
+    {
+      "routeNumber": "288",
+      "operator": "Busways / TfNSW",
+      "mode": "bus",
+      "summary": "Epping to City QVB via Epping Rd Bus Lane & Lane Cove Tunnel",
+      "headwayMinutes": 8,
+      "fareAud": 4.55,
+      "stopIds": [
+        "stop-epping-bus-lane",
+        "stop-lc-interchange-a"
+      ]
+    },
+    {
+      "routeNumber": "292",
+      "operator": "Busways / TfNSW",
+      "mode": "bus",
+      "summary": "Marsfield to City Wynyard via Lane Cove Interchange",
+      "headwayMinutes": 10,
+      "fareAud": 4.55,
+      "stopIds": [
+        "stop-epping-bus-lane",
+        "stop-lc-interchange-b"
+      ]
+    },
+    {
+      "routeNumber": "F8",
+      "operator": "Sydney Ferries / TfNSW",
+      "mode": "ferry",
+      "summary": "Lane Cove River / Cockatoo Island to Circular Quay",
+      "headwayMinutes": 30,
+      "fareAud": 6.79,
+      "stopIds": [
+        "wharf-valentia-st"
+      ]
+    }
+  ]
+}

@@ -5,6 +5,7 @@
   "type": "module",
   "dependencies": {
     "@cove-vi/engine": "*",
+    "@cove-vi/gameplay": "*",
     "@cove-vi/shared": "*",
     "@cove-vi/world-data": "*"
   },

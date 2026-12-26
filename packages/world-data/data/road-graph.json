@@ -1,0 +1,320 @@
+{
+  "driveSide": "left",
+  "country": "AU-NSW",
+  "roads": [
+    {
+      "id": "road-dorritt-st",
+      "name": "Dorritt Street",
+      "classification": "residential",
+      "driveSide": "left",
+      "lanesEachWay": 1,
+      "laneWidthM": 3.1,
+      "speedLimitKmh": 50,
+      "hasSpeedCushions": true,
+      "points": [
+        [
+          138.85,
+          77.22,
+          66.68
+        ],
+        [
+          157.36,
+          69.36,
+          144.47
+        ],
+        [
+          185.13,
+          63.13,
+          222.27
+        ],
+        [
+          212.9,
+          67.32,
+          333.4
+        ]
+      ]
+    },
+    {
+      "id": "road-phoenix-st",
+      "name": "Phoenix Street",
+      "classification": "residential",
+      "driveSide": "left",
+      "lanesEachWay": 1,
+      "laneWidthM": 3.1,
+      "speedLimitKmh": 40,
+      "hasSpeedCushions": true,
+      "points": [
+        [
+          83.31,
+          82.2,
+          166.7
+        ],
+        [
+          166.62,
+          66.44,
+          166.7
+        ],
+        [
+          259.19,
+          44.38,
+          144.47
+        ]
+      ]
+    },
+    {
+      "id": "road-little-st",
+      "name": "Little Street",
+      "classification": "local-connector",
+      "driveSide": "left",
+      "lanesEachWay": 1,
+      "laneWidthM": 3.2,
+      "speedLimitKmh": 40,
+      "hasSpeedCushions": false,
+      "points": [
+        [
+          46.28,
+          85.34,
+          11.11
+        ],
+        [
+          129.59,
+          79.76,
+          44.45
+        ],
+        [
+          175.88,
+          69.16,
+          66.68
+        ],
+        [
+          194.39,
+          58.57,
+          144.47
+        ]
+      ]
+    },
+    {
+      "id": "road-longueville-rd",
+      "name": "Longueville Road",
+      "classification": "village-arterial",
+      "driveSide": "left",
+      "lanesEachWay": 2,
+      "laneWidthM": 3.3,
+      "speedLimitKmh": 40,
+      "hasSpeedCushions": false,
+      "points": [
+        [
+          74.05,
+          83.68,
+          -222.27
+        ],
+        [
+          64.8,
+          84.15,
+          -144.47
+        ],
+        [
+          46.28,
+          85.03,
+          -66.68
+        ],
+        [
+          37.03,
+          85.22,
+          0
+        ],
+        [
+          46.28,
+          84.17,
+          111.13
+        ],
+        [
+          64.8,
+          83.64,
+          266.72
+        ]
+      ]
+    },
+    {
+      "id": "road-burns-bay-rd",
+      "name": "Burns Bay Road",
+      "classification": "sub-arterial",
+      "driveSide": "left",
+      "lanesEachWay": 2,
+      "laneWidthM": 3.3,
+      "speedLimitKmh": 50,
+      "hasSpeedCushions": false,
+      "points": [
+        [
+          37.03,
+          85.19,
+          -22.23
+        ],
+        [
+          -74.05,
+          76.31,
+          0
+        ],
+        [
+          -194.39,
+          53.68,
+          44.45
+        ],
+        [
+          -351.75,
+          42.41,
+          111.13
+        ]
+      ]
+    },
+    {
+      "id": "road-rosenthal-ave",
+      "name": "Rosenthal Avenue",
+      "classification": "village-local",
+      "driveSide": "left",
+      "lanesEachWay": 1,
+      "laneWidthM": 3.2,
+      "speedLimitKmh": 40,
+      "hasSpeedCushions": false,
+      "points": [
+        [
+          37.03,
+          84.72,
+          66.68
+        ],
+        [
+          -111.08,
+          70.49,
+          55.57
+        ],
+        [
+          -240.67,
+          50.11,
+          88.91
+        ]
+      ]
+    },
+    {
+      "id": "road-birdwood-ln",
+      "name": "Birdwood Lane",
+      "classification": "laneway",
+      "driveSide": "left",
+      "lanesEachWay": 1,
+      "laneWidthM": 2.9,
+      "speedLimitKmh": 20,
+      "hasSpeedCushions": false,
+      "points": [
+        [
+          -64.8,
+          77.49,
+          -11.11
+        ],
+        [
+          -74.05,
+          76.01,
+          55.57
+        ],
+        [
+          -55.54,
+          77.63,
+          111.13
+        ]
+      ]
+    },
+    {
+      "id": "road-epping-rd",
+      "name": "Epping Road",
+      "classification": "regional-arterial-bus-lane",
+      "driveSide": "left",
+      "lanesEachWay": 3,
+      "laneWidthM": 3.4,
+      "speedLimitKmh": 60,
+      "hasBusLane24h": true,
+      "hasSpeedCushions": false,
+      "points": [
+        [
+          -333.24,
+          43.21,
+          -266.72
+        ],
+        [
+          -101.82,
+          70.48,
+          -200.04
+        ],
+        [
+          74.05,
+          83.76,
+          -177.81
+        ],
+        [
+          296.21,
+          56.83,
+          -155.59
+        ]
+      ]
+    }
+  ],
+  "intersections": [
+    {
+      "id": "int-longueville-epping",
+      "name": "Longueville Rd & Epping Rd",
+      "type": "traffic-lights",
+      "cycleSeconds": 60,
+      "position": [
+        74.05,
+        83.76,
+        -177.81
+      ],
+      "roads": [
+        "road-longueville-rd",
+        "road-epping-rd"
+      ]
+    },
+    {
+      "id": "int-longueville-burns-bay",
+      "name": "Longueville Rd & Burns Bay Rd",
+      "type": "traffic-lights",
+      "cycleSeconds": 50,
+      "position": [
+        37.03,
+        85.19,
+        -22.23
+      ],
+      "roads": [
+        "road-longueville-rd",
+        "road-burns-bay-rd"
+      ]
+    },
+    {
+      "id": "int-dorritt-phoenix",
+      "name": "Dorritt St & Phoenix St",
+      "type": "pedestrian-crossing-speed-cushions",
+      "cycleSeconds": 0,
+      "position": [
+        166.62,
+        66.44,
+        166.7
+      ],
+      "roads": [
+        "road-dorritt-st",
+        "road-phoenix-st"
+      ]
+    },
+    {
+      "id": "int-rosenthal-birdwood",
+      "name": "Rosenthal Ave & Birdwood Ln (The Canopy Carpark Ramp)",
+      "type": "give-way-zebra",
+      "cycleSeconds": 0,
+      "position": [
+        -74.05,
+        76.01,
+        55.57
+      ],
+      "roads": [
+        "road-rosenthal-ave",
+        "road-birdwood-ln"
+      ]
+    }
+  ]
+}

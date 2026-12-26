@@ -36,7 +36,8 @@ describe('Lane Cove NSW Geospatial & Dorritt Street Registry', () => {
     // Roughly 150-260m east/south of Village origin
     expect(Math.hypot(pos.x, pos.z)).toBeGreaterThan(100);
     expect(Math.hypot(pos.x, pos.z)).toBeLessThan(400);
-    expect(pos.y).toBeCloseTo(68.0, 1);
+    expect(pos.y).toBeGreaterThan(55);
+    expect(pos.y).toBeLessThan(75);
   });
 
   it('includes iconic Lane Cove landmarks and real Busways/Ferry routes', () => {

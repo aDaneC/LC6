@@ -1,0 +1,1789 @@
+[
+  {
+    "id": "lc-dorritt-001",
+    "streetNumber": "1",
+    "streetName": "Dorritt Street",
+    "suburb": "Lane Cove",
+    "state": "NSW",
+    "postcode": "2066",
+    "district": "village-core",
+    "geo": {
+      "lat": -33.8155,
+      "lng": 151.16992,
+      "elevationAHD": 79.55
+    },
+    "worldPosition": {
+      "x": 122.19,
+      "y": 79.55,
+      "z": 77.79
+    },
+    "facingYawDeg": 82,
+    "assetTier": "modular-kit",
+    "assetId": "bldg_kit_californian_bungalow",
+    "enterable": false,
+    "lotWidthM": 13,
+    "lotDepthM": 28
+  },
+  {
+    "id": "lc-dorritt-002",
+    "streetNumber": "2",
+    "streetName": "Dorritt Street",
+    "suburb": "Lane Cove",
+    "state": "NSW",
+    "postcode": "2066",
+    "district": "village-core",
+    "geo": {
+      "lat": -33.815566,
+      "lng": 151.170303,
+      "elevationAHD": 72.18
+    },
+    "worldPosition": {
+      "x": 157.63,
+      "y": 72.18,
+      "z": 85.1
+    },
+    "facingYawDeg": -98,
+    "assetTier": "modular-kit",
+    "assetId": "bldg_kit_north_shore_duplex",
+    "enterable": false,
+    "lotWidthM": 13,
+    "lotDepthM": 28
+  },
+  {
+    "id": "lc-dorritt-003",
+    "streetNumber": "3",
+    "streetName": "Dorritt Street",
+    "suburb": "Lane Cove",
+    "state": "NSW",
+    "postcode": "2066",
+    "district": "village-core",
+    "geo": {
+      "lat": -33.815631,
+      "lng": 151.169966,
+      "elevationAHD": 78.3
+    },
+    "worldPosition": {
+      "x": 126.42,
+      "y": 78.3,
+      "z": 92.4
+    },
+    "facingYawDeg": 82,
+    "assetTier": "modular-kit",
+    "assetId": "bldg_kit_modern_townhouse",
+    "enterable": false,
+    "lotWidthM": 13,
+    "lotDepthM": 28
+  },
+  {
+    "id": "lc-dorritt-004",
+    "streetNumber": "4",
+    "streetName": "Dorritt Street",
+    "suburb": "Lane Cove",
+    "state": "NSW",
+    "postcode": "2066",
+    "district": "village-core",
+    "geo": {
+      "lat": -33.815697,
+      "lng": 151.170349,
+      "elevationAHD": 70.2
+    },
+    "worldPosition": {
+      "x": 161.86,
+      "y": 70.2,
+      "z": 99.7
+    },
+    "facingYawDeg": -98,
+    "assetTier": "modular-kit",
+    "assetId": "bldg_kit_federation_red_brick",
+    "enterable": false,
+    "lotWidthM": 13,
+    "lotDepthM": 28
+  },
+  {
+    "id": "lc-dorritt-005",
+    "streetNumber": "5",
+    "streetName": "Dorritt Street",
+    "suburb": "Lane Cove",
+    "state": "NSW",
+    "postcode": "2066",
+    "district": "village-core",
+    "geo": {
+      "lat": -33.815763,
+      "lng": 151.170011,
+      "elevationAHD": 76.95
+    },
+    "worldPosition": {
+      "x": 130.65,
+      "y": 76.95,
+      "z": 107.01
+    },
+    "facingYawDeg": 82,
+    "assetTier": "modular-kit",
+    "assetId": "bldg_kit_californian_bungalow",
+    "enterable": false,
+    "lotWidthM": 13,
+    "lotDepthM": 28
+  },
+  {
+    "id": "lc-dorritt-006",
+    "streetNumber": "6",
+    "streetName": "Dorritt Street",
+    "suburb": "Lane Cove",
+    "state": "NSW",
+    "postcode": "2066",
+    "district": "village-core",
+    "geo": {
+      "lat": -33.815829,
+      "lng": 151.170394,
+      "elevationAHD": 68.2
+    },
+    "worldPosition": {
+      "x": 166.09,
+      "y": 68.2,
+      "z": 114.31
+    },
+    "facingYawDeg": -98,
+    "assetTier": "modular-kit",
+    "assetId": "bldg_kit_north_shore_duplex",
+    "enterable": false,
+    "lotWidthM": 13,
+    "lotDepthM": 28
+  },
+  {
+    "id": "lc-dorritt-007",
+    "streetNumber": "7",
+    "streetName": "Dorritt Street",
+    "suburb": "Lane Cove",
+    "state": "NSW",
+    "postcode": "2066",
+    "district": "village-core",
+    "geo": {
+      "lat": -33.815894,
+      "lng": 151.170057,
+      "elevationAHD": 75.57
+    },
+    "worldPosition": {
+      "x": 134.88,
+      "y": 75.57,
+      "z": 121.61
+    },
+    "facingYawDeg": 82,
+    "assetTier": "modular-kit",
+    "assetId": "bldg_kit_modern_townhouse",
+    "enterable": false,
+    "lotWidthM": 13,
+    "lotDepthM": 28
+  },
+  {
+    "id": "lc-dorritt-008",
+    "streetNumber": "8",
+    "streetName": "Dorritt Street",
+    "suburb": "Lane Cove",
+    "state": "NSW",
+    "postcode": "2066",
+    "district": "village-core",
+    "geo": {
+      "lat": -33.81596,
+      "lng": 151.17044,
+      "elevationAHD": 66.26
+    },
+    "worldPosition": {
+      "x": 170.32,
+      "y": 66.26,
+      "z": 128.91
+    },
+    "facingYawDeg": -98,
+    "assetTier": "modular-kit",
+    "assetId": "bldg_kit_federation_red_brick",
+    "enterable": false,
+    "lotWidthM": 13,
+    "lotDepthM": 28
+  },
+  {
+    "id": "lc-dorritt-009",
+    "streetNumber": "9",
+    "streetName": "Dorritt Street",
+    "suburb": "Lane Cove",
+    "state": "NSW",
+    "postcode": "2066",
+    "district": "village-core",
+    "geo": {
+      "lat": -33.816026,
+      "lng": 151.170103,
+      "elevationAHD": 74.19
+    },
+    "worldPosition": {
+      "x": 139.11,
+      "y": 74.19,
+      "z": 136.22
+    },
+    "facingYawDeg": 82,
+    "assetTier": "modular-kit",
+    "assetId": "bldg_kit_californian_bungalow",
+    "enterable": false,
+    "lotWidthM": 13,
+    "lotDepthM": 28
+  },
+  {
+    "id": "lc-dorritt-010",
+    "streetNumber": "10",
+    "streetName": "Dorritt Street",
+    "suburb": "Lane Cove",
+    "state": "NSW",
+    "postcode": "2066",
+    "district": "village-core",
+    "geo": {
+      "lat": -33.816091,
+      "lng": 151.170486,
+      "elevationAHD": 64.47
+    },
+    "worldPosition": {
+      "x": 174.55,
+      "y": 64.47,
+      "z": 143.52
+    },
+    "facingYawDeg": -98,
+    "assetTier": "modular-kit",
+    "assetId": "bldg_kit_north_shore_duplex",
+    "enterable": false,
+    "lotWidthM": 13,
+    "lotDepthM": 28
+  },
+  {
+    "id": "lc-dorritt-011",
+    "streetNumber": "11",
+    "streetName": "Dorritt Street",
+    "suburb": "Lane Cove",
+    "state": "NSW",
+    "postcode": "2066",
+    "district": "village-core",
+    "geo": {
+      "lat": -33.816157,
+      "lng": 151.170149,
+      "elevationAHD": 72.87
+    },
+    "worldPosition": {
+      "x": 143.35,
+      "y": 72.87,
+      "z": 150.82
+    },
+    "facingYawDeg": 82,
+    "assetTier": "modular-kit",
+    "assetId": "bldg_kit_modern_townhouse",
+    "enterable": false,
+    "lotWidthM": 13,
+    "lotDepthM": 28
+  },
+  {
+    "id": "lc-dorritt-012",
+    "streetNumber": "12",
+    "streetName": "Dorritt Street",
+    "suburb": "Lane Cove",
+    "state": "NSW",
+    "postcode": "2066",
+    "landmarkName": "Player Safehouse (Dorritt Street)",
+    "district": "village-core",
+    "geo": {
+      "lat": -33.816223,
+      "lng": 151.170531,
+      "elevationAHD": 62.9
+    },
+    "worldPosition": {
+      "x": 178.79,
+      "y": 62.9,
+      "z": 158.13
+    },
+    "facingYawDeg": -98,
+    "assetTier": "hero",
+    "assetId": "bldg_hero_dorritt_12_safehouse",
+    "enterable": true,
+    "lotWidthM": 16,
+    "lotDepthM": 28
+  },
+  {
+    "id": "lc-dorritt-013",
+    "streetNumber": "13",
+    "streetName": "Dorritt Street",
+    "suburb": "Lane Cove",
+    "state": "NSW",
+    "postcode": "2066",
+    "district": "village-core",
+    "geo": {
+      "lat": -33.816289,
+      "lng": 151.170194,
+      "elevationAHD": 71.66
+    },
+    "worldPosition": {
+      "x": 147.58,
+      "y": 71.66,
+      "z": 165.43
+    },
+    "facingYawDeg": 82,
+    "assetTier": "modular-kit",
+    "assetId": "bldg_kit_californian_bungalow",
+    "enterable": false,
+    "lotWidthM": 13,
+    "lotDepthM": 28
+  },
+  {
+    "id": "lc-dorritt-014",
+    "streetNumber": "14",
+    "streetName": "Dorritt Street",
+    "suburb": "Lane Cove",
+    "state": "NSW",
+    "postcode": "2066",
+    "district": "village-core",
+    "geo": {
+      "lat": -33.816354,
+      "lng": 151.170577,
+      "elevationAHD": 61.62
+    },
+    "worldPosition": {
+      "x": 183.02,
+      "y": 61.62,
+      "z": 172.73
+    },
+    "facingYawDeg": -98,
+    "assetTier": "modular-kit",
+    "assetId": "bldg_kit_north_shore_duplex",
+    "enterable": false,
+    "lotWidthM": 13,
+    "lotDepthM": 28
+  },
+  {
+    "id": "lc-dorritt-015",
+    "streetNumber": "15",
+    "streetName": "Dorritt Street",
+    "suburb": "Lane Cove",
+    "state": "NSW",
+    "postcode": "2066",
+    "district": "village-core",
+    "geo": {
+      "lat": -33.81642,
+      "lng": 151.17024,
+      "elevationAHD": 70.61
+    },
+    "worldPosition": {
+      "x": 151.81,
+      "y": 70.61,
+      "z": 180.04
+    },
+    "facingYawDeg": 82,
+    "assetTier": "modular-kit",
+    "assetId": "bldg_kit_modern_townhouse",
+    "enterable": false,
+    "lotWidthM": 13,
+    "lotDepthM": 28
+  },
+  {
+    "id": "lc-dorritt-016",
+    "streetNumber": "16",
+    "streetName": "Dorritt Street",
+    "suburb": "Lane Cove",
+    "state": "NSW",
+    "postcode": "2066",
+    "district": "village-core",
+    "geo": {
+      "lat": -33.816486,
+      "lng": 151.170623,
+      "elevationAHD": 60.66
+    },
+    "worldPosition": {
+      "x": 187.25,
+      "y": 60.66,
+      "z": 187.34
+    },
+    "facingYawDeg": -98,
+    "assetTier": "modular-kit",
+    "assetId": "bldg_kit_federation_red_brick",
+    "enterable": false,
+    "lotWidthM": 13,
+    "lotDepthM": 28
+  },
+  {
+    "id": "lc-dorritt-017",
+    "streetNumber": "17",
+    "streetName": "Dorritt Street",
+    "suburb": "Lane Cove",
+    "state": "NSW",
+    "postcode": "2066",
+    "district": "village-core",
+    "geo": {
+      "lat": -33.816551,
+      "lng": 151.170286,
+      "elevationAHD": 69.76
+    },
+    "worldPosition": {
+      "x": 156.04,
+      "y": 69.76,
+      "z": 194.64
+    },
+    "facingYawDeg": 82,
+    "assetTier": "modular-kit",
+    "assetId": "bldg_kit_californian_bungalow",
+    "enterable": false,
+    "lotWidthM": 13,
+    "lotDepthM": 28
+  },
+  {
+    "id": "lc-dorritt-018",
+    "streetNumber": "18",
+    "streetName": "Dorritt Street",
+    "suburb": "Lane Cove",
+    "state": "NSW",
+    "postcode": "2066",
+    "district": "village-core",
+    "geo": {
+      "lat": -33.816617,
+      "lng": 151.170669,
+      "elevationAHD": 60.07
+    },
+    "worldPosition": {
+      "x": 191.48,
+      "y": 60.07,
+      "z": 201.94
+    },
+    "facingYawDeg": -98,
+    "assetTier": "modular-kit",
+    "assetId": "bldg_kit_north_shore_duplex",
+    "enterable": false,
+    "lotWidthM": 13,
+    "lotDepthM": 28
+  },
+  {
+    "id": "lc-dorritt-019",
+    "streetNumber": "19",
+    "streetName": "Dorritt Street",
+    "suburb": "Lane Cove",
+    "state": "NSW",
+    "postcode": "2066",
+    "district": "village-core",
+    "geo": {
+      "lat": -33.816683,
+      "lng": 151.170331,
+      "elevationAHD": 69.14
+    },
+    "worldPosition": {
+      "x": 160.27,
+      "y": 69.14,
+      "z": 209.25
+    },
+    "facingYawDeg": 82,
+    "assetTier": "modular-kit",
+    "assetId": "bldg_kit_modern_townhouse",
+    "enterable": false,
+    "lotWidthM": 13,
+    "lotDepthM": 28
+  },
+  {
+    "id": "lc-dorritt-020",
+    "streetNumber": "20",
+    "streetName": "Dorritt Street",
+    "suburb": "Lane Cove",
+    "state": "NSW",
+    "postcode": "2066",
+    "district": "village-core",
+    "geo": {
+      "lat": -33.816749,
+      "lng": 151.170714,
+      "elevationAHD": 59.82
+    },
+    "worldPosition": {
+      "x": 195.71,
+      "y": 59.82,
+      "z": 216.55
+    },
+    "facingYawDeg": -98,
+    "assetTier": "modular-kit",
+    "assetId": "bldg_kit_federation_red_brick",
+    "enterable": false,
+    "lotWidthM": 13,
+    "lotDepthM": 28
+  },
+  {
+    "id": "lc-dorritt-021",
+    "streetNumber": "21",
+    "streetName": "Dorritt Street",
+    "suburb": "Lane Cove",
+    "state": "NSW",
+    "postcode": "2066",
+    "district": "village-core",
+    "geo": {
+      "lat": -33.816814,
+      "lng": 151.170377,
+      "elevationAHD": 68.75
+    },
+    "worldPosition": {
+      "x": 164.5,
+      "y": 68.75,
+      "z": 223.85
+    },
+    "facingYawDeg": 82,
+    "assetTier": "modular-kit",
+    "assetId": "bldg_kit_californian_bungalow",
+    "enterable": false,
+    "lotWidthM": 13,
+    "lotDepthM": 28
+  },
+  {
+    "id": "lc-dorritt-022",
+    "streetNumber": "22",
+    "streetName": "Dorritt Street",
+    "suburb": "Lane Cove",
+    "state": "NSW",
+    "postcode": "2066",
+    "district": "village-core",
+    "geo": {
+      "lat": -33.81688,
+      "lng": 151.17076,
+      "elevationAHD": 59.89
+    },
+    "worldPosition": {
+      "x": 199.94,
+      "y": 59.89,
+      "z": 231.16
+    },
+    "facingYawDeg": -98,
+    "assetTier": "modular-kit",
+    "assetId": "bldg_kit_north_shore_duplex",
+    "enterable": false,
+    "lotWidthM": 13,
+    "lotDepthM": 28
+  },
+  {
+    "id": "lc-dorritt-023",
+    "streetNumber": "23",
+    "streetName": "Dorritt Street",
+    "suburb": "Lane Cove",
+    "state": "NSW",
+    "postcode": "2066",
+    "district": "village-core",
+    "geo": {
+      "lat": -33.816946,
+      "lng": 151.170423,
+      "elevationAHD": 68.59
+    },
+    "worldPosition": {
+      "x": 168.74,
+      "y": 68.59,
+      "z": 238.46
+    },
+    "facingYawDeg": 82,
+    "assetTier": "modular-kit",
+    "assetId": "bldg_kit_modern_townhouse",
+    "enterable": false,
+    "lotWidthM": 13,
+    "lotDepthM": 28
+  },
+  {
+    "id": "lc-dorritt-024",
+    "streetNumber": "24",
+    "streetName": "Dorritt Street",
+    "suburb": "Lane Cove",
+    "state": "NSW",
+    "postcode": "2066",
+    "district": "village-core",
+    "geo": {
+      "lat": -33.817011,
+      "lng": 151.170806,
+      "elevationAHD": 60.24
+    },
+    "worldPosition": {
+      "x": 204.17,
+      "y": 60.24,
+      "z": 245.76
+    },
+    "facingYawDeg": -98,
+    "assetTier": "modular-kit",
+    "assetId": "bldg_kit_federation_red_brick",
+    "enterable": false,
+    "lotWidthM": 13,
+    "lotDepthM": 28
+  },
+  {
+    "id": "lc-dorritt-025",
+    "streetNumber": "25",
+    "streetName": "Dorritt Street",
+    "suburb": "Lane Cove",
+    "state": "NSW",
+    "postcode": "2066",
+    "district": "village-core",
+    "geo": {
+      "lat": -33.817077,
+      "lng": 151.170469,
+      "elevationAHD": 68.64
+    },
+    "worldPosition": {
+      "x": 172.97,
+      "y": 68.64,
+      "z": 253.07
+    },
+    "facingYawDeg": 82,
+    "assetTier": "modular-kit",
+    "assetId": "bldg_kit_californian_bungalow",
+    "enterable": false,
+    "lotWidthM": 13,
+    "lotDepthM": 28
+  },
+  {
+    "id": "lc-dorritt-026",
+    "streetNumber": "26",
+    "streetName": "Dorritt Street",
+    "suburb": "Lane Cove",
+    "state": "NSW",
+    "postcode": "2066",
+    "district": "village-core",
+    "geo": {
+      "lat": -33.817143,
+      "lng": 151.170851,
+      "elevationAHD": 60.79
+    },
+    "worldPosition": {
+      "x": 208.41,
+      "y": 60.79,
+      "z": 260.37
+    },
+    "facingYawDeg": -98,
+    "assetTier": "modular-kit",
+    "assetId": "bldg_kit_north_shore_duplex",
+    "enterable": false,
+    "lotWidthM": 13,
+    "lotDepthM": 28
+  },
+  {
+    "id": "lc-dorritt-027",
+    "streetNumber": "27",
+    "streetName": "Dorritt Street",
+    "suburb": "Lane Cove",
+    "state": "NSW",
+    "postcode": "2066",
+    "district": "village-core",
+    "geo": {
+      "lat": -33.817209,
+      "lng": 151.170514,
+      "elevationAHD": 68.86
+    },
+    "worldPosition": {
+      "x": 177.2,
+      "y": 68.86,
+      "z": 267.67
+    },
+    "facingYawDeg": 82,
+    "assetTier": "modular-kit",
+    "assetId": "bldg_kit_modern_townhouse",
+    "enterable": false,
+    "lotWidthM": 13,
+    "lotDepthM": 28
+  },
+  {
+    "id": "lc-dorritt-028",
+    "streetNumber": "28",
+    "streetName": "Dorritt Street",
+    "suburb": "Lane Cove",
+    "state": "NSW",
+    "postcode": "2066",
+    "district": "village-core",
+    "geo": {
+      "lat": -33.817274,
+      "lng": 151.170897,
+      "elevationAHD": 61.47
+    },
+    "worldPosition": {
+      "x": 212.64,
+      "y": 61.47,
+      "z": 274.97
+    },
+    "facingYawDeg": -98,
+    "assetTier": "modular-kit",
+    "assetId": "bldg_kit_federation_red_brick",
+    "enterable": false,
+    "lotWidthM": 13,
+    "lotDepthM": 28
+  },
+  {
+    "id": "lc-dorritt-029",
+    "streetNumber": "29",
+    "streetName": "Dorritt Street",
+    "suburb": "Lane Cove",
+    "state": "NSW",
+    "postcode": "2066",
+    "district": "village-core",
+    "geo": {
+      "lat": -33.81734,
+      "lng": 151.17056,
+      "elevationAHD": 69.19
+    },
+    "worldPosition": {
+      "x": 181.43,
+      "y": 69.19,
+      "z": 282.28
+    },
+    "facingYawDeg": 82,
+    "assetTier": "modular-kit",
+    "assetId": "bldg_kit_californian_bungalow",
+    "enterable": false,
+    "lotWidthM": 13,
+    "lotDepthM": 28
+  },
+  {
+    "id": "lc-dorritt-030",
+    "streetNumber": "30",
+    "streetName": "Dorritt Street",
+    "suburb": "Lane Cove",
+    "state": "NSW",
+    "postcode": "2066",
+    "district": "village-core",
+    "geo": {
+      "lat": -33.817406,
+      "lng": 151.170943,
+      "elevationAHD": 62.21
+    },
+    "worldPosition": {
+      "x": 216.87,
+      "y": 62.21,
+      "z": 289.58
+    },
+    "facingYawDeg": -98,
+    "assetTier": "modular-kit",
+    "assetId": "bldg_kit_north_shore_duplex",
+    "enterable": false,
+    "lotWidthM": 13,
+    "lotDepthM": 28
+  },
+  {
+    "id": "lc-dorritt-031",
+    "streetNumber": "31",
+    "streetName": "Dorritt Street",
+    "suburb": "Lane Cove",
+    "state": "NSW",
+    "postcode": "2066",
+    "district": "village-core",
+    "geo": {
+      "lat": -33.817471,
+      "lng": 151.170606,
+      "elevationAHD": 69.59
+    },
+    "worldPosition": {
+      "x": 185.66,
+      "y": 69.59,
+      "z": 296.88
+    },
+    "facingYawDeg": 82,
+    "assetTier": "modular-kit",
+    "assetId": "bldg_kit_modern_townhouse",
+    "enterable": false,
+    "lotWidthM": 13,
+    "lotDepthM": 28
+  },
+  {
+    "id": "lc-dorritt-032",
+    "streetNumber": "32",
+    "streetName": "Dorritt Street",
+    "suburb": "Lane Cove",
+    "state": "NSW",
+    "postcode": "2066",
+    "district": "village-core",
+    "geo": {
+      "lat": -33.817537,
+      "lng": 151.170989,
+      "elevationAHD": 62.92
+    },
+    "worldPosition": {
+      "x": 221.1,
+      "y": 62.92,
+      "z": 304.19
+    },
+    "facingYawDeg": -98,
+    "assetTier": "modular-kit",
+    "assetId": "bldg_kit_federation_red_brick",
+    "enterable": false,
+    "lotWidthM": 13,
+    "lotDepthM": 28
+  },
+  {
+    "id": "lc-dorritt-033",
+    "streetNumber": "33",
+    "streetName": "Dorritt Street",
+    "suburb": "Lane Cove",
+    "state": "NSW",
+    "postcode": "2066",
+    "district": "village-core",
+    "geo": {
+      "lat": -33.817603,
+      "lng": 151.170651,
+      "elevationAHD": 70
+    },
+    "worldPosition": {
+      "x": 189.89,
+      "y": 70,
+      "z": 311.49
+    },
+    "facingYawDeg": 82,
+    "assetTier": "modular-kit",
+    "assetId": "bldg_kit_californian_bungalow",
+    "enterable": false,
+    "lotWidthM": 13,
+    "lotDepthM": 28
+  },
+  {
+    "id": "lc-dorritt-034",
+    "streetNumber": "34",
+    "streetName": "Dorritt Street",
+    "suburb": "Lane Cove",
+    "state": "NSW",
+    "postcode": "2066",
+    "district": "village-core",
+    "geo": {
+      "lat": -33.817669,
+      "lng": 151.171034,
+      "elevationAHD": 63.55
+    },
+    "worldPosition": {
+      "x": 225.33,
+      "y": 63.55,
+      "z": 318.79
+    },
+    "facingYawDeg": -98,
+    "assetTier": "modular-kit",
+    "assetId": "bldg_kit_north_shore_duplex",
+    "enterable": false,
+    "lotWidthM": 13,
+    "lotDepthM": 28
+  },
+  {
+    "id": "lc-dorritt-035",
+    "streetNumber": "35",
+    "streetName": "Dorritt Street",
+    "suburb": "Lane Cove",
+    "state": "NSW",
+    "postcode": "2066",
+    "district": "village-core",
+    "geo": {
+      "lat": -33.817734,
+      "lng": 151.170697,
+      "elevationAHD": 70.37
+    },
+    "worldPosition": {
+      "x": 194.12,
+      "y": 70.37,
+      "z": 326.1
+    },
+    "facingYawDeg": 82,
+    "assetTier": "modular-kit",
+    "assetId": "bldg_kit_modern_townhouse",
+    "enterable": false,
+    "lotWidthM": 13,
+    "lotDepthM": 28
+  },
+  {
+    "id": "lc-dorritt-036",
+    "streetNumber": "36",
+    "streetName": "Dorritt Street",
+    "suburb": "Lane Cove",
+    "state": "NSW",
+    "postcode": "2066",
+    "district": "village-core",
+    "geo": {
+      "lat": -33.8178,
+      "lng": 151.17108,
+      "elevationAHD": 64.04
+    },
+    "worldPosition": {
+      "x": 229.56,
+      "y": 64.04,
+      "z": 333.4
+    },
+    "facingYawDeg": -98,
+    "assetTier": "modular-kit",
+    "assetId": "bldg_kit_federation_red_brick",
+    "enterable": false,
+    "lotWidthM": 13,
+    "lotDepthM": 28
+  },
+  {
+    "id": "lc-phoenix-001",
+    "streetNumber": "1",
+    "streetName": "Phoenix Street",
+    "suburb": "Lane Cove",
+    "state": "NSW",
+    "postcode": "2066",
+    "landmarkName": "Pottery Green Oval & Bushcare Creek",
+    "district": "village-core",
+    "geo": {
+      "lat": -33.8161,
+      "lng": 151.1714,
+      "elevationAHD": 44.38
+    },
+    "worldPosition": {
+      "x": 259.19,
+      "y": 44.38,
+      "z": 144.47
+    },
+    "facingYawDeg": 0,
+    "assetTier": "hero",
+    "assetId": "env_hero_pottery_green_oval",
+    "enterable": true,
+    "lotWidthM": 120,
+    "lotDepthM": 95
+  },
+  {
+    "id": "lc-little-002",
+    "streetNumber": "2",
+    "streetName": "Little Street",
+    "suburb": "Lane Cove",
+    "state": "NSW",
+    "postcode": "2066",
+    "landmarkName": "Lane Cove Aquatic & Leisure Centre",
+    "district": "village-core",
+    "geo": {
+      "lat": -33.8154,
+      "lng": 151.1705,
+      "elevationAHD": 69.16
+    },
+    "worldPosition": {
+      "x": 175.88,
+      "y": 69.16,
+      "z": 66.68
+    },
+    "facingYawDeg": 90,
+    "assetTier": "hero",
+    "assetId": "bldg_hero_aquatic_centre",
+    "enterable": true,
+    "lotWidthM": 72,
+    "lotDepthM": 54
+  },
+  {
+    "id": "lc-little-006",
+    "streetNumber": "6",
+    "streetName": "Little Street",
+    "suburb": "Lane Cove",
+    "state": "NSW",
+    "postcode": "2066",
+    "landmarkName": "Lane Cove Music & Cultural Centre",
+    "district": "village-core",
+    "geo": {
+      "lat": -33.8158,
+      "lng": 151.1705,
+      "elevationAHD": 65.68
+    },
+    "worldPosition": {
+      "x": 175.88,
+      "y": 65.68,
+      "z": 111.13
+    },
+    "facingYawDeg": 90,
+    "assetTier": "hero",
+    "assetId": "bldg_kit_civic_hall",
+    "enterable": true,
+    "lotWidthM": 28,
+    "lotDepthM": 24
+  },
+  {
+    "id": "lc-longueville-048",
+    "streetNumber": "48",
+    "streetName": "Longueville Road",
+    "suburb": "Lane Cove",
+    "state": "NSW",
+    "postcode": "2066",
+    "landmarkName": "Lane Cove Council Civic Centre",
+    "district": "village-core",
+    "geo": {
+      "lat": -33.8135,
+      "lng": 151.1693,
+      "elevationAHD": 84.15
+    },
+    "worldPosition": {
+      "x": 64.8,
+      "y": 84.15,
+      "z": -144.47
+    },
+    "facingYawDeg": 170,
+    "assetTier": "hero",
+    "assetId": "bldg_hero_civic_centre",
+    "enterable": true,
+    "lotWidthM": 44,
+    "lotDepthM": 32
+  },
+  {
+    "id": "lc-longueville-080",
+    "streetNumber": "80",
+    "streetName": "Longueville Road",
+    "suburb": "Lane Cove",
+    "state": "NSW",
+    "postcode": "2066",
+    "landmarkName": "The Longueville Hotel",
+    "localNickname": "The Longy",
+    "district": "village-core",
+    "geo": {
+      "lat": -33.8142,
+      "lng": 151.1691,
+      "elevationAHD": 85.03
+    },
+    "worldPosition": {
+      "x": 46.28,
+      "y": 85.03,
+      "z": -66.68
+    },
+    "facingYawDeg": -95,
+    "assetTier": "hero",
+    "assetId": "bldg_hero_longueville_hotel",
+    "enterable": true,
+    "lotWidthM": 38,
+    "lotDepthM": 30
+  },
+  {
+    "id": "lc-longueville-104",
+    "streetNumber": "104",
+    "streetName": "Longueville Road",
+    "suburb": "Lane Cove",
+    "state": "NSW",
+    "postcode": "2066",
+    "landmarkName": "Lane Cove Plaza (Pedestrian Core & Cafes)",
+    "district": "village-core",
+    "geo": {
+      "lat": -33.8148,
+      "lng": 151.1686,
+      "elevationAHD": 83.63
+    },
+    "worldPosition": {
+      "x": 0,
+      "y": 83.63,
+      "z": 0
+    },
+    "facingYawDeg": 0,
+    "assetTier": "hero",
+    "assetId": "env_hero_lane_cove_plaza",
+    "enterable": true,
+    "lotWidthM": 58,
+    "lotDepthM": 44
+  },
+  {
+    "id": "lc-library-walk",
+    "streetNumber": "1",
+    "streetName": "Library Walk",
+    "suburb": "Lane Cove",
+    "state": "NSW",
+    "postcode": "2066",
+    "landmarkName": "Lane Cove Library",
+    "district": "village-core",
+    "geo": {
+      "lat": -33.8147,
+      "lng": 151.1698,
+      "elevationAHD": 83.24
+    },
+    "worldPosition": {
+      "x": 111.08,
+      "y": 83.24,
+      "z": -11.11
+    },
+    "facingYawDeg": -90,
+    "assetTier": "hero",
+    "assetId": "bldg_hero_lane_cove_library",
+    "enterable": true,
+    "lotWidthM": 34,
+    "lotDepthM": 26
+  },
+  {
+    "id": "lc-rosenthal-002",
+    "streetNumber": "2",
+    "streetName": "Rosenthal Avenue",
+    "suburb": "Lane Cove",
+    "state": "NSW",
+    "postcode": "2066",
+    "landmarkName": "The Canopy (Village Green, Eat Street & Underground Carpark)",
+    "district": "village-core",
+    "geo": {
+      "lat": -33.8152,
+      "lng": 151.1674,
+      "elevationAHD": 70.59
+    },
+    "worldPosition": {
+      "x": -111.08,
+      "y": 70.59,
+      "z": 44.45
+    },
+    "facingYawDeg": 0,
+    "assetTier": "hero",
+    "assetId": "bldg_hero_the_canopy",
+    "enterable": true,
+    "lotWidthM": 96,
+    "lotDepthM": 74
+  },
+  {
+    "id": "lc-austin-024",
+    "streetNumber": "24",
+    "streetName": "Austin Street",
+    "suburb": "Lane Cove",
+    "state": "NSW",
+    "postcode": "2066",
+    "landmarkName": "Lane Cove Market Square",
+    "district": "village-core",
+    "geo": {
+      "lat": -33.8159,
+      "lng": 151.1684,
+      "elevationAHD": 81.15
+    },
+    "worldPosition": {
+      "x": -18.51,
+      "y": 81.15,
+      "z": 122.25
+    },
+    "facingYawDeg": 90,
+    "assetTier": "hero",
+    "assetId": "bldg_hero_market_square",
+    "enterable": true,
+    "lotWidthM": 62,
+    "lotDepthM": 46
+  },
+  {
+    "id": "lc-epping-interchange",
+    "streetNumber": "1",
+    "streetName": "Epping Road",
+    "suburb": "Lane Cove",
+    "state": "NSW",
+    "postcode": "2066",
+    "landmarkName": "Lane Cove Interchange (Busways Stands A & B)",
+    "district": "village-core",
+    "geo": {
+      "lat": -33.813,
+      "lng": 151.1696,
+      "elevationAHD": 83.18
+    },
+    "worldPosition": {
+      "x": 92.57,
+      "y": 83.18,
+      "z": -200.04
+    },
+    "facingYawDeg": 180,
+    "assetTier": "hero",
+    "assetId": "env_hero_lane_cove_interchange",
+    "enterable": true,
+    "lotWidthM": 52,
+    "lotDepthM": 18
+  },
+  {
+    "id": "lc-longueville-road-056",
+    "streetNumber": "56",
+    "streetName": "Longueville Road",
+    "suburb": "Lane Cove",
+    "state": "NSW",
+    "postcode": "2066",
+    "district": "village-core",
+    "geo": {
+      "lat": -33.8137,
+      "lng": 151.1688,
+      "elevationAHD": 83.51
+    },
+    "worldPosition": {
+      "x": 18.51,
+      "y": 83.51,
+      "z": -122.25
+    },
+    "facingYawDeg": 85,
+    "assetTier": "modular-kit",
+    "assetId": "bldg_kit_village_cafe_awning",
+    "enterable": true,
+    "lotWidthM": 14,
+    "lotDepthM": 22
+  },
+  {
+    "id": "lc-longueville-road-062",
+    "streetNumber": "62",
+    "streetName": "Longueville Road",
+    "suburb": "Lane Cove",
+    "state": "NSW",
+    "postcode": "2066",
+    "district": "village-core",
+    "geo": {
+      "lat": -33.81398,
+      "lng": 151.16882,
+      "elevationAHD": 84
+    },
+    "worldPosition": {
+      "x": 20.36,
+      "y": 84,
+      "z": -91.13
+    },
+    "facingYawDeg": 85,
+    "assetTier": "modular-kit",
+    "assetId": "bldg_kit_north_shore_retail_brick",
+    "enterable": false,
+    "lotWidthM": 14,
+    "lotDepthM": 22
+  },
+  {
+    "id": "lc-longueville-road-068",
+    "streetNumber": "68",
+    "streetName": "Longueville Road",
+    "suburb": "Lane Cove",
+    "state": "NSW",
+    "postcode": "2066",
+    "district": "village-core",
+    "geo": {
+      "lat": -33.81426,
+      "lng": 151.16884,
+      "elevationAHD": 84.45
+    },
+    "worldPosition": {
+      "x": 22.22,
+      "y": 84.45,
+      "z": -60.01
+    },
+    "facingYawDeg": 85,
+    "assetTier": "modular-kit",
+    "assetId": "bldg_kit_modern_glass_midrise",
+    "enterable": false,
+    "lotWidthM": 14,
+    "lotDepthM": 22
+  },
+  {
+    "id": "lc-longueville-road-074",
+    "streetNumber": "74",
+    "streetName": "Longueville Road",
+    "suburb": "Lane Cove",
+    "state": "NSW",
+    "postcode": "2066",
+    "district": "village-core",
+    "geo": {
+      "lat": -33.81454,
+      "lng": 151.16886,
+      "elevationAHD": 84.77
+    },
+    "worldPosition": {
+      "x": 24.07,
+      "y": 84.77,
+      "z": -28.89
+    },
+    "facingYawDeg": 85,
+    "assetTier": "modular-kit",
+    "assetId": "bldg_kit_village_cafe_awning",
+    "enterable": true,
+    "lotWidthM": 14,
+    "lotDepthM": 22
+  },
+  {
+    "id": "lc-longueville-road-086",
+    "streetNumber": "86",
+    "streetName": "Longueville Road",
+    "suburb": "Lane Cove",
+    "state": "NSW",
+    "postcode": "2066",
+    "district": "village-core",
+    "geo": {
+      "lat": -33.81482,
+      "lng": 151.16888,
+      "elevationAHD": 84.9
+    },
+    "worldPosition": {
+      "x": 25.92,
+      "y": 84.9,
+      "z": 2.22
+    },
+    "facingYawDeg": 85,
+    "assetTier": "modular-kit",
+    "assetId": "bldg_kit_north_shore_retail_brick",
+    "enterable": false,
+    "lotWidthM": 14,
+    "lotDepthM": 22
+  },
+  {
+    "id": "lc-longueville-road-092",
+    "streetNumber": "92",
+    "streetName": "Longueville Road",
+    "suburb": "Lane Cove",
+    "state": "NSW",
+    "postcode": "2066",
+    "district": "village-core",
+    "geo": {
+      "lat": -33.8151,
+      "lng": 151.1689,
+      "elevationAHD": 84.83
+    },
+    "worldPosition": {
+      "x": 27.77,
+      "y": 84.83,
+      "z": 33.34
+    },
+    "facingYawDeg": 85,
+    "assetTier": "modular-kit",
+    "assetId": "bldg_kit_modern_glass_midrise",
+    "enterable": false,
+    "lotWidthM": 14,
+    "lotDepthM": 22
+  },
+  {
+    "id": "lc-longueville-road-098",
+    "streetNumber": "98",
+    "streetName": "Longueville Road",
+    "suburb": "Lane Cove",
+    "state": "NSW",
+    "postcode": "2066",
+    "district": "village-core",
+    "geo": {
+      "lat": -33.81538,
+      "lng": 151.16892,
+      "elevationAHD": 84.57
+    },
+    "worldPosition": {
+      "x": 29.62,
+      "y": 84.57,
+      "z": 64.46
+    },
+    "facingYawDeg": 85,
+    "assetTier": "modular-kit",
+    "assetId": "bldg_kit_village_cafe_awning",
+    "enterable": true,
+    "lotWidthM": 14,
+    "lotDepthM": 22
+  },
+  {
+    "id": "lc-longueville-road-110",
+    "streetNumber": "110",
+    "streetName": "Longueville Road",
+    "suburb": "Lane Cove",
+    "state": "NSW",
+    "postcode": "2066",
+    "district": "village-core",
+    "geo": {
+      "lat": -33.81566,
+      "lng": 151.16894,
+      "elevationAHD": 84.2
+    },
+    "worldPosition": {
+      "x": 31.47,
+      "y": 84.2,
+      "z": 95.57
+    },
+    "facingYawDeg": 85,
+    "assetTier": "modular-kit",
+    "assetId": "bldg_kit_north_shore_retail_brick",
+    "enterable": false,
+    "lotWidthM": 14,
+    "lotDepthM": 22
+  },
+  {
+    "id": "lc-longueville-road-118",
+    "streetNumber": "118",
+    "streetName": "Longueville Road",
+    "suburb": "Lane Cove",
+    "state": "NSW",
+    "postcode": "2066",
+    "district": "village-core",
+    "geo": {
+      "lat": -33.81594,
+      "lng": 151.16896,
+      "elevationAHD": 83.8
+    },
+    "worldPosition": {
+      "x": 33.32,
+      "y": 83.8,
+      "z": 126.69
+    },
+    "facingYawDeg": 85,
+    "assetTier": "modular-kit",
+    "assetId": "bldg_kit_modern_glass_midrise",
+    "enterable": false,
+    "lotWidthM": 14,
+    "lotDepthM": 22
+  },
+  {
+    "id": "lc-longueville-road-126",
+    "streetNumber": "126",
+    "streetName": "Longueville Road",
+    "suburb": "Lane Cove",
+    "state": "NSW",
+    "postcode": "2066",
+    "district": "village-core",
+    "geo": {
+      "lat": -33.81622,
+      "lng": 151.16898,
+      "elevationAHD": 83.48
+    },
+    "worldPosition": {
+      "x": 35.18,
+      "y": 83.48,
+      "z": 157.81
+    },
+    "facingYawDeg": 85,
+    "assetTier": "modular-kit",
+    "assetId": "bldg_kit_village_cafe_awning",
+    "enterable": true,
+    "lotWidthM": 14,
+    "lotDepthM": 22
+  },
+  {
+    "id": "lc-longueville-road-134",
+    "streetNumber": "134",
+    "streetName": "Longueville Road",
+    "suburb": "Lane Cove",
+    "state": "NSW",
+    "postcode": "2066",
+    "district": "village-core",
+    "geo": {
+      "lat": -33.8165,
+      "lng": 151.169,
+      "elevationAHD": 83.3
+    },
+    "worldPosition": {
+      "x": 37.03,
+      "y": 83.3,
+      "z": 188.93
+    },
+    "facingYawDeg": 85,
+    "assetTier": "modular-kit",
+    "assetId": "bldg_kit_north_shore_retail_brick",
+    "enterable": false,
+    "lotWidthM": 14,
+    "lotDepthM": 22
+  },
+  {
+    "id": "lc-burns-bay-road-004",
+    "streetNumber": "4",
+    "streetName": "Burns Bay Road",
+    "suburb": "Lane Cove",
+    "state": "NSW",
+    "postcode": "2066",
+    "district": "village-core",
+    "geo": {
+      "lat": -33.8147,
+      "lng": 151.1683,
+      "elevationAHD": 81.48
+    },
+    "worldPosition": {
+      "x": -27.77,
+      "y": 81.48,
+      "z": -11.11
+    },
+    "facingYawDeg": 168,
+    "assetTier": "modular-kit",
+    "assetId": "bldg_kit_village_cafe_awning",
+    "enterable": true,
+    "lotWidthM": 14,
+    "lotDepthM": 22
+  },
+  {
+    "id": "lc-burns-bay-road-010",
+    "streetNumber": "10",
+    "streetName": "Burns Bay Road",
+    "suburb": "Lane Cove",
+    "state": "NSW",
+    "postcode": "2066",
+    "district": "village-core",
+    "geo": {
+      "lat": -33.814817,
+      "lng": 151.16785,
+      "elevationAHD": 76.91
+    },
+    "worldPosition": {
+      "x": -69.42,
+      "y": 76.91,
+      "z": 1.85
+    },
+    "facingYawDeg": 168,
+    "assetTier": "modular-kit",
+    "assetId": "bldg_kit_north_shore_retail_brick",
+    "enterable": false,
+    "lotWidthM": 14,
+    "lotDepthM": 22
+  },
+  {
+    "id": "lc-burns-bay-road-016",
+    "streetNumber": "16",
+    "streetName": "Burns Bay Road",
+    "suburb": "Lane Cove",
+    "state": "NSW",
+    "postcode": "2066",
+    "district": "village-core",
+    "geo": {
+      "lat": -33.814933,
+      "lng": 151.1674,
+      "elevationAHD": 70.76
+    },
+    "worldPosition": {
+      "x": -111.08,
+      "y": 70.76,
+      "z": 14.82
+    },
+    "facingYawDeg": 168,
+    "assetTier": "modular-kit",
+    "assetId": "bldg_kit_modern_glass_midrise",
+    "enterable": false,
+    "lotWidthM": 14,
+    "lotDepthM": 22
+  },
+  {
+    "id": "lc-burns-bay-road-022",
+    "streetNumber": "22",
+    "streetName": "Burns Bay Road",
+    "suburb": "Lane Cove",
+    "state": "NSW",
+    "postcode": "2066",
+    "district": "village-core",
+    "geo": {
+      "lat": -33.81505,
+      "lng": 151.16695,
+      "elevationAHD": 62.1
+    },
+    "worldPosition": {
+      "x": -152.73,
+      "y": 62.1,
+      "z": 27.78
+    },
+    "facingYawDeg": 168,
+    "assetTier": "modular-kit",
+    "assetId": "bldg_kit_village_cafe_awning",
+    "enterable": true,
+    "lotWidthM": 14,
+    "lotDepthM": 22
+  },
+  {
+    "id": "lc-burns-bay-road-028",
+    "streetNumber": "28",
+    "streetName": "Burns Bay Road",
+    "suburb": "Lane Cove",
+    "state": "NSW",
+    "postcode": "2066",
+    "district": "village-core",
+    "geo": {
+      "lat": -33.815167,
+      "lng": 151.1665,
+      "elevationAHD": 53.71
+    },
+    "worldPosition": {
+      "x": -194.39,
+      "y": 53.71,
+      "z": 40.75
+    },
+    "facingYawDeg": 168,
+    "assetTier": "modular-kit",
+    "assetId": "bldg_kit_north_shore_retail_brick",
+    "enterable": false,
+    "lotWidthM": 14,
+    "lotDepthM": 22
+  },
+  {
+    "id": "lc-burns-bay-road-034",
+    "streetNumber": "34",
+    "streetName": "Burns Bay Road",
+    "suburb": "Lane Cove",
+    "state": "NSW",
+    "postcode": "2066",
+    "district": "village-core",
+    "geo": {
+      "lat": -33.815283,
+      "lng": 151.16605,
+      "elevationAHD": 50.82
+    },
+    "worldPosition": {
+      "x": -236.04,
+      "y": 50.82,
+      "z": 53.71
+    },
+    "facingYawDeg": 168,
+    "assetTier": "modular-kit",
+    "assetId": "bldg_kit_modern_glass_midrise",
+    "enterable": false,
+    "lotWidthM": 14,
+    "lotDepthM": 22
+  },
+  {
+    "id": "lc-burns-bay-road-042",
+    "streetNumber": "42",
+    "streetName": "Burns Bay Road",
+    "suburb": "Lane Cove",
+    "state": "NSW",
+    "postcode": "2066",
+    "district": "village-core",
+    "geo": {
+      "lat": -33.8154,
+      "lng": 151.1656,
+      "elevationAHD": 47.98
+    },
+    "worldPosition": {
+      "x": -277.7,
+      "y": 47.98,
+      "z": 66.68
+    },
+    "facingYawDeg": 168,
+    "assetTier": "modular-kit",
+    "assetId": "bldg_kit_village_cafe_awning",
+    "enterable": true,
+    "lotWidthM": 14,
+    "lotDepthM": 22
+  },
+  {
+    "id": "lc-rosenthal-avenue-006",
+    "streetNumber": "6",
+    "streetName": "Rosenthal Avenue",
+    "suburb": "Lane Cove",
+    "state": "NSW",
+    "postcode": "2066",
+    "district": "village-core",
+    "geo": {
+      "lat": -33.8153,
+      "lng": 151.167,
+      "elevationAHD": 63.16
+    },
+    "worldPosition": {
+      "x": -148.11,
+      "y": 63.16,
+      "z": 55.57
+    },
+    "facingYawDeg": 175,
+    "assetTier": "modular-kit",
+    "assetId": "bldg_kit_village_cafe_awning",
+    "enterable": true,
+    "lotWidthM": 14,
+    "lotDepthM": 22
+  },
+  {
+    "id": "lc-rosenthal-avenue-012",
+    "streetNumber": "12",
+    "streetName": "Rosenthal Avenue",
+    "suburb": "Lane Cove",
+    "state": "NSW",
+    "postcode": "2066",
+    "district": "village-core",
+    "geo": {
+      "lat": -33.815433,
+      "lng": 151.1666,
+      "elevationAHD": 54.06
+    },
+    "worldPosition": {
+      "x": -185.13,
+      "y": 54.06,
+      "z": 70.38
+    },
+    "facingYawDeg": 175,
+    "assetTier": "modular-kit",
+    "assetId": "bldg_kit_north_shore_retail_brick",
+    "enterable": false,
+    "lotWidthM": 14,
+    "lotDepthM": 22
+  },
+  {
+    "id": "lc-rosenthal-avenue-018",
+    "streetNumber": "18",
+    "streetName": "Rosenthal Avenue",
+    "suburb": "Lane Cove",
+    "state": "NSW",
+    "postcode": "2066",
+    "district": "village-core",
+    "geo": {
+      "lat": -33.815567,
+      "lng": 151.1662,
+      "elevationAHD": 51.37
+    },
+    "worldPosition": {
+      "x": -222.16,
+      "y": 51.37,
+      "z": 85.2
+    },
+    "facingYawDeg": 175,
+    "assetTier": "modular-kit",
+    "assetId": "bldg_kit_modern_glass_midrise",
+    "enterable": false,
+    "lotWidthM": 14,
+    "lotDepthM": 22
+  },
+  {
+    "id": "lc-rosenthal-avenue-024",
+    "streetNumber": "24",
+    "streetName": "Rosenthal Avenue",
+    "suburb": "Lane Cove",
+    "state": "NSW",
+    "postcode": "2066",
+    "district": "village-core",
+    "geo": {
+      "lat": -33.8157,
+      "lng": 151.1658,
+      "elevationAHD": 48.76
+    },
+    "worldPosition": {
+      "x": -259.19,
+      "y": 48.76,
+      "z": 100.02
+    },
+    "facingYawDeg": 175,
+    "assetTier": "modular-kit",
+    "assetId": "bldg_kit_village_cafe_awning",
+    "enterable": true,
+    "lotWidthM": 14,
+    "lotDepthM": 22
+  },
+  {
+    "id": "lc-birdwood-lane-002",
+    "streetNumber": "2",
+    "streetName": "Birdwood Lane",
+    "suburb": "Lane Cove",
+    "state": "NSW",
+    "postcode": "2066",
+    "district": "village-core",
+    "geo": {
+      "lat": -33.8149,
+      "lng": 151.1678,
+      "elevationAHD": 76.29
+    },
+    "worldPosition": {
+      "x": -74.05,
+      "y": 76.29,
+      "z": 11.11
+    },
+    "facingYawDeg": -90,
+    "assetTier": "modular-kit",
+    "assetId": "bldg_kit_village_cafe_awning",
+    "enterable": true,
+    "lotWidthM": 14,
+    "lotDepthM": 22
+  },
+  {
+    "id": "lc-birdwood-lane-008",
+    "streetNumber": "8",
+    "streetName": "Birdwood Lane",
+    "suburb": "Lane Cove",
+    "state": "NSW",
+    "postcode": "2066",
+    "district": "village-core",
+    "geo": {
+      "lat": -33.81525,
+      "lng": 151.16785,
+      "elevationAHD": 76.67
+    },
+    "worldPosition": {
+      "x": -69.42,
+      "y": 76.67,
+      "z": 50.01
+    },
+    "facingYawDeg": -90,
+    "assetTier": "modular-kit",
+    "assetId": "bldg_kit_north_shore_retail_brick",
+    "enterable": false,
+    "lotWidthM": 14,
+    "lotDepthM": 22
+  },
+  {
+    "id": "lc-birdwood-lane-014",
+    "streetNumber": "14",
+    "streetName": "Birdwood Lane",
+    "suburb": "Lane Cove",
+    "state": "NSW",
+    "postcode": "2066",
+    "district": "village-core",
+    "geo": {
+      "lat": -33.8156,
+      "lng": 151.1679,
+      "elevationAHD": 76.81
+    },
+    "worldPosition": {
+      "x": -64.8,
+      "y": 76.81,
+      "z": 88.91
+    },
+    "facingYawDeg": -90,
+    "assetTier": "modular-kit",
+    "assetId": "bldg_kit_modern_glass_midrise",
+    "enterable": false,
+    "lotWidthM": 14,
+    "lotDepthM": 22
+  }
+]

@@ -10,6 +10,7 @@ import {
   findAddressById,
   formatStreetAddress,
 } from '@cove-vi/world-data';
+import { mountLiveSandboxHud } from './ui/LiveSandboxHud.js';
 
 declare global {
   interface Window {
@@ -70,6 +71,7 @@ async function boot(): Promise<void> {
   }
 
   await engine.loadCustomModel('/assets/p0_lane_cove_plinth.glb');
+  mountLiveSandboxHud(qualityTier, qaMode);
 
   const audit = engine.auditScenePrimitives();
   if (audit.bannedPrimitivesFound > 0) {
