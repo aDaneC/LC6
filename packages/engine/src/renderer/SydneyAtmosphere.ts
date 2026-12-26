@@ -274,7 +274,7 @@ export class SydneyAtmosphere {
       this.hemiLight.intensity = 0.92;
       this.rimLight.color.set('#7fa8e0');
       this.rimLight.intensity = 0.55;
-      scene.fog = new THREE.FogExp2('#dba982', 0.015);
+      scene.fog = new THREE.FogExp2('#dba982', 0.0042);
     } else if (isDuskNight) {
       // Crisp Sydney twilight
       this.uZenithColor.value.set('#0e1a30');
@@ -315,7 +315,7 @@ export class SydneyAtmosphere {
       this.hemiLight.intensity = 1.1;
       this.rimLight.color.set('#ffd7a8');
       this.rimLight.intensity = 0.52;
-      scene.fog = new THREE.FogExp2('#c6dff5', 0.011);
+      scene.fog = new THREE.FogExp2('#c6dff5', 0.0024);
     }
   }
 

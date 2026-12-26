@@ -1,0 +1,21 @@
+{
+  "machine": "sol",
+  "quality": "ultra",
+  "audit": {
+    "totalMeshes": 85,
+    "bannedPrimitivesFound": 0,
+    "violations": []
+  },
+  "metrics": {
+    "fps": 7.7,
+    "frameTimeMs": 129.88,
+    "drawCalls": 85,
+    "triangles": 20243,
+    "qualityTier": "ultra",
+    "rendererBackend": "webgpu",
+    "cameraMode": "qa-locked",
+    "currentAddress": "1 Dorritt Street, Lane Cove NSW 2066",
+    "shaderErrors": 0
+  },
+  "screenshot": "tools/visual-qa/baselines/sol/p3_sol_ultra_dorritt_01_safehouse.png"
+}

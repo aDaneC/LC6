@@ -47,6 +47,18 @@ const CASES: readonly VisualQaCase[] = [
     fileSlug: `p2_${machine}_${quality}_telephoto_bokeh_dof`,
     minMeshes: 1,
   },
+  {
+    label: 'P3 — 1 Dorritt Street Enterable Safehouse (cam_00_dorritt_morning)',
+    query: `/?qa=1&machine=${machine}&quality=${quality}&cam=cam_00_dorritt_morning`,
+    fileSlug: `p3_${machine}_${quality}_dorritt_01_safehouse`,
+    minMeshes: 30,
+  },
+  {
+    label: 'P3 — Pottery Green Oval & Bushcare Creek (cam_00b_pottery_creek)',
+    query: `/?qa=1&machine=${machine}&quality=${quality}&cam=cam_00b_pottery_creek`,
+    fileSlug: `p3_${machine}_${quality}_pottery_green_creek`,
+    minMeshes: 30,
+  },
 ];
 
 async function runVisualQaCase(page: Page, spec: VisualQaCase): Promise<void> {

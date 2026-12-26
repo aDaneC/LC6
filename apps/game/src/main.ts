@@ -42,6 +42,28 @@ const P1_MATERIAL_CALIBRATION_CHECKPOINT: CameraCheckpoint = {
   weather: 'clear',
 };
 
+const P3_DORRITT_SAFEHOUSE_CHECKPOINT: CameraCheckpoint = {
+  id: 'cam_00_dorritt_morning',
+  label: '1 Dorritt St — Player Safehouse Federation Brick Morning Shot',
+  address: '1 Dorritt Street, Lane Cove NSW 2066',
+  position: [10.5, 5.2, 22.0],
+  target: [0.0, 2.6, -1.5],
+  fov: 40,
+  timeOfDay: 8.5,
+  weather: 'clear',
+};
+
+const P3_POTTERY_GREEN_CHECKPOINT: CameraCheckpoint = {
+  id: 'cam_00b_pottery_creek',
+  label: '1 Phoenix St — Pottery Green Oval & Bushcare Sandstone Creek',
+  address: '1 Phoenix Street, Lane Cove NSW 2066',
+  position: [6.0, 16.5, 44.0],
+  target: [2.0, 1.2, 4.0],
+  fov: 42,
+  timeOfDay: 10.25,
+  weather: 'clear',
+};
+
 interface QaSceneSpec {
   readonly checkpoint: CameraCheckpoint;
   readonly assetUrl: string;
@@ -60,6 +82,16 @@ const QA_SCENES: Record<string, QaSceneSpec> = {
     checkpoint: P1_MATERIAL_CALIBRATION_CHECKPOINT,
     assetUrl: '/assets/p1_lane_cove_material_calibration.glb',
     landmark: 'Master 2K PBR Material Library • Look-Dev Strip (9 Materials)',
+  },
+  cam_00_dorritt_morning: {
+    checkpoint: P3_DORRITT_SAFEHOUSE_CHECKPOINT,
+    assetUrl: '/assets/models/bldg_hero_dorritt_01_safehouse.glb',
+    landmark: '1 Dorritt Street — Enterable Federation Brick Safehouse',
+  },
+  cam_00b_pottery_creek: {
+    checkpoint: P3_POTTERY_GREEN_CHECKPOINT,
+    assetUrl: '/assets/models/env_hero_pottery_green_oval.glb',
+    landmark: 'Pottery Green Oval, Speed Cushions & Bushcare Sandstone Creek',
   },
 };
 

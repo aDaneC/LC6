@@ -1,0 +1,21 @@
+{
+  "machine": "sol",
+  "quality": "ultra",
+  "audit": {
+    "totalMeshes": 87,
+    "bannedPrimitivesFound": 0,
+    "violations": []
+  },
+  "metrics": {
+    "fps": 3.8,
+    "frameTimeMs": 263.94,
+    "drawCalls": 102,
+    "triangles": 28759,
+    "qualityTier": "ultra",
+    "rendererBackend": "webgpu",
+    "cameraMode": "qa-locked",
+    "currentAddress": "1 Dorritt Street, Lane Cove NSW 2066",
+    "shaderErrors": 0
+  },
+  "screenshot": "tools/visual-qa/baselines/sol/p3_sol_ultra_pottery_green_creek.png"
+}

@@ -195,5 +195,67 @@
       },
       "sssColor": "#7ea852"
     }
+  },
+  "models": {
+    "bldg_hero_dorritt_01_safehouse": {
+      "id": "bldg_hero_dorritt_01_safehouse",
+      "label": "1 Dorritt Street \u2014 Enterable Federation Brick Safehouse",
+      "tier": "hero",
+      "url": "/assets/models/bldg_hero_dorritt_01_safehouse.glb",
+      "meshes": 85,
+      "triangles": 13686,
+      "sizeKB": 7413.7,
+      "syncId": "SYNC-005"
+    },
+    "bldg_kit_federation_red_brick": {
+      "id": "bldg_kit_federation_red_brick",
+      "label": "Lower North Shore 1920s Federation Red-Brick House Kit",
+      "tier": "modular-kit",
+      "url": "/assets/models/bldg_kit_federation_red_brick.glb",
+      "meshes": 27,
+      "triangles": 5730,
+      "sizeKB": 5313.7,
+      "syncId": "SYNC-005"
+    },
+    "bldg_kit_californian_bungalow": {
+      "id": "bldg_kit_californian_bungalow",
+      "label": "Sydney Californian Bungalow Double-Gable House Kit",
+      "tier": "modular-kit",
+      "url": "/assets/models/bldg_kit_californian_bungalow.glb",
+      "meshes": 31,
+      "triangles": 6160,
+      "sizeKB": 5418.8,
+      "syncId": "SYNC-005"
+    },
+    "bldg_kit_north_shore_duplex": {
+      "id": "bldg_kit_north_shore_duplex",
+      "label": "Lower North Shore Rendered & Timber Batten Duplex Kit",
+      "tier": "modular-kit",
+      "url": "/assets/models/bldg_kit_north_shore_duplex.glb",
+      "meshes": 25,
+      "triangles": 1522,
+      "sizeKB": 2865.3,
+      "syncId": "SYNC-005"
+    },
+    "bldg_kit_modern_townhouse": {
+      "id": "bldg_kit_modern_townhouse",
+      "label": "Lane Cove Contemporary Architectural Townhouse Kit",
+      "tier": "modular-kit",
+      "url": "/assets/models/bldg_kit_modern_townhouse.glb",
+      "meshes": 23,
+      "triangles": 5380,
+      "sizeKB": 3856.6,
+      "syncId": "SYNC-005"
+    },
+    "env_hero_pottery_green_oval": {
+      "id": "env_hero_pottery_green_oval",
+      "label": "1 Phoenix St \u2014 Pottery Green Oval, Bushcare Creek & Speed Cushions",
+      "tier": "hero",
+      "url": "/assets/models/env_hero_pottery_green_oval.glb",
+      "meshes": 87,
+      "triangles": 34940,
+      "sizeKB": 6419.3,
+      "syncId": "SYNC-005"
+    }
   }
 }
