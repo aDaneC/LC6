@@ -7,7 +7,7 @@
 - [x] `[ARI]` Shared contracts (`packages/shared/`): `ultra`/`medium`/`low` quality presets, ENU Lane Cove projection, address & asset manifest schemas
 - [x] `[ARI]` First custom Blender 5.3.1 PBR `.glb` starter asset (bevelled Hawkesbury sandstone plinth + wet asphalt kerb, zero Three.js primitives)
 - [x] `[ARI]` Engine + `CinematicCameraDirector` + `?qa=1` harness + `quality=low` Playwright capture green (visual PNG verified)
-- [ ] `[SOL]` Clone onto RX 9070 rig, run `qa:visual:ultra` & `qa:visual:medium`, lock Phase 0 Ultra visual baselines
+- [x] `[SOL]` Clone onto RX 9070 rig, run `qa:visual:ultra` & `qa:visual:medium`, lock Phase 0 Ultra visual baselines
 
 ## Phase 1 (M1): Lane Cove GIS Truth, Dorritt Street & Village Backbone
 - [ ] `[ARI]` ELVIS 1m LiDAR DEM terrain pipeline + `lane-cove-2066.json` real addresses (`1–36 Dorritt St`, Pottery Green, Little St, Longueville Rd, Burns Bay Rd, Rosenthal Ave)

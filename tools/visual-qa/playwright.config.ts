@@ -1,4 +1,7 @@
+import path from 'node:path';
 import { defineConfig } from '@playwright/test';
+
+const repoRoot = path.resolve(import.meta.dirname, '../..');
 
 const quality = process.env.COVE_QUALITY || 'low';
 const machine = process.env.COVE_MACHINE || 'ari';
@@ -13,7 +16,7 @@ export default defineConfig({
     baseURL: 'http://127.0.0.1:4173',
     viewport: quality === 'low' ? { width: 1280, height: 720 } : { width: 1920, height: 1080 },
     deviceScaleFactor: 1,
-    channel: process.platform === 'darwin' ? 'chrome' : undefined,
+    channel: process.platform === 'darwin' || process.platform === 'win32' ? 'chrome' : undefined,
     launchOptions: {
       args: [
         '--enable-unsafe-webgpu',
@@ -29,7 +32,8 @@ export default defineConfig({
     quality,
   },
   webServer: {
-    command: 'npm run preview --workspace=@cove-vi/game -- --host 127.0.0.1 --port 4173 --strictPort',
+    command: 'node ./node_modules/vite/bin/vite.js preview apps/game --host 127.0.0.1 --port 4173 --strictPort',
+    cwd: repoRoot,
     url: 'http://127.0.0.1:4173',
     reuseExistingServer: !process.env.CI,
     timeout: 20_000,

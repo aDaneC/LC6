@@ -1,0 +1,21 @@
+{
+  "machine": "sol",
+  "quality": "medium",
+  "audit": {
+    "totalMeshes": 16,
+    "bannedPrimitivesFound": 0,
+    "violations": []
+  },
+  "metrics": {
+    "fps": 11.2,
+    "frameTimeMs": 89.28,
+    "drawCalls": 16,
+    "triangles": 8548,
+    "qualityTier": "medium",
+    "rendererBackend": "webgl2",
+    "cameraMode": "qa-locked",
+    "currentAddress": "12 Dorritt Street, Lane Cove NSW 2066",
+    "shaderErrors": 0
+  },
+  "screenshot": "tools/visual-qa/baselines/sol/p0_sol_medium_dorritt_plinth.png"
+}
