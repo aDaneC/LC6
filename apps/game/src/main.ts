@@ -13,6 +13,7 @@ import {
 } from '@cove-vi/shared';
 import {
   LANE_COVE_ALL_ADDRESSES,
+  LANE_COVE_OSM,
   LANE_COVE_ROAD_GRAPH,
   LANE_COVE_TERRAIN,
   findAddressById,
@@ -234,7 +235,7 @@ async function boot(): Promise<void> {
   const hudHandles = mountLiveSandboxHud(qualityTier, qaMode);
 
   if (isLiveWorld) {
-    // Full Playable Live Open-World Lane Cove 3D Assembly!
+    // Full Playable Live Open-World Lane Cove 3D Assembly (SOL WebGPU + ARI Real OSM & Sandbox)!
     const liveWorld = new LiveLaneCoveWorld(
       engine.scene,
       engine.preset,
@@ -244,7 +245,8 @@ async function boot(): Promise<void> {
         sampleElevation: sampleTerrainElevation,
       },
       LANE_COVE_ROAD_GRAPH.roads,
-      LANE_COVE_ALL_ADDRESSES
+      LANE_COVE_ALL_ADDRESSES,
+      LANE_COVE_OSM
     );
 
     const initialSnap = hudHandles.sandbox.getRenderSnapshot();
@@ -259,7 +261,7 @@ async function boot(): Promise<void> {
       pState.x = dorrittHome.worldPosition.x + 11.4;
       pState.z = dorrittHome.worldPosition.z + 2.4;
       pState.y = homeGroundY + 0.14;
-      pState.yawRad = Math.PI * 0.28;
+      pState.yawRad = Math.PI * 0.45;
       const homeUte = hudHandles.sandbox.vehicles
         .getAllVehicles()
         .find((v) => v.id === 'veh-player-dorritt-ute');
@@ -283,7 +285,7 @@ async function boot(): Promise<void> {
 
     if (qaMode) {
       // Hero street view from Dorritt St looking squarely at 1 Dorritt St Safehouse facade,
-      // driveway Tradie 4x4 Ute, Player character, Dorritt St asphalt & neighboring homes!
+      // driveway Tradie 4x4 Ute, Player character, OSM Dorritt St asphalt & leafy Lane Cove!
       const liveQaCheckpoint: CameraCheckpoint = {
         id: 'cam_live_open_world_dorritt',
         label: 'Live Open World — 1 Dorritt St Safehouse, Parked Tradie Ute & Dorritt Street',
@@ -298,81 +300,89 @@ async function boot(): Promise<void> {
       if (camEl) camEl.textContent = 'CAM: QA-LOCKED (cam_live_open_world_dorritt)';
       if (landmarkEl) {
         landmarkEl.textContent =
-          'Live Lane Cove Open World • 1 Dorritt St Safehouse, DEM Terrain & 13 LHD Roads';
+          'Live Lane Cove Open World • 1 Dorritt St Safehouse, Real OSM Streets & 255 Buildings';
       }
     } else {
-      // Playable WASD / Driving / Third-Person Camera Loop
-      const keys = new Set<string>();
-      window.addEventListener('keydown', (e) => keys.add(e.key.toLowerCase()));
-      window.addEventListener('keyup', (e) => keys.delete(e.key.toLowerCase()));
-
+      // Unified Playable Camera (Pointer Lock OR Click-and-Drag Orbit + Scroll Zoom)
+      // ARI's LiveSandboxHud drives WASD/Shift/Space/F/E/X/P/Tab/R & Web Audio!
       engine.director.setMode('third-person');
       const subjectPos = new THREE.Vector3(px, py, pz);
+      const prevSubjectPos = subjectPos.clone();
       const subjectVel = new THREE.Vector3();
+      engine.director.snapToSubject(subjectPos, readySnap.player.yawRad, false);
+      if (camEl) {
+        camEl.textContent = 'CAM: THIRD-PERSON (Click/Drag Mouse Look • Scroll Zoom • C Switch)';
+      }
 
-      window.addEventListener('keydown', (e) => {
-        if (e.key.toLowerCase() === 'f') {
-          const p = hudHandles.sandbox.player.state;
-          if (p.currentVehicleId) {
-            p.currentVehicleId = null;
-            p.posture = 'standing';
-          } else {
-            const nearby = hudHandles.sandbox.vehicles
-              .getAllVehicles()
-              .find((v) => Math.hypot(v.x - p.x, v.z - p.z) < 12);
-            if (nearby) {
-              p.currentVehicleId = nearby.id;
-              p.posture = 'driving';
-            }
-          }
+      let isDragging = false;
+      let lastMouseX = 0;
+      let lastMouseY = 0;
+
+      viewport.addEventListener('mousedown', (e) => {
+        if (e.button !== 0) return;
+        isDragging = true;
+        lastMouseX = e.clientX;
+        lastMouseY = e.clientY;
+      });
+      viewport.addEventListener('dblclick', () => {
+        if (document.pointerLockElement !== viewport) {
+          viewport.requestPointerLock?.();
         }
       });
+      window.addEventListener('mouseup', () => {
+        isDragging = false;
+      });
+      window.addEventListener('mousemove', (e) => {
+        if (document.pointerLockElement === viewport) {
+          engine.director.addLookDelta(e.movementX, e.movementY);
+        } else if (isDragging) {
+          const dx = e.clientX - lastMouseX;
+          const dy = e.clientY - lastMouseY;
+          lastMouseX = e.clientX;
+          lastMouseY = e.clientY;
+          engine.director.addLookDelta(dx, dy, 0.0045);
+        }
+      });
+      viewport.addEventListener(
+        'wheel',
+        (e) => {
+          e.preventDefault();
+          engine.director.addZoomDelta(e.deltaY);
+        },
+        { passive: false }
+      );
 
       engine.setFrameCallback((dt) => {
-        const p = hudHandles.sandbox.player.state;
-        const driving = Boolean(p.currentVehicleId);
-        const speed = driving
-          ? keys.has('shift') ? 24 : 15
-          : keys.has('shift') ? 7.5 : 4.2;
+        const pState = hudHandles.sandbox.player.state;
+        const driving = Boolean(pState.currentVehicleId);
+        const onTransit = Boolean(pState.currentTransitServiceId);
 
-        let mx = 0;
-        let mz = 0;
-        if (keys.has('w') || keys.has('arrowup')) mz += 1;
-        if (keys.has('s') || keys.has('arrowdown')) mz -= 1;
-        if (keys.has('a') || keys.has('arrowleft')) mx -= 1;
-        if (keys.has('d') || keys.has('arrowright')) mx += 1;
-
-        const len = Math.hypot(mx, mz);
-        if (len > 0) {
-          mx /= len;
-          mz /= len;
-          p.x += mx * speed * dt;
-          p.z += mz * speed * dt;
-          p.y = sampleTerrainElevation(p.x, p.z);
-          p.yawRad = Math.atan2(mx, mz);
-          subjectVel.set(mx * speed, 0, mz * speed);
-          if (driving && p.currentVehicleId) {
-            const veh = hudHandles.sandbox.vehicles.getVehicle(p.currentVehicleId);
-            if (veh) {
-              veh.x = p.x;
-              veh.y = p.y;
-              veh.z = p.z;
-              veh.headingRad = p.yawRad;
-            }
-          }
-        } else {
-          subjectVel.set(0, 0, 0);
+        // When walking on foot, align movement forward direction with where the camera looks
+        if (!driving && !onTransit && engine.director.getMode() !== 'cinematic-auto') {
+          pState.yawRad = engine.director.getLookYaw();
         }
 
         const snap = hudHandles.sandbox.getRenderSnapshot();
-        const curY = sampleTerrainElevation(snap.player.x, snap.player.z);
+        const curY = Math.max(
+          sampleTerrainElevation(snap.player.x, snap.player.z),
+          snap.player.y
+        );
         subjectPos.set(snap.player.x, curY, snap.player.z);
+        if (dt > 0.0001) {
+          subjectVel.copy(subjectPos).sub(prevSubjectPos).divideScalar(dt);
+        }
+        prevSubjectPos.copy(subjectPos);
+
+        const horizSpeed = Math.hypot(subjectVel.x, subjectVel.z);
         liveWorld.syncFromSnapshot(snap, engine.director.getMode() === 'first-person');
         engine.atmosphere.setFocusCenter(snap.player.x, curY, snap.player.z);
         engine.director.update(dt, false, {
           subjectPosition: subjectPos,
           subjectVelocity: subjectVel,
-          walkCadence: len > 0 && !driving ? 1 : 0,
+          subjectYawRad: snap.player.yawRad,
+          isDriving: driving,
+          sampleGroundY: sampleTerrainElevation,
+          walkCadence: !driving && !onTransit && horizSpeed > 0.4 ? 1 : 0,
         });
       });
     }

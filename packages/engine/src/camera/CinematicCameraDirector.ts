@@ -25,6 +25,9 @@ export interface CameraMotionInput {
   readonly subjectPosition?: THREE.Vector3;
   readonly subjectVelocity?: THREE.Vector3;
   readonly subjectForward?: THREE.Vector3;
+  readonly subjectYawRad?: number;
+  readonly isDriving?: boolean;
+  readonly sampleGroundY?: (x: number, z: number) => number;
   readonly walkCadence?: number; // 0..1 when walking/jogging
 }
 
@@ -86,6 +89,10 @@ export class CinematicCameraDirector {
   private photoModeActive = false;
 
   private orbitAngle = 0.65;
+  private lookYawRad = 1.45; // Direction camera looks toward (+sin(yaw), +cos(yaw))
+  private lookPitchRad = 0.22; // Elevation angle above horizon (rad)
+  private userDistanceScale = 1.0;
+  private manualLookCooldown = 0;
   private rigElapsed = 0;
   private elapsed = 0;
   private readonly rigDurationSeconds = 7.5;
@@ -143,6 +150,69 @@ export class CinematicCameraDirector {
 
   public setThirdPersonFraming(framing: ThirdPersonFraming): void {
     this.framing = framing;
+  }
+
+  public getLookYaw(): number {
+    return this.lookYawRad;
+  }
+
+  /** Applies mouse movement (pixels) to smoothly rotate third-person / first-person / photo camera. */
+  public addLookDelta(dxPixels: number, dyPixels: number, sensitivity = 0.0032): void {
+    if (this.photoModeActive) {
+      this.photoSettings.yawRad -= dxPixels * sensitivity;
+      this.photoSettings.pitchRad = THREE.MathUtils.clamp(
+        this.photoSettings.pitchRad + dyPixels * sensitivity,
+        -0.35,
+        1.15
+      );
+      return;
+    }
+    this.lookYawRad -= dxPixels * sensitivity;
+    const minPitch = this.mode === 'first-person' ? -0.95 : -0.18;
+    const maxPitch = this.mode === 'first-person' ? 0.95 : 1.05;
+    this.lookPitchRad = THREE.MathUtils.clamp(
+      this.lookPitchRad + dyPixels * sensitivity,
+      minPitch,
+      maxPitch
+    );
+    this.manualLookCooldown = 2.4;
+  }
+
+  /** Zooms third-person or photo mode camera distance via scroll wheel. */
+  public addZoomDelta(deltaY: number): void {
+    if (this.photoModeActive) {
+      this.photoSettings.distance = THREE.MathUtils.clamp(
+        this.photoSettings.distance + deltaY * 0.004,
+        1.4,
+        18.0
+      );
+      return;
+    }
+    this.userDistanceScale = THREE.MathUtils.clamp(
+      this.userDistanceScale + deltaY * 0.0008,
+      0.65,
+      2.0
+    );
+  }
+
+  /** Immediately snaps the camera behind the subject (no long fly-in from origin on spawn). */
+  public snapToSubject(pos: THREE.Vector3, yawRad: number, isDriving = false): void {
+    this.lookYawRad = yawRad;
+    this.lookPitchRad = isDriving ? 0.24 : 0.22;
+    this.target.set(pos.x, pos.y + (isDriving ? 1.45 : 1.55), pos.z);
+    const dist = (isDriving ? 7.2 : 4.6) * this.userDistanceScale;
+    const horiz = Math.cos(this.lookPitchRad) * dist;
+    const vert = Math.sin(this.lookPitchRad) * dist;
+    this.desiredPos.set(
+      this.target.x - Math.sin(this.lookYawRad) * horiz,
+      this.target.y + vert,
+      this.target.z - Math.cos(this.lookYawRad) * horiz
+    );
+    this.desiredTarget.copy(this.target);
+    this.camera.position.copy(this.desiredPos);
+    this.currentLook.copy(this.desiredTarget);
+    this.camera.lookAt(this.currentLook);
+    this.camera.updateProjectionMatrix();
   }
 
   public setMode(mode: CameraMode): void {
@@ -286,11 +356,19 @@ export class CinematicCameraDirector {
     }
 
     if (motion?.subjectPosition) {
-      this.target.copy(motion.subjectPosition).add(new THREE.Vector3(0, 0.72, 0));
+      const targetHeight = motion.isDriving ? 1.45 : 1.58;
+      this.target.set(
+        motion.subjectPosition.x,
+        motion.subjectPosition.y + targetHeight,
+        motion.subjectPosition.z
+      );
     }
 
     const speed = motion?.subjectVelocity ? motion.subjectVelocity.length() : 0;
-    const smooth = 1 - Math.exp(-6.5 * dt);
+    const smooth = 1 - Math.exp(-9.5 * dt);
+    if (this.manualLookCooldown > 0) {
+      this.manualLookCooldown = Math.max(0, this.manualLookCooldown - dt);
+    }
 
     if (this.mode === 'cinematic-auto') {
       this.rigElapsed += dt;
@@ -309,24 +387,59 @@ export class CinematicCameraDirector {
     }
 
     if (this.mode === 'third-person') {
-      const dist = this.framing === 'close' ? 3.0 : this.framing === 'wide' ? 5.2 : 4.0;
-      const height = this.framing === 'close' ? 1.45 : this.framing === 'wide' ? 2.15 : 1.75;
+      // Gently align camera behind a moving vehicle when the user isn't actively orbiting
+      if (
+        motion?.isDriving &&
+        motion.subjectYawRad !== undefined &&
+        speed > 1.2 &&
+        this.manualLookCooldown <= 0
+      ) {
+        let diff = motion.subjectYawRad - this.lookYawRad;
+        while (diff > Math.PI) diff -= Math.PI * 2;
+        while (diff < -Math.PI) diff += Math.PI * 2;
+        this.lookYawRad += diff * (1 - Math.exp(-3.2 * dt));
+      }
+
+      const baseDist = motion?.isDriving
+        ? 7.2
+        : this.framing === 'close'
+          ? 3.4
+          : this.framing === 'wide'
+            ? 5.8
+            : 4.5;
+      const dist = baseDist * this.userDistanceScale;
       const cadence = motion?.walkCadence ?? 0;
-      const bobY = Math.sin(this.elapsed * 9.5) * 0.025 * cadence;
-      const lookAhead = motion?.subjectVelocity
-        ? motion.subjectVelocity.clone().multiplyScalar(0.22)
-        : new THREE.Vector3();
+      const bobY = motion?.isDriving ? 0 : Math.sin(this.elapsed * 9.0) * 0.02 * cadence;
+
+      const horiz = Math.cos(this.lookPitchRad) * dist;
+      const vert = Math.sin(this.lookPitchRad) * dist;
+      // Slight GTA over-the-shoulder right offset on foot
+      const shoulderOffset = motion?.isDriving ? 0 : 0.38;
+      const rightX = -Math.cos(this.lookYawRad);
+      const rightZ = Math.sin(this.lookYawRad);
 
       this.desiredPos.set(
-        this.target.x + Math.cos(this.orbitAngle) * dist,
-        this.target.y + height - 0.72 + bobY,
-        this.target.z + Math.sin(this.orbitAngle) * dist
+        this.target.x - Math.sin(this.lookYawRad) * horiz + rightX * shoulderOffset,
+        this.target.y + vert + bobY,
+        this.target.z - Math.cos(this.lookYawRad) * horiz + rightZ * shoulderOffset
       );
-      this.desiredTarget.copy(this.target).add(lookAhead);
 
-      // Subtle speed-reactive FOV expansion when driving/sprinting
-      const baseFov = this.framing === 'close' ? 44 : this.framing === 'wide' ? 54 : 48;
-      this.desiredFov = Math.min(68, baseFov + speed * 0.45);
+      // Clamp camera cleanly above Lane Cove DEM terrain so it never clips underground
+      if (motion?.sampleGroundY) {
+        const minCamY = motion.sampleGroundY(this.desiredPos.x, this.desiredPos.z) + 0.85;
+        if (this.desiredPos.y < minCamY) {
+          this.desiredPos.y = minCamY;
+        }
+      }
+
+      this.desiredTarget.set(
+        this.target.x + Math.sin(this.lookYawRad) * 1.8 + rightX * (shoulderOffset * 0.5),
+        this.target.y + 0.12,
+        this.target.z + Math.cos(this.lookYawRad) * 1.8 + rightZ * (shoulderOffset * 0.5)
+      );
+
+      const baseFov = motion?.isDriving ? 56 : this.framing === 'close' ? 46 : this.framing === 'wide' ? 56 : 50;
+      this.desiredFov = Math.min(72, baseFov + speed * 0.38);
 
       this.camera.position.lerp(this.desiredPos, smooth);
       this.currentLook.lerp(this.desiredTarget, smooth);
@@ -337,17 +450,22 @@ export class CinematicCameraDirector {
     }
 
     if (this.mode === 'first-person') {
-      const cadence = motion?.walkCadence ?? 0.15;
-      const bobY = Math.sin(this.elapsed * 9.0) * 0.022 * cadence;
-      const bobX = Math.cos(this.elapsed * 4.5) * 0.012 * cadence;
-      this.desiredPos.set(
-        this.target.x + bobX,
-        this.target.y + 0.93 + bobY,
-        this.target.z + 2.2
+      const cadence = motion?.walkCadence ?? 0;
+      const bobY = motion?.isDriving ? 0 : Math.sin(this.elapsed * 9.0) * 0.025 * cadence;
+      const eyeY = motion?.isDriving ? this.target.y + 0.15 : this.target.y + 0.12 + bobY;
+      this.desiredPos.set(this.target.x, eyeY, this.target.z);
+
+      const cosP = Math.cos(this.lookPitchRad);
+      this.desiredTarget.set(
+        this.desiredPos.x + Math.sin(this.lookYawRad) * cosP * 12,
+        this.desiredPos.y - Math.sin(this.lookPitchRad) * 12,
+        this.desiredPos.z + Math.cos(this.lookYawRad) * cosP * 12
       );
-      this.desiredTarget.set(this.target.x, this.target.y + 0.35, this.target.z);
-      this.camera.position.lerp(this.desiredPos, 1 - Math.exp(-14 * dt));
-      this.currentLook.lerp(this.desiredTarget, 1 - Math.exp(-14 * dt));
+
+      this.camera.position.copy(this.desiredPos);
+      this.currentLook.copy(this.desiredTarget);
+      this.camera.fov = THREE.MathUtils.lerp(this.camera.fov, 68, smooth);
+      this.camera.updateProjectionMatrix();
       this.camera.lookAt(this.currentLook);
     }
   }

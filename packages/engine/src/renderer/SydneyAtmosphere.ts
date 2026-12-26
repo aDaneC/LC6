@@ -8,6 +8,7 @@ import {
   positionLocal,
   positionWorld,
   pow,
+  sin,
   smoothstep,
   time,
   uniform,
@@ -95,13 +96,26 @@ export class SydneyAtmosphere {
     const groundFade = smoothstep(float(-0.18), float(0.02), elev);
     const baseSky = mix(this.uGroundColor, upperSky, groundFade);
 
-    // Mie solar halo + crisp Sydney solar disc (muted during overcast/rain)
+    // Mie solar halo + crisp Sydney solar disc + layered drifting cumulus clouds
     const sunDot = dot(dir, this.uSunDirection).max(0.0);
-    const sunHalo = pow(sunDot, float(24.0)).mul(0.42).mul(float(1.0).sub(this.uOvercast.mul(0.8)));
+    const sunHalo = pow(sunDot, float(24.0)).mul(0.36).mul(float(1.0).sub(this.uOvercast.mul(0.8)));
     const sunDisc = smoothstep(float(0.9985), float(0.9996), sunDot)
       .mul(2.4)
       .mul(float(1.0).sub(this.uOvercast.mul(0.92)));
-    const finalSky = baseSky.add(this.uSunColor.mul(sunHalo.add(sunDisc)));
+
+    // Projected dome cloud plane with multi-octave FBM-like Sydney coastal cumulus
+    const cloudMaskElev = smoothstep(float(0.05), float(0.28), elev);
+    const cUvX = dir.x.div(elev.max(0.12)).mul(1.25).add(time.mul(0.012));
+    const cUvZ = dir.z.div(elev.max(0.12)).mul(1.25).add(time.mul(0.008));
+    const c1 = sin(cUvX.mul(1.7).add(sin(cUvZ.mul(1.3)))).mul(0.5).add(0.5);
+    const c2 = sin(cUvX.mul(3.9).sub(cUvZ.mul(3.1))).mul(0.5).add(0.5);
+    const c3 = sin(cUvX.mul(8.2).add(cUvZ.mul(7.4))).mul(0.5).add(0.5);
+    const cloudField = c1.mul(0.55).add(c2.mul(0.30)).add(c3.mul(0.15));
+    const cloudCoverage = smoothstep(float(0.58), float(0.82), cloudField).mul(cloudMaskElev);
+    const cloudLit = mix(color('#b7c7d8'), color('#fffdf7'), smoothstep(float(0.35), float(0.92), cloudField).mul(0.75).add(sunDot.mul(0.25)));
+    const skyWithClouds = mix(baseSky, cloudLit, cloudCoverage.mul(0.72).mul(float(1.0).sub(this.uOvercast.mul(0.55))));
+
+    const finalSky = skyWithClouds.add(this.uSunColor.mul(sunHalo.add(sunDisc)));
     skyMat.colorNode = finalSky;
 
     this.skyMesh = new THREE.Mesh(skyGeo, skyMat);
@@ -308,21 +322,21 @@ export class SydneyAtmosphere {
       this.rimLight.intensity = 0.45;
       scene.fog = new THREE.FogExp2('#b9c6d4', 0.016);
     } else {
-      // Crisp high-UV Sydney Lower North Shore clear sky
-      this.uZenithColor.value.set('#2264bf');
-      this.uHorizonColor.value.set('#c4dff7');
-      this.uGroundColor.value.set('#7b8fa3');
-      this.uSunColor.value.set('#fff6e0');
-      this.sunLight.color.set('#fff3db');
-      this.sunLight.intensity = 3.1;
-      this.hemiLight.color.set('#9dc6f2');
-      this.hemiLight.groundColor.set('#806952');
-      this.hemiLight.intensity = 1.1;
-      this.rimLight.color.set('#ffd7a8');
-      this.rimLight.intensity = 0.52;
+      // Crisp high-UV Sydney Lower North Shore clear sky with strong sunlit/shadow contrast
+      this.uZenithColor.value.set('#1450a8');
+      this.uHorizonColor.value.set('#9ec9ee');
+      this.uGroundColor.value.set('#4c5c44');
+      this.uSunColor.value.set('#fff5dc');
+      this.sunLight.color.set('#fff1d4');
+      this.sunLight.intensity = 3.65;
+      this.hemiLight.color.set('#82b4eb');
+      this.hemiLight.groundColor.set('#5a4f3b');
+      this.hemiLight.intensity = 0.78;
+      this.rimLight.color.set('#ffd29c');
+      this.rimLight.intensity = 0.42;
       scene.fog = new THREE.FogExp2(
-        '#c6dff5',
-        this.isOpenWorldFocus ? 0.00085 : 0.0024
+        '#a8cde9',
+        this.isOpenWorldFocus ? 0.00042 : 0.0022
       );
     }
   }

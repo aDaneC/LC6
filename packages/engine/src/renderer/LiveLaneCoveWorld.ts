@@ -6,9 +6,11 @@ import {
   float,
   fract,
   mix,
+  normalWorld,
   positionWorld,
   sin,
   smoothstep,
+  texture,
   time,
   uv,
 } from 'three/tsl';
@@ -32,6 +34,29 @@ export interface LiveRoadInput {
   readonly laneWidthM: number;
   readonly hasBusLane24h?: boolean;
   readonly points: readonly (readonly [number, number, number])[];
+}
+
+export interface LiveOsmRoadInput {
+  readonly osmId: number;
+  readonly name?: string;
+  readonly highway: string;
+  readonly lanes?: number;
+  readonly pointsXZ: readonly (readonly [number, number])[];
+}
+
+export interface LiveOsmBuildingInput {
+  readonly osmId: number;
+  readonly name?: string;
+  readonly buildingType: string;
+  readonly levels: number;
+  readonly heightM: number;
+  readonly centroidXZ: readonly [number, number];
+  readonly footprintXZ: readonly (readonly [number, number])[];
+}
+
+export interface LiveOsmDatasetInput {
+  readonly buildings: readonly LiveOsmBuildingInput[];
+  readonly roads: readonly LiveOsmRoadInput[];
 }
 
 export interface LiveParcelInput {
@@ -112,18 +137,25 @@ const NPC_ROLE_TO_ASSET: Record<string, string> = {
   barista: 'npc_cafe_local',
 };
 
+interface LoadedPbrSet {
+  albedo: THREE.Texture;
+  normal: THREE.Texture;
+  orm: THREE.Texture;
+}
+
 /**
- * Live Open-World Lane Cove 3D Scene Assembler (`SOL-07`).
+ * Live Open-World Lane Cove 3D Scene Assembler (`SOL-07` / `SOL-08` Unified).
  *
- * Builds real DEM terrain + all 13 LHD road ribbons + harbour water using custom
- * BufferGeometries (zero basic Three.js primitives), streams custom Blender PBR `.glb`
- * parcels around the player, and syncs live vehicles, Busways Route 261/253/254 buses,
- * Sydney Ferry F8, AI traffic, and living NPCs every frame from SandboxGameController.
+ * Combines ARI COMPUTER's real OpenStreetMap Lane Cove geometry (255 building footprints,
+ * 353 curved road polylines across 40 named streets, 40x40 ELVIS DEM terrain, 60Hz sandbox)
+ * with SOL COMPUTER's 2K/1K PBR materials, TSL terrain/road shaders, 61 custom Blender
+ * `.glb` hero/kit/vehicle/NPC assets, and leafy Sydney streetscapes (zero basic primitives).
  */
 export class LiveLaneCoveWorld {
   public readonly root = new THREE.Group();
 
   private readonly gltfLoader = new GLTFLoader();
+  private readonly texLoader = new THREE.TextureLoader();
   private readonly modelTemplates = new Map<string, Promise<THREE.Group | null>>();
   private readonly parcelGroups = new Map<string, THREE.Group>();
   private readonly dynamicGroups = new Map<string, THREE.Group>();
@@ -141,7 +173,8 @@ export class LiveLaneCoveWorld {
     tslUniforms: TslSurfaceUniforms,
     terrain: LiveTerrainInput,
     roads: readonly LiveRoadInput[],
-    parcels: readonly LiveParcelInput[]
+    parcels: readonly LiveParcelInput[],
+    osmData?: LiveOsmDatasetInput
   ) {
     this.preset = preset;
     this.tslUniforms = tslUniforms;
@@ -150,10 +183,33 @@ export class LiveLaneCoveWorld {
     this.root.name = 'LiveLaneCoveOpenWorld';
     scene.add(this.root);
 
-    this.buildDemTerrainMesh(terrain);
+    const turfTex = this.loadPbrSet('mat_sydney_turf_ground', 1.0);
+    const sandstoneTex = this.loadPbrSet('mat_hawkesbury_sandstone', 1.0);
+    const asphaltTex = this.loadPbrSet('mat_sydney_asphalt_wet', 1.0);
+    const brickTex = this.loadPbrSet('mat_federation_red_brick', 1.0);
+    const roofTex = this.loadPbrSet('mat_terracotta_roof_tile', 1.0);
+    const colorbondTex = this.loadPbrSet('mat_colorbond_corrugated', 1.0);
+    const paverTex = this.loadPbrSet('mat_concrete_paver_plaza', 1.0);
+
+    this.buildDemTerrainMesh(terrain, turfTex, sandstoneTex);
     this.buildHarbourWaterMesh();
-    this.buildRoadRibbons(roads, terrain.sampleElevation);
-    // Load distant Sydney CBD Skyline & Harbour Bridge HLOD across Lane Cove River
+    this.buildRoadRibbons(roads, osmData?.roads ?? [], terrain.sampleElevation, asphaltTex, paverTex);
+
+    if (osmData && osmData.buildings.length > 0) {
+      this.buildOsmNeighborhoodBuildings(
+        osmData.buildings,
+        parcels,
+        terrain.sampleElevation,
+        brickTex,
+        sandstoneTex,
+        roofTex,
+        colorbondTex
+      );
+    }
+
+    this.buildLeafyStreetTrees(osmData?.roads ?? [], terrain.sampleElevation);
+
+    // Distant Sydney CBD Skyline & Harbour Bridge HLOD across Lane Cove River
     void this.mountStaticLandmark(
       'hlod-sydney-cbd-skyline',
       'env_hero_sydney_cbd_skyline_hlod',
@@ -162,22 +218,43 @@ export class LiveLaneCoveWorld {
       2050,
       Math.PI * 0.12
     );
-    // Friendly Lane Cove Pottery Green Dog relaxing on the Dorritt St verge near Pottery Green
+    // Friendly Pottery Green Dog near Pottery Green oval
     void this.mountStaticLandmark(
       'npc-pottery-green-dog-dorritt',
       'npc_pottery_green_dog',
-      -26,
-      terrain.sampleElevation(-26, -18),
-      -18,
+      108,
+      terrain.sampleElevation(108, 132),
+      132,
       Math.PI * 0.35
     );
   }
 
+  private loadPbrSet(matId: string, repeat: number): LoadedPbrSet {
+    const setup = (url: string, isSRGB: boolean) => {
+      const tex = this.texLoader.load(url);
+      tex.wrapS = THREE.RepeatWrapping;
+      tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(repeat, repeat);
+      tex.anisotropy = this.preset.tier === 'low' ? 2 : 8;
+      if (isSRGB) tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    };
+    return {
+      albedo: setup(`/assets/materials/${matId}/albedo.png`, true),
+      normal: setup(`/assets/materials/${matId}/normal.png`, false),
+      orm: setup(`/assets/materials/${matId}/orm.png`, false),
+    };
+  }
+
   /**
-   * Builds the real Lane Cove peninsula heightfield BufferGeometry from ELVIS DEM grid
-   * with elevation/slope biome shading (bushland valleys, sandstone ridges, foreshore).
+   * Builds the real Lane Cove peninsula DEM terrain using normal-mapped PBR Sydney Kikuyu
+   * turf blended with Hawkesbury sandstone on steeper slopes & bushland valleys.
    */
-  private buildDemTerrainMesh(terrain: LiveTerrainInput): void {
+  private buildDemTerrainMesh(
+    terrain: LiveTerrainInput,
+    turfTex: LoadedPbrSet,
+    sandstoneTex: LoadedPbrSet
+  ): void {
     const { cols, rows, cellSizeM, minX, minZ, heights } = terrain;
     const vertCount = cols * rows;
     const positions = new Float32Array(vertCount * 3);
@@ -194,27 +271,24 @@ export class LiveLaneCoveWorld {
         positions[idx * 3] = x;
         positions[idx * 3 + 1] = y;
         positions[idx * 3 + 2] = z;
-        uvs[idx * 2] = (c / (cols - 1)) * 32;
-        uvs[idx * 2 + 1] = (r / (rows - 1)) * 32;
+        // Tile PBR turf cleanly every ~7.5 meters across the 2km peninsula
+        uvs[idx * 2] = x / 7.5;
+        uvs[idx * 2 + 1] = z / 7.5;
 
-        // Biome color blend: sandy harbour foreshore -> lush Sydney bushland -> leafy plateau
-        let cr = 0.24;
-        let cg = 0.42;
-        let cb = 0.19;
-        if (y < 4.0) {
-          cr = 0.64;
-          cg = 0.56;
-          cb = 0.40;
-        } else if (y < 38.0) {
-          // Bushland creek valley & sandstone cliffs
-          cr = 0.22;
-          cg = 0.36;
-          cb = 0.17;
-        } else if (y > 76.0) {
-          // Urban Lane Cove Village ridge (paved/suburban lawn tone)
-          cr = 0.32;
-          cg = 0.44;
-          cb = 0.25;
+        // Subtle macro biome tint multiplying the detailed PBR turf texture
+        let cr = 0.88;
+        let cg = 0.94;
+        let cb = 0.84;
+        if (y < 4.5) {
+          // Sandy foreshore near Tambourine Bay & Lane Cove River
+          cr = 1.15;
+          cg = 1.02;
+          cb = 0.78;
+        } else if (y < 42.0) {
+          // Shaded deep eucalyptus bushland gully
+          cr = 0.74;
+          cg = 0.86;
+          cb = 0.72;
         }
         colors[idx * 3] = cr;
         colors[idx * 3 + 1] = cg;
@@ -241,24 +315,30 @@ export class LiveLaneCoveWorld {
     geo.computeVertexNormals();
 
     const mat = new THREE.MeshStandardNodeMaterial({
+      name: 'LaneCove_DEM_PBR_Terrain',
       vertexColors: true,
+      map: turfTex.albedo,
+      normalMap: turfTex.normal,
+      normalScale: new THREE.Vector2(0.85, 0.85),
       roughness: 0.92,
       metalness: 0.0,
     });
+
     if (this.preset.tier !== 'low') {
-      // Multi-scale procedural TSL Sydney turf, leaf-litter & sandstone outcrop variation
-      const n1 = sin(positionWorld.x.mul(0.22).add(positionWorld.z.mul(0.18)))
-        .mul(sin(positionWorld.x.mul(-0.15).add(positionWorld.z.mul(0.27))))
+      const grassUv = positionWorld.xz.div(7.5);
+      const rockUv = positionWorld.xz.div(4.5);
+      const turfSample = texture(turfTex.albedo, grassUv).rgb;
+      const rockSample = texture(sandstoneTex.albedo, rockUv).rgb;
+      // Macro organic variation breaks up texture repetition completely across the hillside
+      const macro = sin(positionWorld.x.mul(0.055).add(positionWorld.z.mul(0.042)))
+        .mul(sin(positionWorld.x.mul(-0.038).add(positionWorld.z.mul(0.064))))
         .mul(0.5)
         .add(0.5);
-      const n2 = sin(positionWorld.x.mul(1.35).add(positionWorld.z.mul(1.12)))
-        .mul(sin(positionWorld.x.mul(-0.95).add(positionWorld.z.mul(1.48))))
-        .mul(0.5)
-        .add(0.5);
+      const slopeRock = smoothstep(float(0.88), float(0.72), normalWorld.y);
       const vColor = attribute('color', 'vec3');
-      const shade = mix(float(0.76), float(1.14), n1.mul(0.65).add(n2.mul(0.35)));
-      mat.colorNode = vColor.mul(shade);
-      mat.roughnessNode = mix(float(0.84), float(0.96), n2);
+      const groundCol = mix(turfSample, rockSample, slopeRock).mul(vColor);
+      mat.colorNode = groundCol.mul(mix(float(0.82), float(1.12), macro));
+      mat.roughnessNode = mix(float(0.86), float(0.96), macro);
     }
 
     const mesh = new THREE.Mesh(geo, mat);
@@ -268,8 +348,7 @@ export class LiveLaneCoveWorld {
   }
 
   /**
-   * Builds the Lane Cove River & Tambourine Bay tidal water plane at 0.0m AHD
-   * using a custom BufferGeometry and animated TSL wave-shimmer material.
+   * Builds the Lane Cove River & Tambourine Bay tidal water plane at 0.0m AHD.
    */
   private buildHarbourWaterMesh(): void {
     const geo = new THREE.BufferGeometry();
@@ -290,16 +369,16 @@ export class LiveLaneCoveWorld {
     geo.computeVertexNormals();
 
     const mat = new THREE.MeshPhysicalNodeMaterial({
-      roughness: 0.1,
-      metalness: 0.15,
-      clearcoat: 0.85,
-      clearcoatRoughness: 0.08,
+      roughness: 0.08,
+      metalness: 0.12,
+      clearcoat: 0.9,
+      clearcoatRoughness: 0.06,
     });
     const wave = sin(positionWorld.x.mul(0.08).add(time.mul(1.4)))
       .mul(sin(positionWorld.z.mul(0.09).sub(time.mul(1.1))))
       .mul(0.5)
       .add(0.5);
-    mat.colorNode = mix(color('#0a3248'), color('#14526e'), wave);
+    mat.colorNode = mix(color('#082a3e'), color('#114a66'), wave);
 
     const water = new THREE.Mesh(geo, mat);
     water.name = 'LaneCoveRiver_HarbourWater';
@@ -309,73 +388,91 @@ export class LiveLaneCoveWorld {
   }
 
   /**
-   * Builds custom cambered asphalt BufferGeometry ribbons for all 13 LHD Lane Cove roads.
+   * Builds merged PBR road ribbons for BOTH real OpenStreetMap curved Lane Cove streets
+   * (353 polylines across 40 named streets!) and peninsula-wide arterials, with raised
+   * kerbs, normal-mapped Sydney asphalt & crisp Australian dashed white centerlines.
    */
   private buildRoadRibbons(
-    roads: readonly LiveRoadInput[],
-    sampleElevation: (x: number, z: number) => number
+    arterialRoads: readonly LiveRoadInput[],
+    osmRoads: readonly LiveOsmRoadInput[],
+    sampleElevation: (x: number, z: number) => number,
+    asphaltTex: LoadedPbrSet,
+    paverTex: LoadedPbrSet
   ): void {
     const asphaltMat = new THREE.MeshStandardNodeMaterial({
-      name: 'SydneyAsphalt_RoadRibbon_TSL',
-      color: '#2c3036',
-      roughness: 0.82,
+      name: 'SydneyPBR_RoadAsphalt',
+      map: asphaltTex.albedo,
+      normalMap: asphaltTex.normal,
+      normalScale: new THREE.Vector2(0.7, 0.7),
+      roughness: 0.78,
       metalness: 0.0,
     });
     if (this.preset.tier !== 'low') {
       const roadUv = uv();
-      const grain = sin(positionWorld.x.mul(9.5).add(positionWorld.z.mul(8.2)))
-        .mul(sin(positionWorld.x.mul(-7.4).add(positionWorld.z.mul(11.1))))
-        .mul(0.04);
-      // Kerb concrete strips on left/right road edges (u < 0.09 or u > 0.91)
+      const baseAsph = texture(asphaltTex.albedo, positionWorld.xz.div(4.2)).rgb.mul(0.72);
       const edgeDist = roadUv.x.sub(0.5).abs();
-      const kerbMask = smoothstep(float(0.41), float(0.44), edgeDist);
-      // Australian crisp dashed white center line (u near 0.5, periodic along v)
-      const centerLine = smoothstep(float(0.022), float(0.008), edgeDist).mul(
-        smoothstep(float(0.45), float(0.5), fract(roadUv.y.mul(0.6)))
+      // Concrete kerb strips along both road gutters
+      const kerbMask = smoothstep(float(0.42), float(0.45), edgeDist);
+      // Crisp Australian dashed white centerline
+      const centerLine = smoothstep(float(0.020), float(0.008), edgeDist).mul(
+        smoothstep(float(0.42), float(0.48), fract(roadUv.y.mul(0.55)))
       );
-      const asphaltTone = color('#292d33').add(grain);
-      const withKerb = mix(asphaltTone, color('#8c887d'), kerbMask);
-      asphaltMat.colorNode = mix(withKerb, color('#e6e3d8'), centerLine);
-      asphaltMat.roughnessNode = mix(float(0.82), float(0.68), kerbMask);
+      const kerbCol = texture(paverTex.albedo, positionWorld.xz.div(2.5)).rgb.mul(0.95);
+      const withKerb = mix(baseAsph, kerbCol, kerbMask);
+      asphaltMat.colorNode = mix(withKerb, color('#ece9df'), centerLine);
+      asphaltMat.roughnessNode = mix(float(0.78), float(0.68), kerbMask);
     }
 
-    const busLaneMat = new THREE.MeshStandardNodeMaterial({
-      color: '#7a2c26',
-      roughness: 0.78,
+    const footpathMat = new THREE.MeshStandardNodeMaterial({
+      name: 'LaneCove_OSM_Footpath',
+      map: paverTex.albedo,
+      normalMap: paverTex.normal,
+      normalScale: new THREE.Vector2(0.55, 0.55),
+      roughness: 0.82,
       metalness: 0.0,
     });
 
-    for (const road of roads) {
-      if (road.points.length < 2) continue;
-      const halfW = Math.max(3.6, road.lanesEachWay * road.laneWidthM + 0.8);
-      const sampled: { x: number; y: number; z: number }[] = [];
+    const roadPositions: number[] = [];
+    const roadUvs: number[] = [];
+    const roadIndices: number[] = [];
 
-      // Subdivide each road segment into ~6m spans so roads hug the real Lane Cove DEM slope cleanly
-      for (let i = 0; i < road.points.length - 1; i += 1) {
-        const a = road.points[i]!;
-        const b = road.points[i + 1]!;
-        const segLen = Math.hypot(b[0] - a[0], b[2] - a[2]);
-        const steps = Math.max(2, Math.ceil(segLen / 6));
+    const footPositions: number[] = [];
+    const footUvs: number[] = [];
+    const footIndices: number[] = [];
+
+    const appendRibbon = (
+      ptsXZ: readonly (readonly [number, number])[],
+      halfW: number,
+      yOffset: number,
+      targetPos: number[],
+      targetUv: number[],
+      targetIdx: number[]
+    ) => {
+      if (ptsXZ.length < 2) return;
+      const sampled: { x: number; y: number; z: number }[] = [];
+      for (let i = 0; i < ptsXZ.length - 1; i += 1) {
+        const a = ptsXZ[i]!;
+        const b = ptsXZ[i + 1]!;
+        const segLen = Math.hypot(b[0] - a[0], b[1] - a[1]);
+        if (segLen < 0.25) continue;
+        const steps = Math.max(1, Math.ceil(segLen / 5.5));
         for (let s = 0; s < steps; s += 1) {
           const t = s / steps;
           const x = a[0] + (b[0] - a[0]) * t;
-          const z = a[2] + (b[2] - a[2]) * t;
-          const y = sampleElevation(x, z) + 0.34;
-          sampled.push({ x, y, z });
+          const z = a[1] + (b[1] - a[1]) * t;
+          sampled.push({ x, y: sampleElevation(x, z) + yOffset, z });
         }
       }
-      const last = road.points[road.points.length - 1]!;
+      const last = ptsXZ[ptsXZ.length - 1]!;
       sampled.push({
         x: last[0],
-        y: sampleElevation(last[0], last[2]) + 0.34,
-        z: last[2],
+        y: sampleElevation(last[0], last[1]) + yOffset,
+        z: last[1],
       });
+      if (sampled.length < 2) return;
 
-      const positions: number[] = [];
-      const uvs: number[] = [];
-      const indices: number[] = [];
+      const baseVert = targetPos.length / 3;
       let distAcc = 0;
-
       for (let i = 0; i < sampled.length; i += 1) {
         const p = sampled[i]!;
         const prev = sampled[Math.max(0, i - 1)]!;
@@ -386,34 +483,413 @@ export class LiveLaneCoveWorld {
         const rx = -fz / fl;
         const rz = fx / fl;
 
-        if (i > 0) {
-          distAcc += Math.hypot(p.x - prev.x, p.z - prev.z);
-        }
+        if (i > 0) distAcc += Math.hypot(p.x - prev.x, p.z - prev.z);
 
-        positions.push(
+        targetPos.push(
           p.x - rx * halfW, p.y, p.z - rz * halfW,
           p.x + rx * halfW, p.y, p.z + rz * halfW
         );
-        uvs.push(0, distAcc / 4.0, 1, distAcc / 4.0);
+        targetUv.push(0, distAcc / 4.5, 1, distAcc / 4.5);
 
         if (i < sampled.length - 1) {
-          const base = i * 2;
-          // Outward (+Y) upward-facing winding: (right - left) x (next - curr) = +Y
-          indices.push(base, base + 1, base + 2, base + 1, base + 3, base + 2);
+          const idx = baseVert + i * 2;
+          // Outward (+Y) upward-facing winding
+          targetIdx.push(idx, idx + 1, idx + 2, idx + 1, idx + 3, idx + 2);
         }
       }
+    };
 
+    // 1. Real OpenStreetMap curved Lane Cove streets & footpaths (353 polylines!)
+    for (const r of osmRoads) {
+      if (r.pointsXZ.length < 2) continue;
+      if (r.highway === 'footway' || r.highway === 'pedestrian' || r.highway === 'path') {
+        appendRibbon(r.pointsXZ, 1.35, 0.24, footPositions, footUvs, footIndices);
+      } else {
+        const isPrimary = r.highway === 'primary' || r.highway === 'secondary' || r.highway === 'trunk';
+        const isService = r.highway === 'service' || r.highway === 'unclassified';
+        const halfW = isPrimary ? 5.6 : isService ? 2.6 : 4.1;
+        appendRibbon(r.pointsXZ, halfW, isPrimary ? 0.34 : 0.30, roadPositions, roadUvs, roadIndices);
+      }
+    }
+
+    // 2. Peninsula-wide arterials outside OSM District A bbox (e.g. Riverview, Pacific Hwy, Epping Rd)
+    for (const road of arterialRoads) {
+      if (road.id === 'road-dorritt-st' && osmRoads.length > 0) {
+        // Real OSM Dorritt Street polyline is already rendered cleanly; add outer continuity only if needed
+        continue;
+      }
+      const ptsXZ = road.points.map((p) => [p[0], p[2]] as const);
+      const halfW = Math.max(3.8, road.lanesEachWay * road.laneWidthM + 0.6);
+      appendRibbon(ptsXZ, halfW, 0.28, roadPositions, roadUvs, roadIndices);
+    }
+
+    if (roadIndices.length > 0) {
       const geo = new THREE.BufferGeometry();
-      geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
-      geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
-      geo.setIndex(indices);
+      geo.setAttribute('position', new THREE.Float32BufferAttribute(roadPositions, 3));
+      geo.setAttribute('uv', new THREE.Float32BufferAttribute(roadUvs, 2));
+      geo.setIndex(roadIndices);
       geo.computeVertexNormals();
-
-      const mesh = new THREE.Mesh(geo, road.hasBusLane24h ? busLaneMat : asphaltMat);
-      mesh.name = `RoadRibbon_${road.id}`;
+      const mesh = new THREE.Mesh(geo, asphaltMat);
+      mesh.name = 'LaneCove_OSM_RoadNetwork';
       mesh.receiveShadow = true;
       this.root.add(mesh);
     }
+
+    if (footIndices.length > 0) {
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.Float32BufferAttribute(footPositions, 3));
+      geo.setAttribute('uv', new THREE.Float32BufferAttribute(footUvs, 2));
+      geo.setIndex(footIndices);
+      geo.computeVertexNormals();
+      const mesh = new THREE.Mesh(geo, footpathMat);
+      mesh.name = 'LaneCove_OSM_Footpaths';
+      mesh.receiveShadow = true;
+      this.root.add(mesh);
+    }
+  }
+
+  /**
+   * Builds custom extruded PBR meshes for all 255 real OpenStreetMap Lane Cove buildings
+   * that aren't already replaced by a bespoke hero/kit `.glb` parcel, giving Dorritt Street
+   * and Lane Cove Village genuine architectural density with zero floating corners.
+   */
+  private buildOsmNeighborhoodBuildings(
+    buildings: readonly LiveOsmBuildingInput[],
+    heroParcels: readonly LiveParcelInput[],
+    sampleElevation: (x: number, z: number) => number,
+    brickTex: LoadedPbrSet,
+    sandstoneTex: LoadedPbrSet,
+    roofTex: LoadedPbrSet,
+    colorbondTex: LoadedPbrSet
+  ): void {
+    const wallBuckets: { pos: number[]; uv: number[]; idx: number[] }[] = [
+      { pos: [], uv: [], idx: [] }, // Federation red brick
+      { pos: [], uv: [], idx: [] }, // Hawkesbury sandstone / cream render
+    ];
+    const roofBuckets: { pos: number[]; uv: number[]; idx: number[] }[] = [
+      { pos: [], uv: [], idx: [] }, // Terracotta hipped/pitched roof
+      { pos: [], uv: [], idx: [] }, // Colorbond iron roof
+    ];
+
+    for (const b of buildings) {
+      if (b.footprintXZ.length < 3) continue;
+      const [cx, cz] = b.centroidXZ;
+
+      // Skip footprints already represented by our bespoke Blender hero/kit `.glb` parcels
+      let overlapsHero = false;
+      for (const p of heroParcels) {
+        if (Math.hypot(p.worldPosition.x - cx, p.worldPosition.z - cz) < 15.5) {
+          overlapsHero = true;
+          break;
+        }
+      }
+      if (overlapsHero) continue;
+
+      // Ensure counter-clockwise winding in XZ so outward wall normals face out cleanly
+      let area2 = 0;
+      const ring = b.footprintXZ;
+      for (let i = 0; i < ring.length; i += 1) {
+        const a = ring[i]!;
+        const c = ring[(i + 1) % ring.length]!;
+        area2 += a[0] * c[1] - c[0] * a[1];
+      }
+      const pts = area2 < 0 ? [...ring].reverse() : ring;
+
+      // Ground solidly into sloped terrain: foundation goes 2.6m below lowest vertex
+      let minGround = Infinity;
+      let maxGround = -Infinity;
+      for (const [vx, vz] of pts) {
+        const gy = sampleElevation(vx, vz);
+        if (gy < minGround) minGround = gy;
+        if (gy > maxGround) maxGround = gy;
+      }
+      const baseY = minGround - 2.6;
+      const eaveY = maxGround + Math.max(3.6, Math.min(22, b.heightM));
+      const wallH = eaveY - baseY;
+      const ridgeY = eaveY + (b.levels <= 2 ? 2.1 : 0.7);
+
+      const wallBucket = wallBuckets[b.osmId % 2]!;
+      const roofBucket = roofBuckets[(b.osmId >> 1) % 2]!;
+
+      // Extruded perimeter walls
+      let perimAcc = 0;
+      for (let i = 0; i < pts.length; i += 1) {
+        const a = pts[i]!;
+        const c = pts[(i + 1) % pts.length]!;
+        const edgeLen = Math.hypot(c[0] - a[0], c[1] - a[1]);
+        if (edgeLen < 0.15) continue;
+
+        const v0 = wallBucket.pos.length / 3;
+        wallBucket.pos.push(
+          a[0], baseY, a[1],
+          c[0], baseY, c[1],
+          c[0], eaveY, c[1],
+          a[0], eaveY, a[1]
+        );
+        wallBucket.uv.push(
+          perimAcc / 3.0, 0,
+          (perimAcc + edgeLen) / 3.0, 0,
+          (perimAcc + edgeLen) / 3.0, wallH / 3.0,
+          perimAcc / 3.0, wallH / 3.0
+        );
+        wallBucket.idx.push(v0, v0 + 2, v0 + 1, v0, v0 + 3, v0 + 2);
+        perimAcc += edgeLen;
+      }
+
+      // Pitched/hipped roof pyramid converging cleanly to centroid ridge
+      const rCenterIdx = roofBucket.pos.length / 3;
+      roofBucket.pos.push(cx, ridgeY, cz);
+      roofBucket.uv.push(0.5, 0.5);
+      for (let i = 0; i < pts.length; i += 1) {
+        const a = pts[i]!;
+        const c = pts[(i + 1) % pts.length]!;
+        const vA = roofBucket.pos.length / 3;
+        roofBucket.pos.push(a[0], eaveY, a[1], c[0], eaveY, c[1]);
+        roofBucket.uv.push(a[0] / 2.2, a[1] / 2.2, c[0] / 2.2, c[1] / 2.2);
+        roofBucket.idx.push(vA, rCenterIdx, vA + 1);
+      }
+    }
+
+    const wallMats = [
+      new THREE.MeshStandardNodeMaterial({
+        name: 'OSM_FederationBrickWalls',
+        map: brickTex.albedo,
+        normalMap: brickTex.normal,
+        normalScale: new THREE.Vector2(0.8, 0.8),
+        roughness: 0.82,
+        metalness: 0.0,
+      }),
+      new THREE.MeshStandardNodeMaterial({
+        name: 'OSM_SandstoneRenderWalls',
+        map: sandstoneTex.albedo,
+        normalMap: sandstoneTex.normal,
+        normalScale: new THREE.Vector2(0.65, 0.65),
+        roughness: 0.84,
+        metalness: 0.0,
+      }),
+    ];
+    const roofMats = [
+      new THREE.MeshStandardNodeMaterial({
+        name: 'OSM_TerracottaRoofs',
+        map: roofTex.albedo,
+        normalMap: roofTex.normal,
+        normalScale: new THREE.Vector2(0.85, 0.85),
+        roughness: 0.72,
+        metalness: 0.0,
+      }),
+      new THREE.MeshStandardNodeMaterial({
+        name: 'OSM_ColorbondRoofs',
+        map: colorbondTex.albedo,
+        normalMap: colorbondTex.normal,
+        normalScale: new THREE.Vector2(0.65, 0.65),
+        roughness: 0.48,
+        metalness: 0.35,
+      }),
+    ];
+
+    const addMerged = (b: { pos: number[]; uv: number[]; idx: number[] }, mat: THREE.Material, name: string) => {
+      if (b.idx.length === 0) return;
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.Float32BufferAttribute(b.pos, 3));
+      geo.setAttribute('uv', new THREE.Float32BufferAttribute(b.uv, 2));
+      geo.setIndex(b.idx);
+      geo.computeVertexNormals();
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.name = name;
+      mesh.castShadow = this.preset.tier !== 'low';
+      mesh.receiveShadow = true;
+      this.root.add(mesh);
+    };
+
+    addMerged(wallBuckets[0]!, wallMats[0]!, 'LaneCove_OSM_BrickBuildings');
+    addMerged(wallBuckets[1]!, wallMats[1]!, 'LaneCove_OSM_SandstoneBuildings');
+    addMerged(roofBuckets[0]!, roofMats[0]!, 'LaneCove_OSM_TerracottaRoofs');
+    addMerged(roofBuckets[1]!, roofMats[1]!, 'LaneCove_OSM_ColorbondRoofs');
+  }
+
+  /**
+   * Adds lush, leafy Sydney street trees (Eucalyptus & flowering Purple Jacaranda)
+   * along residential nature strips using custom BufferGeometries (zero basic primitives).
+   */
+  private buildLeafyStreetTrees(
+    osmRoads: readonly LiveOsmRoadInput[],
+    sampleElevation: (x: number, z: number) => number
+  ): void {
+    const barkTex = this.loadPbrSet('mat_eucalyptus_bark', 1.0);
+    const foliageTex = this.loadPbrSet('mat_gum_foliage_sss', 1.0);
+
+    const trunkPos: number[] = [];
+    const trunkUv: number[] = [];
+    const trunkIdx: number[] = [];
+
+    const greenCanopyPos: number[] = [];
+    const greenCanopyUv: number[] = [];
+    const greenCanopyIdx: number[] = [];
+
+    const jacarandaPos: number[] = [];
+    const jacarandaUv: number[] = [];
+    const jacarandaIdx: number[] = [];
+
+    const addTrunk = (tx: number, ty: number, tz: number, h: number, rad: number) => {
+      const segs = 7;
+      const base = trunkPos.length / 3;
+      for (let r = 0; r < 2; r += 1) {
+        const y = r === 0 ? ty - 0.5 : ty + h * 0.65;
+        const rr = r === 0 ? rad : rad * 0.52;
+        for (let s = 0; s < segs; s += 1) {
+          const ang = (s / segs) * Math.PI * 2;
+          trunkPos.push(tx + Math.cos(ang) * rr, y, tz + Math.sin(ang) * rr);
+          trunkUv.push(s / segs, r * 2.5);
+        }
+      }
+      for (let s = 0; s < segs; s += 1) {
+        const sn = (s + 1) % segs;
+        trunkIdx.push(
+          base + s, base + segs + sn, base + sn,
+          base + s, base + segs + s, base + segs + sn
+        );
+      }
+    };
+
+    const addOrganicCrownBlob = (
+      cx: number,
+      cy: number,
+      cz: number,
+      rx: number,
+      ry: number,
+      seed: number,
+      posArr: number[],
+      uvArr: number[],
+      idxArr: number[]
+    ) => {
+      const rings = 5;
+      const segs = 8;
+      const base = posArr.length / 3;
+      for (let r = 0; r <= rings; r += 1) {
+        const phi = (r / rings) * Math.PI;
+        const sp = Math.sin(phi);
+        const cp = Math.cos(phi);
+        for (let s = 0; s <= segs; s += 1) {
+          const theta = (s / segs) * Math.PI * 2;
+          const wobble = 0.86 + 0.24 * Math.sin(theta * 3 + seed) * Math.cos(phi * 2 + seed);
+          posArr.push(
+            cx + Math.cos(theta) * sp * rx * wobble,
+            cy + cp * ry * wobble,
+            cz + Math.sin(theta) * sp * rx * wobble
+          );
+          uvArr.push(s / segs * 2.0, r / rings * 2.0);
+        }
+      }
+      const stride = segs + 1;
+      for (let r = 0; r < rings; r += 1) {
+        for (let s = 0; s < segs; s += 1) {
+          const a = base + r * stride + s;
+          const b = a + 1;
+          const c = a + stride;
+          const d = c + 1;
+          idxArr.push(a, c, b, b, c, d);
+        }
+      }
+    };
+
+    // Scatter street trees cleanly along residential nature strips (every ~22m, offset 6.8m from centerline)
+    const placed: { x: number; z: number }[] = [];
+    let seed = 1337;
+    const rand = () => {
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      return seed / 4294967296;
+    };
+
+    const maxTrees = this.preset.tier === 'low' ? 65 : 175;
+    for (const r of osmRoads) {
+      if (placed.length >= maxTrees) break;
+      if (r.highway !== 'residential' && r.highway !== 'secondary') continue;
+      for (let i = 0; i < r.pointsXZ.length - 1; i += 1) {
+        if (placed.length >= maxTrees) break;
+        const a = r.pointsXZ[i]!;
+        const b = r.pointsXZ[i + 1]!;
+        const segLen = Math.hypot(b[0] - a[0], b[1] - a[1]);
+        if (segLen < 8) continue;
+        const nx = -(b[1] - a[1]) / segLen;
+        const nz = (b[0] - a[0]) / segLen;
+        const side = i % 2 === 0 ? 1 : -1;
+        const tx = (a[0] + b[0]) * 0.5 + nx * 6.8 * side;
+        const tz = (a[1] + b[1]) * 0.5 + nz * 6.8 * side;
+
+        // Avoid blocking 1 Dorritt St driveway directly or crowding another tree
+        if (Math.hypot(tx - 131, tz - 74) < 11) continue;
+        if (placed.some((p) => Math.hypot(p.x - tx, p.z - tz) < 16)) continue;
+        placed.push({ x: tx, z: tz });
+
+        const ty = sampleElevation(tx, tz);
+        const h = 6.2 + rand() * 4.5;
+        addTrunk(tx, ty, tz, h, 0.22 + rand() * 0.12);
+
+        const isJacaranda = rand() < 0.16; // Iconic purple Sydney Jacarandas in Lane Cove!
+        const pArr = isJacaranda ? jacarandaPos : greenCanopyPos;
+        const uArr = isJacaranda ? jacarandaUv : greenCanopyUv;
+        const iArr = isJacaranda ? jacarandaIdx : greenCanopyIdx;
+        const sVal = rand() * 10;
+        addOrganicCrownBlob(tx, ty + h * 0.80, tz, h * 0.36, h * 0.25, sVal, pArr, uArr, iArr);
+        addOrganicCrownBlob(tx + h * 0.16, ty + h * 0.72, tz - h * 0.12, h * 0.26, h * 0.19, sVal + 2, pArr, uArr, iArr);
+        addOrganicCrownBlob(tx - h * 0.15, ty + h * 0.75, tz + h * 0.14, h * 0.25, h * 0.18, sVal + 4, pArr, uArr, iArr);
+      }
+    }
+
+    const buildTreeLayer = (pos: number[], uvArr: number[], idx: number[], mat: THREE.Material, name: string) => {
+      if (idx.length === 0) return;
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+      geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvArr, 2));
+      geo.setIndex(idx);
+      geo.computeVertexNormals();
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.name = name;
+      mesh.castShadow = this.preset.tier !== 'low';
+      mesh.receiveShadow = true;
+      this.root.add(mesh);
+    };
+
+    buildTreeLayer(
+      trunkPos,
+      trunkUv,
+      trunkIdx,
+      new THREE.MeshStandardNodeMaterial({
+        name: 'LaneCove_StreetTree_Bark',
+        map: barkTex.albedo,
+        normalMap: barkTex.normal,
+        roughness: 0.9,
+        metalness: 0.0,
+      }),
+      'LaneCove_StreetTree_Trunks'
+    );
+    buildTreeLayer(
+      greenCanopyPos,
+      greenCanopyUv,
+      greenCanopyIdx,
+      new THREE.MeshStandardNodeMaterial({
+        name: 'LaneCove_StreetTree_EucalyptusFoliage',
+        map: foliageTex.albedo,
+        normalMap: foliageTex.normal,
+        color: '#88a870',
+        roughness: 0.86,
+        metalness: 0.0,
+      }),
+      'LaneCove_StreetTree_Canopies'
+    );
+    buildTreeLayer(
+      jacarandaPos,
+      jacarandaUv,
+      jacarandaIdx,
+      new THREE.MeshStandardNodeMaterial({
+        name: 'LaneCove_StreetTree_JacarandaBlossom',
+        map: foliageTex.albedo,
+        color: '#8e6bd6',
+        roughness: 0.84,
+        metalness: 0.0,
+      }),
+      'LaneCove_StreetTree_Jacarandas'
+    );
   }
 
   private getModelTemplate(assetId: string): Promise<THREE.Group | null> {
@@ -471,10 +947,6 @@ export class LiveLaneCoveWorld {
     placeholder.add(tmpl.clone(true));
   }
 
-  /**
-   * Streams nearby real Lane Cove address parcels around (focusX, focusZ)
-   * and returns once all active parcels in the immediate neighborhood have loaded.
-   */
   public async streamParcelsAround(focusX: number, focusZ: number): Promise<void> {
     if (
       Math.hypot(focusX - this.lastStreamCenter.x, focusZ - this.lastStreamCenter.y) < 28
@@ -512,7 +984,6 @@ export class LiveLaneCoveWorld {
       }
     }
 
-    // Unload distant parcels cleanly outside 1.35x radius
     const unloadSq = radiusSq * 1.85;
     for (const [id, group] of this.parcelGroups.entries()) {
       if (activeIds.has(id)) continue;
@@ -562,9 +1033,6 @@ export class LiveLaneCoveWorld {
     });
   }
 
-  /**
-   * Preloads initial player + nearby vehicles + transit + NPCs cleanly before first QA frame.
-   */
   public async preloadSnapshot(snapshot: LiveWorldSnapshotInput): Promise<void> {
     await this.streamParcelsAround(snapshot.player.x, snapshot.player.z);
 
@@ -587,20 +1055,18 @@ export class LiveLaneCoveWorld {
     }
     await Promise.all(tasks);
     this.syncFromSnapshot(snapshot, false);
-    // Flush microtasks so cloned templates from resolved promises attach immediately
     await Promise.all(tasks);
   }
 
-  /**
-   * Synchronizes all live 60 Hz entities (player, vehicles, Busways buses, F8 ferry,
-   * LHD traffic, living NPCs) into the WebGPU scene.
-   */
   public syncFromSnapshot(
     snapshot: LiveWorldSnapshotInput,
     hidePlayerForFirstPerson: boolean
   ): void {
     // 1. Player character
-    const py = Math.max(this.sampleElevation(snapshot.player.x, snapshot.player.z), snapshot.player.y);
+    const py = Math.max(
+      this.sampleElevation(snapshot.player.x, snapshot.player.z),
+      snapshot.player.y
+    );
     if (!this.playerMesh) {
       const holder = new THREE.Group();
       holder.name = 'PlayerCharacter_NorthShore';
@@ -615,43 +1081,43 @@ export class LiveLaneCoveWorld {
     this.playerMesh.visible =
       !hidePlayerForFirstPerson && snapshot.player.posture !== 'driving';
 
-    // 2. Spawned Vehicles (Tradie Ute at 1 Dorritt St, Share E-Bike, V8 Sedan, etc.)
+    // 2. Spawned Vehicles (Blender +Y front -> glTF -Z -> +PI aligns nose with +sin/+cos headingRad)
     for (const v of snapshot.vehicles) {
-      const vy = Math.max(this.sampleElevation(v.x, v.z) + 0.34, v.y);
+      const vy = Math.max(this.sampleElevation(v.x, v.z) + 0.30, v.y);
       this.ensureDynamicEntity(
         `veh_${v.id}`,
         v.spec.assetId,
         v.x,
         vy,
         v.z,
-        v.headingRad
+        v.headingRad + Math.PI
       );
     }
 
-    // 3. Live Rideable TfNSW Busways Buses (261/253/254/288/292) & Sydney Ferry (F8)
+    // 3. Live Rideable TfNSW Busways Buses & Sydney Ferry F8
     for (const svc of snapshot.transitServices) {
       const assetId =
         svc.mode === 'ferry' ? 'veh_sydney_ferry_f8' : 'veh_busways_city_bus';
       const sy =
-        svc.mode === 'ferry' ? 0.0 : this.sampleElevation(svc.x, svc.z) + 0.36;
+        svc.mode === 'ferry' ? 0.0 : this.sampleElevation(svc.x, svc.z) + 0.32;
       this.ensureDynamicEntity(
         `transit_${svc.serviceId}`,
         assetId,
         svc.x,
         sy,
         svc.z,
-        svc.headingRad ?? 0
+        (svc.headingRad ?? 0) + Math.PI
       );
     }
 
-    // 4. Nearby LHD AI Traffic Cars (capped within 260m of player for crisp draw-call budgets)
+    // 4. Nearby LHD AI Traffic Cars
     const maxTrafficDistSq = 260 * 260;
     for (const car of snapshot.trafficCars) {
       const dx = car.x - snapshot.player.x;
       const dz = car.z - snapshot.player.z;
       const near = dx * dx + dz * dz <= maxTrafficDistSq;
       if (!near && !this.dynamicGroups.has(`car_${car.id}`)) continue;
-      const cy = this.sampleElevation(car.x, car.z) + 0.36;
+      const cy = this.sampleElevation(car.x, car.z) + 0.32;
       const carKey = car.specId ?? car.vehicleClass ?? '';
       this.ensureDynamicEntity(
         `car_${car.id}`,
@@ -659,7 +1125,7 @@ export class LiveLaneCoveWorld {
         car.x,
         cy,
         car.z,
-        car.headingRad ?? 0,
+        (car.headingRad ?? 0) + Math.PI,
         near
       );
     }
@@ -678,7 +1144,6 @@ export class LiveLaneCoveWorld {
       );
     }
 
-    // Trigger asynchronous chunk parcel streaming as player explores Lane Cove
     void this.streamParcelsAround(snapshot.player.x, snapshot.player.z);
   }
 }

@@ -182,9 +182,9 @@ def load_material_palette():
     mats['render_cream'] = make_procedural_accent_material('SydneyCreamRender', (0.86, 0.83, 0.76), 0.78, 0.0, 0.05)
     mats['render_warm_grey'] = make_procedural_accent_material('NorthShoreWarmGreyRender', (0.64, 0.63, 0.60), 0.76, 0.0, 0.05)
     mats['trim_white'] = make_procedural_accent_material('FederationCreamTrim', (0.91, 0.89, 0.83), 0.48, 0.0, 0.03)
-    mats['glass_warm'] = make_procedural_accent_material('WindowGlassInteriorWarm', (0.14, 0.20, 0.26), 0.08, 0.25, 0.04)
-    mats['glass_balustrade'] = make_procedural_accent_material('ArchitecturalGlassBalustrade', (0.34, 0.48, 0.54), 0.07, 0.18, 0.03)
-    mats['grass_oval'] = make_procedural_accent_material('SydneyBuffaloTurfGrass', (0.20, 0.39, 0.14), 0.88, 0.0, 0.10)
+    mats['glass_warm'] = make_procedural_accent_material('WindowGlassInteriorWarm', (0.05, 0.09, 0.13), 0.05, 0.28, 0.02)
+    mats['glass_balustrade'] = make_procedural_accent_material('ArchitecturalGlassBalustrade', (0.24, 0.36, 0.42), 0.06, 0.18, 0.02)
+    mats['grass_oval'] = make_procedural_accent_material('SydneyBuffaloTurfGrass', (0.17, 0.30, 0.11), 0.90, 0.0, 0.11)
     mats['creek_water'] = make_procedural_accent_material('BushcareCreekWater', (0.09, 0.21, 0.22), 0.08, 0.10, 0.05)
     mats['bin_red'] = make_procedural_accent_material('CouncilBinRedLid', (0.68, 0.11, 0.10), 0.42, 0.0, 0.04)
     mats['bin_yellow'] = make_procedural_accent_material('CouncilBinYellowLid', (0.82, 0.66, 0.10), 0.42, 0.0, 0.04)
@@ -406,11 +406,11 @@ def build_dorritt_01_safehouse(mats):
     col = bpy.data.collections.new('bldg_hero_dorritt_01_safehouse')
     bpy.context.scene.collection.children.link(col)
 
-    # 1. Lot lawn pad, concrete driveway & sandstone entry footpath (16m x 26m)
-    add_bevelled_part(col, 'Safehouse_LawnPad', (15.6, 25.0, 0.18), (0.0, 0.0, -0.09), mats['grass_oval'], 0.04, 2, tile_m=3.5)
-    add_bevelled_part(col, 'Safehouse_RoadApron', (16.0, 4.0, 0.14), (0.0, -14.2, -0.14), mats['asphalt'], 0.025, 2, tile_m=3.0)
-    add_bevelled_part(col, 'Safehouse_Footpath', (16.0, 1.9, 0.14), (0.0, -11.4, -0.02), mats['paver'], 0.02, 2, tile_m=2.2)
-    add_bevelled_part(col, 'Safehouse_Driveway', (3.6, 17.5, 0.08), (4.8, -2.5, 0.04), mats['paver'], 0.02, 2, tile_m=2.4)
+    # 1. Deep Hawkesbury Sandstone retaining foundation skirt (prevents floating on Dorritt St hills!) + lot lawn & pavers
+    add_bevelled_part(col, 'Safehouse_SlopeRetainingBase', (15.4, 24.8, 2.8), (0.0, 0.0, -1.52), mats['sandstone'], 0.04, 2, tile_m=2.6)
+    add_bevelled_part(col, 'Safehouse_LawnPad', (15.6, 25.0, 0.22), (0.0, 0.0, -0.09), mats['grass_oval'], 0.04, 2, tile_m=3.5)
+    add_bevelled_part(col, 'Safehouse_Footpath', (16.0, 2.2, 0.16), (0.0, -11.4, -0.02), mats['paver'], 0.02, 2, tile_m=2.2)
+    add_bevelled_part(col, 'Safehouse_Driveway', (3.8, 19.5, 0.10), (4.8, -3.5, 0.04), mats['paver'], 0.02, 2, tile_m=2.4)
     add_bevelled_part(col, 'Safehouse_EntryPath', (1.5, 6.2, 0.08), (-1.2, -7.8, 0.05), mats['paver'], 0.02, 2, tile_m=1.8)
 
     # 2. Hawkesbury Sandstone Front Retaining Wall, Entry Piers & Letterbox #1
@@ -501,6 +501,7 @@ def build_dorritt_01_safehouse(mats):
 def build_federation_kit(mats):
     col = bpy.data.collections.new('bldg_kit_federation_red_brick')
     bpy.context.scene.collection.children.link(col)
+    add_bevelled_part(col, 'Fed_SlopeBase', (12.6, 23.8, 2.8), (0.0, 0.0, -1.52), mats['sandstone'], 0.03, 2, tile_m=2.6)
     add_bevelled_part(col, 'Fed_Lawn', (12.8, 24.0, 0.16), (0.0, 0.0, -0.08), mats['grass_oval'], 0.03, 2, tile_m=3.5)
     add_bevelled_part(col, 'Fed_Driveway', (3.0, 14.0, 0.08), (4.4, -3.5, 0.04), mats['paver'], 0.02, 2, tile_m=2.2)
     add_bevelled_part(col, 'Fed_FrontWall', (8.2, 0.38, 0.78), (-1.8, -10.0, 0.39), mats['sandstone'], 0.02, 3, tile_m=2.0)
@@ -519,6 +520,7 @@ def build_federation_kit(mats):
 def build_californian_bungalow_kit(mats):
     col = bpy.data.collections.new('bldg_kit_californian_bungalow')
     bpy.context.scene.collection.children.link(col)
+    add_bevelled_part(col, 'Cal_SlopeBase', (12.6, 23.8, 2.8), (0.0, 0.0, -1.52), mats['sandstone'], 0.03, 2, tile_m=2.6)
     add_bevelled_part(col, 'Cal_Lawn', (12.8, 24.0, 0.16), (0.0, 0.0, -0.08), mats['grass_oval'], 0.03, 2, tile_m=3.5)
     add_bevelled_part(col, 'Cal_Driveway', (3.0, 14.0, 0.08), (-4.4, -3.5, 0.04), mats['paver'], 0.02, 2, tile_m=2.2)
     add_bevelled_part(col, 'Cal_FrontWall', (8.0, 0.40, 0.72), (1.8, -10.0, 0.36), mats['sandstone'], 0.02, 3, tile_m=2.0)
@@ -541,6 +543,7 @@ def build_californian_bungalow_kit(mats):
 def build_north_shore_duplex_kit(mats):
     col = bpy.data.collections.new('bldg_kit_north_shore_duplex')
     bpy.context.scene.collection.children.link(col)
+    add_bevelled_part(col, 'Dup_SlopeBase', (12.6, 23.8, 2.8), (0.0, 0.0, -1.52), mats['sandstone'], 0.03, 2, tile_m=2.6)
     add_bevelled_part(col, 'Dup_Lawn', (12.8, 24.0, 0.16), (0.0, 0.0, -0.08), mats['grass_oval'], 0.03, 2, tile_m=3.5)
     add_bevelled_part(col, 'Dup_DriveL', (2.9, 10.0, 0.08), (-3.8, -6.0, 0.04), mats['paver'], 0.02, 2, tile_m=2.2)
     add_bevelled_part(col, 'Dup_DriveR', (2.9, 10.0, 0.08), (3.8, -6.0, 0.04), mats['paver'], 0.02, 2, tile_m=2.2)
@@ -560,13 +563,14 @@ def build_north_shore_duplex_kit(mats):
 def build_modern_townhouse_kit(mats):
     col = bpy.data.collections.new('bldg_kit_modern_townhouse')
     bpy.context.scene.collection.children.link(col)
+    add_bevelled_part(col, 'Twn_SlopeBase', (12.6, 23.8, 2.8), (0.0, 0.0, -1.52), mats['sandstone'], 0.03, 2, tile_m=2.6)
     add_bevelled_part(col, 'Twn_Lawn', (12.8, 24.0, 0.16), (0.0, 0.0, -0.08), mats['grass_oval'], 0.03, 2, tile_m=3.5)
     add_bevelled_part(col, 'Twn_Terrace', (10.4, 4.2, 0.24), (0.0, -7.2, 0.12), mats['sandstone'], 0.02, 3, tile_m=2.0)
     add_bevelled_part(col, 'Twn_Ground', (10.2, 12.0, 3.2), (0.0, 1.2, 1.60), mats['sandstone'], 0.025, 2, tile_m=2.2)
     add_bevelled_part(col, 'Twn_Level2', (10.6, 11.4, 3.0), (0.0, 0.8, 4.70), mats['render_cream'], 0.025, 2, tile_m=2.2)
     add_bevelled_part(col, 'Twn_TimberLouversL', (2.6, 0.24, 2.9), (-3.8, -5.0, 4.70), mats['timber'], 0.02, 2, tile_m=1.6)
     add_bevelled_part(col, 'Twn_TimberLouversR', (2.6, 0.24, 2.9), (3.8, -5.0, 4.70), mats['timber'], 0.02, 2, tile_m=1.6)
-    add_bevelled_part(col, 'Twn_ParapetRoof', (11.0, 12.2, 0.48), (0.0, 0.8, 6.42), mats['colorbond'], 0.025, 2, tile_m=1.6)
+    add_bevelled_part(col, 'Twn_ParapetRoof', (11.0, 12.2, 0.44), (0.0, 0.8, 6.46), mats['colorbond'], 0.025, 2, tile_m=1.6)
     add_recessed_window(col, 'Twn_WinG', (0.0, -4.84, 1.75), 4.2, 2.2, -1, mats)
     add_recessed_window(col, 'Twn_WinU', (0.0, -4.92, 4.75), 3.6, 2.0, -1, mats)
     add_eucalyptus_tree(col, 'Twn_CourtyardGum', (-4.6, -8.4, 0.0), 5.8, 505, mats)

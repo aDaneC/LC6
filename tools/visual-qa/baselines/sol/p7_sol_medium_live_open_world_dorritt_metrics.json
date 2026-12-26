@@ -2,15 +2,15 @@
   "machine": "sol",
   "quality": "medium",
   "audit": {
-    "totalMeshes": 1938,
+    "totalMeshes": 2041,
     "bannedPrimitivesFound": 0,
     "violations": []
   },
   "metrics": {
-    "fps": 5.2,
-    "frameTimeMs": 192.27,
+    "fps": 2.7,
+    "frameTimeMs": 369.28,
     "drawCalls": 82,
-    "triangles": 106642,
+    "triangles": 232860,
     "qualityTier": "medium",
     "rendererBackend": "webgpu",
     "cameraMode": "qa-locked",

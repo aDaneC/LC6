@@ -1,5 +1,5 @@
 import * as THREE from 'three/webgpu';
-import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { color, dot, float, mix, normalize, positionLocal, pow, smoothstep } from 'three/tsl';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import {
   QUALITY_PRESETS,
@@ -87,11 +87,27 @@ export class CoveEngine {
     if (this.initialized) return;
     await this.coveRenderer.init();
 
-    // Physically based IBL environment map for realistic PBR sandstone, wet asphalt & metal reflections
+    // Genuine Sydney Outdoor Sky/Horizon/Eucalyptus PMREM IBL (no white fluorescent studio box!)
     const pmrem = new THREE.PMREMGenerator(this.coveRenderer.renderer);
-    const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    const envScene = new THREE.Scene();
+    const envGeo = new THREE.SphereGeometry(20, 24, 16); // @allow-primitive: sky
+    const envMat = new THREE.MeshBasicNodeMaterial({ side: THREE.BackSide });
+    const envDir = normalize(positionLocal);
+    const skyMix = pow(smoothstep(float(-0.05), float(0.75), envDir.y), float(0.65));
+    const upper = mix(color('#a8cff0'), color('#1e57a8'), skyMix);
+    const ground = mix(color('#2d3a24'), color('#5b6a48'), smoothstep(float(-0.6), float(0.0), envDir.y));
+    const baseEnv = mix(ground, upper, smoothstep(float(-0.04), float(0.06), envDir.y));
+    const sunGlint = pow(dot(envDir, normalize(color('#99b870').xyz)).max(0.0), float(32.0)).mul(0.8);
+    envMat.colorNode = baseEnv.add(color('#fff0d2').mul(sunGlint));
+    const envMesh = new THREE.Mesh(envGeo, envMat);
+    envMesh.userData.allowPrimitive = 'sky';
+    envScene.add(envMesh);
+
+    const envTex = pmrem.fromScene(envScene, 0.04).texture;
     this.scene.environment = envTex;
-    this.scene.environmentIntensity = this.preset.tier === 'low' ? 0.78 : 0.88;
+    this.scene.environmentIntensity = this.preset.tier === 'low' ? 0.62 : 0.72;
+    envGeo.dispose();
+    envMat.dispose();
     pmrem.dispose();
 
     this.coveRenderer.configurePostProcessing(this.scene, this.director.camera);
@@ -218,8 +234,12 @@ export class CoveEngine {
       this.lastFrameMs = this.lastFrameMs * 0.85 + dtMs * 0.15;
 
       const dtSeconds = Math.min(0.05, dtMs / 1000);
-      this.onFrameUpdate?.(dtSeconds);
-      this.director.update(dtSeconds, this.qaMode);
+      if (this.onFrameUpdate) {
+        // Playable mode: frame callback drives camera director once with live player/vehicle motion
+        this.onFrameUpdate(dtSeconds);
+      } else {
+        this.director.update(dtSeconds, this.qaMode);
+      }
       this.coveRenderer.setDoF(this.director.getDoFParameters());
       this.coveRenderer.render(this.scene, this.director.camera);
 

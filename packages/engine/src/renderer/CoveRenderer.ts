@@ -1,8 +1,7 @@
 import * as THREE from 'three/webgpu';
-import { mrt, normalView, output, pass, uniform, float, metalness, mix } from 'three/tsl';
+import { mrt, normalView, output, pass, uniform, float, mix } from 'three/tsl';
 import { bloom } from 'three/examples/jsm/tsl/display/BloomNode.js';
 import { ao } from 'three/examples/jsm/tsl/display/GTAONode.js';
-import { ssr } from 'three/examples/jsm/tsl/display/SSRNode.js';
 import { dof } from 'three/examples/jsm/tsl/display/DepthOfFieldNode.js';
 import type { QualityPreset } from '@cove-vi/shared';
 
@@ -58,7 +57,7 @@ export class CoveRenderer {
 
     // Physically based AgX Filmic Tone Mapping across all tiers
     this.renderer.toneMapping = THREE.AgXToneMapping;
-    this.renderer.toneMappingExposure = 1.05;
+    this.renderer.toneMappingExposure = 1.08;
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
@@ -92,15 +91,7 @@ export class CoveRenderer {
     const post = new THREE.PostProcessing(this.renderer);
     const scenePass = pass(scene, camera);
 
-    if (this.preset.enableSSR) {
-      scenePass.setMRT(
-        mrt({
-          output,
-          normal: normalView,
-          metalness,
-        })
-      );
-    } else if (this.preset.enableGTAO) {
+    if (this.preset.enableGTAO) {
       scenePass.setMRT(
         mrt({
           output,
@@ -115,35 +106,23 @@ export class CoveRenderer {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     let composedNode: any = colorNode;
 
-    // Ground Truth Ambient Occlusion (medium & ultra)
+    // Ground Truth Ambient Occlusion (medium & ultra) — crisp contact grounding under cars/eaves
     if (this.preset.enableGTAO) {
       const normalNode = scenePass.getTextureNode('normal');
       const aoPass = ao(depthNode, normalNode, camera);
       aoPass.resolutionScale = this.preset.tier === 'ultra' ? 0.75 : 0.5;
-      aoPass.radius.value = 0.45;
-      aoPass.scale.value = 1.15;
-      // Blend subtle natural contact shadows so daylight sandstone stays luminous
-      const aoFactor = mix(float(1.0), aoPass.getTextureNode().r, float(0.48));
+      aoPass.radius.value = 0.55;
+      aoPass.scale.value = 1.25;
+      const aoFactor = mix(float(1.0), aoPass.getTextureNode().r, float(0.45));
       composedNode = composedNode.mul(aoFactor);
     }
 
-    // Screen-Space Reflections (ultra — wet Sydney asphalt & metallic glints)
-    if (this.preset.enableSSR) {
-      const normalNode = scenePass.getTextureNode('normal');
-      const metalNode = scenePass.getTextureNode('metalness');
-      const ssrPass = ssr(colorNode, depthNode, normalNode, metalNode, camera);
-      ssrPass.resolutionScale = 0.5;
-      ssrPass.maxDistance.value = 12.0;
-      ssrPass.opacity.value = 0.35;
-      composedNode = composedNode.add(ssrPass.mul(0.32));
-    }
-
-    // Selective physical Bloom (highlights > 1.05 luminance)
+    // Selective physical Bloom — strictly high-threshold (> 1.45) so only true sun glints/headlights bloom
     const bloomPass = bloom(
       colorNode,
-      this.preset.tier === 'ultra' ? 0.24 : 0.16,
-      0.38,
-      1.05
+      this.preset.tier === 'ultra' ? 0.14 : 0.10,
+      0.32,
+      1.45
     );
     composedNode = composedNode.add(bloomPass);
 
