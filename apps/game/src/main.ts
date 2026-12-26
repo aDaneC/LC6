@@ -101,9 +101,29 @@ async function boot(): Promise<void> {
     currentAddress: addressText,
   });
 
+  await engine.init();
+
+  const todParam = params.get('tod');
+  const weatherParam = params.get('weather');
+  const resolvedCheckpoint: CameraCheckpoint = {
+    ...sceneSpec.checkpoint,
+    timeOfDay: todParam !== null && !Number.isNaN(Number(todParam))
+      ? Number(todParam)
+      : sceneSpec.checkpoint.timeOfDay,
+    weather:
+      weatherParam === 'clear' || weatherParam === 'rain' || weatherParam === 'overcast'
+        ? weatherParam
+        : sceneSpec.checkpoint.weather,
+  };
+
   if (qaMode) {
-    engine.applyCheckpoint(sceneSpec.checkpoint);
-    if (camEl) camEl.textContent = `CAM: QA-LOCKED (${sceneSpec.checkpoint.id})`;
+    engine.applyCheckpoint(resolvedCheckpoint);
+    if (camEl) camEl.textContent = `CAM: QA-LOCKED (${resolvedCheckpoint.id})`;
+  } else {
+    engine.setEnvironment({
+      timeOfDay: resolvedCheckpoint.timeOfDay,
+      weather: resolvedCheckpoint.weather,
+    });
   }
 
   await engine.loadCustomModel(sceneSpec.assetUrl);
@@ -123,7 +143,8 @@ async function boot(): Promise<void> {
   window.__GAME_READY__ = true;
 
   if (statusEl) {
-    statusEl.textContent = `READY • PBR Meshes: ${audit.totalMeshes} • Basic Primitives: ${audit.bannedPrimitivesFound}`;
+    const metrics = engine.getMetrics();
+    statusEl.textContent = `READY • ${metrics.rendererBackend.toUpperCase()} • PBR Meshes: ${audit.totalMeshes} • Basic Primitives: ${audit.bannedPrimitivesFound}`;
   }
 
   window.addEventListener('keydown', (e) => {

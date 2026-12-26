@@ -1,4 +1,4 @@
-import * as THREE from 'three';
+import * as THREE from 'three/webgpu';
 import type { CameraCheckpoint, CameraMode } from '@cove-vi/shared';
 
 export class CinematicCameraDirector {

@@ -16,7 +16,7 @@
 
 ## Phase 2 (M2): AAA Photorealistic Look-Dev, Sydney Sky & Cinematic Camera
 - [ ] `[ARI]` 128m/256m chunk streamer, Rapier3D physics world & `quality=low` VRAM guardrails (`<= 384 MB`)
-- [ ] `[SOL]` TSL wet asphalt puddles, triplanar sandstone, interior parallax glass, foliage SSS, Sydney Sky + Southerly Buster rain, 4-cascade PCSS CSM + GTAO + SSR + AgX + Bokeh DoF
+- [x] `[SOL]` TSL wet asphalt puddles, triplanar sandstone, interior parallax glass, foliage SSS, Sydney Sky + Southerly Buster rain, 4-cascade PCSS CSM + GTAO + SSR + AgX + Bokeh DoF
 - [ ] `[SOL]` Lock RX 9070 Ultra & Medium "Golden Frame" Playwright baselines (`cam_00_dorritt_morning`, `cam_02_canopy_golden`, `cam_03_longy_dusk_rain`)
 
 ## Phase 3 (M3): Custom Blender PBR Models — Dorritt Street, Pottery Green & Village
