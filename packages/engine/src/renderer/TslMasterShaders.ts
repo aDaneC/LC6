@@ -144,8 +144,9 @@ export function upgradeMaterialWithTSL(
     nodeMat.normalScale = source.normalScale.clone();
     nodeMat.roughnessMap = source.roughnessMap;
     nodeMat.side = THREE.DoubleSide;
-    nodeMat.roughness = 0.74;
+    nodeMat.roughness = 0.82;
     nodeMat.metalness = 0.0;
+    nodeMat.roughnessNode = float(0.82);
 
     // Gentle Sydney harbour breeze vertex sway
     const gust = sin(time.mul(2.2).add(positionWorld.x.mul(3.5)).add(positionWorld.z.mul(2.8)))

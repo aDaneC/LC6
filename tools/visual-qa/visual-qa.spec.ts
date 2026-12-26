@@ -83,6 +83,13 @@ const CASES: readonly VisualQaCase[] = [
     fileSlug: `p4_${machine}_${quality}_vehicle_studio`,
     minMeshes: 40,
   },
+  {
+    label: 'P7 — Live Open-World Lane Cove at 1 Dorritt St (cam_live_open_world_dorritt)',
+    query: `/?qa=1&machine=${machine}&quality=${quality}&cam=cam_live_open_world_dorritt`,
+    fileSlug: `p7_${machine}_${quality}_live_open_world_dorritt`,
+    minMeshes: 80,
+    expectAddress: '1 Dorritt Street, Lane Cove NSW 2066',
+  },
 ];
 
 async function runVisualQaCase(page: Page, spec: VisualQaCase): Promise<void> {

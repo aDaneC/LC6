@@ -1,5 +1,12 @@
 export { CoveRenderer, type DoFParameters } from './CoveRenderer.js';
 export {
+  LiveLaneCoveWorld,
+  type LiveParcelInput,
+  type LiveRoadInput,
+  type LiveTerrainInput,
+  type LiveWorldSnapshotInput,
+} from './LiveLaneCoveWorld.js';
+export {
   SydneyAtmosphere,
   type SydneyAtmosphereState,
   type SydneyWeather,

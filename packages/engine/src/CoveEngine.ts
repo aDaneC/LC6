@@ -57,6 +57,7 @@ export class CoveEngine {
   private rafId = 0;
   private disposed = false;
   private initialized = false;
+  private onFrameUpdate: ((dtSeconds: number) => void) | null = null;
 
   constructor(options: CoveEngineOptions) {
     this.container = options.container;
@@ -205,6 +206,10 @@ export class CoveEngine {
     this.lastTime = performance.now();
   }
 
+  public setFrameCallback(cb: ((dtSeconds: number) => void) | null): void {
+    this.onFrameUpdate = cb;
+  }
+
   public start(): void {
     const tick = (now: number) => {
       if (this.disposed) return;
@@ -212,7 +217,9 @@ export class CoveEngine {
       this.lastTime = now;
       this.lastFrameMs = this.lastFrameMs * 0.85 + dtMs * 0.15;
 
-      this.director.update(dtMs / 1000, this.qaMode);
+      const dtSeconds = Math.min(0.05, dtMs / 1000);
+      this.onFrameUpdate?.(dtSeconds);
+      this.director.update(dtSeconds, this.qaMode);
       this.coveRenderer.setDoF(this.director.getDoFParameters());
       this.coveRenderer.render(this.scene, this.director.camera);
 

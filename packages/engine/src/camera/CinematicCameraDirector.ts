@@ -115,7 +115,7 @@ export class CinematicCameraDirector {
   };
 
   constructor(aspect: number) {
-    this.camera = new THREE.PerspectiveCamera(42, aspect, 0.08, 600);
+    this.camera = new THREE.PerspectiveCamera(42, aspect, 0.12, 3600);
     this.camera.position.copy(this.desiredPos);
     this.camera.lookAt(this.target);
     this.currentLook.copy(this.target);

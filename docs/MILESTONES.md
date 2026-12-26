@@ -25,16 +25,16 @@
 
 ## Phase 4 (M4): Full Vehicle Ecosystem & Live Rideable Public Transport
 - [x] `[ARI]` 19-vehicle Australian catalog physics, trunk/boot storage, GTA 6 lockpicking/entry, LHD AI traffic & live rideable TfNSW Busways Routes (`261`, `253`, `254`, `288`, `292`) + Ferry (`F8`)
-- [ ] `[SOL]` Custom PBR models (`LOD0–2`, working interiors/mirrors/boots) for all vehicle classes + Busways bus + RX 9070 studio/interior Playwright baselines
+- [x] `[SOL]` Custom PBR models (`LOD0–2`, working interiors/mirrors/boots) for all vehicle classes + Busways bus + RX 9070 studio/interior Playwright baselines
 
 ## Phase 5 (M5): Player Life-Sim Core, Weapons, Ballistics & Smartphone OS
 - [x] `[ARI]` Player movement/swim/prop controller, 3D Smartphone OS (Address GPS, Bus Trip Planner, Rideshare, Banking, CoveLife Social Feed), car-boot/safehouse lockers & 9-weapon ballistics
-- [ ] `[SOL]` Rigged player + outfits, custom PBR weapon arsenal, muzzle-flash lighting, surface-aware impact VFX & `cam_08_combat_cinematic` baselines
+- [x] `[SOL]` Rigged player + outfits, custom PBR weapon arsenal, muzzle-flash lighting, surface-aware impact VFX & `cam_08_combat_cinematic` baselines
 
 ## Phase 6 (M6): Living NPCs, Everyday Activities & 5-Star NSW Police System
 - [x] `[ARI]` Living NPC schedules, RDR2/GTA6 contextual interactions, witness `000` reporting, everyday Lane Cove activities & side jobs, 5-star NSW Police Wanted AI & spatial audio/radio
-- [ ] `[SOL]` Diverse custom rigged NPC archetypes, interior prop polish, Police Helicopter + volumetric searchlight & Ultra stress-test visual baselines
+- [x] `[SOL]` Diverse custom rigged NPC archetypes, interior prop polish, Police Helicopter + volumetric searchlight & Ultra stress-test visual baselines
 
 ## Phase 7 (M7): Peninsula Expansion (Districts B & C), River Ferries & Release Polish
 - [x] `[ARI]` District B & C GIS/address data (Lane Cove Interchange, Epping Rd & Tunnel portal, Pacific Hwy, Centennial Ave, Burns Bay Rd west, Tambourine Bay Reserve, Longueville `Valentia St Wharf`, Greenwich Wharf, Riverview, Bushland Park trails), water zones (`queryWaterAt`), street races, stunt jumps, Save/Load, unified 60Hz `SandboxGameController` & live interactive HUD
-- [ ] `[SOL]` District B & C hero landmarks, Sydney Ferry & watercraft PBR models, Sydney CBD skyline HLOD & full 12+ checkpoint `v1.0.0` Ultra/Medium visual sign-off
+- [x] `[SOL]` District B & C hero landmarks, Sydney Ferry & watercraft PBR models, Sydney CBD skyline HLOD & full 12+ checkpoint `v1.0.0` Ultra/Medium visual sign-off

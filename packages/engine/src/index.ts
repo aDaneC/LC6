@@ -10,12 +10,17 @@ export {
 } from './camera/CinematicCameraDirector.js';
 export {
   CoveRenderer,
+  LiveLaneCoveWorld,
   SydneyAtmosphere,
   createCarClearcoatMaterial,
   createInteriorParallaxWindowMaterial,
   createTslSurfaceUniforms,
   upgradeMaterialWithTSL,
   type DoFParameters,
+  type LiveParcelInput,
+  type LiveRoadInput,
+  type LiveTerrainInput,
+  type LiveWorldSnapshotInput,
   type SydneyAtmosphereState,
   type SydneyWeather,
   type TslSurfaceUniforms,

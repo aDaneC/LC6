@@ -37,6 +37,8 @@ export class SydneyAtmosphere {
 
   private readonly rainGroup: THREE.Group;
   private rainMesh: THREE.InstancedMesh | null = null;
+  private readonly focusCenter = new THREE.Vector3();
+  private isOpenWorldFocus = false;
 
   // Live TSL uniforms shared with Sky Dome & Rain Streaks
   public readonly uSunDirection = uniform(new THREE.Vector3(0.45, 0.72, -0.52).normalize());
@@ -58,15 +60,16 @@ export class SydneyAtmosphere {
     this.sunLight.castShadow = true;
     this.sunLight.shadow.mapSize.set(preset.shadowMapSize, preset.shadowMapSize);
     this.sunLight.shadow.camera.near = 0.5;
-    this.sunLight.shadow.camera.far = 48;
-    const frustum = preset.tier === 'low' ? 6.5 : 9.5;
+    this.sunLight.shadow.camera.far = 140;
+    const frustum = preset.tier === 'low' ? 18 : 34;
     this.sunLight.shadow.camera.left = -frustum;
     this.sunLight.shadow.camera.right = frustum;
     this.sunLight.shadow.camera.top = frustum;
     this.sunLight.shadow.camera.bottom = -frustum;
     this.sunLight.shadow.bias = -0.0004;
-    this.sunLight.shadow.normalBias = 0.015;
+    this.sunLight.shadow.normalBias = 0.02;
     scene.add(this.sunLight);
+    scene.add(this.sunLight.target);
 
     // 2. Sky-to-Sandstone Hemisphere Bounce
     this.hemiLight = new THREE.HemisphereLight('#9ec7f5', '#7b6650', 1.05);
@@ -78,7 +81,7 @@ export class SydneyAtmosphere {
     scene.add(this.rimLight);
 
     // 4. Procedural TSL Atmospheric Sky Dome (explicitly tagged allowed exception)
-    const skyGeo = new THREE.SphereGeometry(240, 32, 20); // @allow-primitive: sky
+    const skyGeo = new THREE.SphereGeometry(2400, 32, 20); // @allow-primitive: sky
     const skyMat = new THREE.MeshBasicNodeMaterial({
       side: THREE.BackSide,
       depthWrite: false,
@@ -222,7 +225,9 @@ export class SydneyAtmosphere {
     }
 
     this.uSunDirection.value.copy(sunDir);
-    this.sunLight.position.copy(sunDir).multiplyScalar(18);
+    const sunDist = this.isOpenWorldFocus ? 58 : 18;
+    this.sunLight.target.position.copy(this.focusCenter);
+    this.sunLight.position.copy(sunDir).multiplyScalar(sunDist).add(this.focusCenter);
 
     const isGolden = hour >= 16.2 && hour <= 18.4;
     const isDuskNight = hour < 6.2 || hour > 18.4;
@@ -315,8 +320,33 @@ export class SydneyAtmosphere {
       this.hemiLight.intensity = 1.1;
       this.rimLight.color.set('#ffd7a8');
       this.rimLight.intensity = 0.52;
-      scene.fog = new THREE.FogExp2('#c6dff5', 0.0024);
+      scene.fog = new THREE.FogExp2(
+        '#c6dff5',
+        this.isOpenWorldFocus ? 0.00085 : 0.0024
+      );
     }
+  }
+
+  public setFocusCenter(x: number, y: number, z: number): void {
+    this.focusCenter.set(x, y, z);
+    if (!this.isOpenWorldFocus && (Math.abs(x) > 1 || Math.abs(z) > 1)) {
+      this.isOpenWorldFocus = true;
+      this.sunLight.shadow.camera.left = -58;
+      this.sunLight.shadow.camera.right = 58;
+      this.sunLight.shadow.camera.top = 58;
+      this.sunLight.shadow.camera.bottom = -58;
+      this.sunLight.shadow.camera.near = 1;
+      this.sunLight.shadow.camera.far = 180;
+      this.sunLight.shadow.camera.updateProjectionMatrix();
+    }
+    const sunDist = this.isOpenWorldFocus ? 58 : 18;
+    this.sunLight.target.position.copy(this.focusCenter);
+    this.sunLight.position
+      .copy(this.uSunDirection.value)
+      .multiplyScalar(sunDist)
+      .add(this.focusCenter);
+    this.skyMesh.position.copy(this.focusCenter);
+    this.rainGroup.position.copy(this.focusCenter);
   }
 
   public dispose(): void {

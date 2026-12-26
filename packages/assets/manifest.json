@@ -456,6 +456,356 @@
       "triangles": 17720,
       "sizeKB": 1300.2,
       "syncId": "SYNC-006"
+    },
+    "veh_north_shore_euro_suv": {
+      "id": "veh_north_shore_euro_suv",
+      "label": "North Shore Euro Luxury SUV",
+      "tier": "vehicle",
+      "url": "/assets/models/veh_north_shore_euro_suv.glb",
+      "meshes": 15,
+      "triangles": 2868,
+      "sizeKB": 218.9,
+      "syncId": "SYNC-007"
+    },
+    "veh_electric_hatch": {
+      "id": "veh_electric_hatch",
+      "label": "Urban Electric Hatch",
+      "tier": "vehicle",
+      "url": "/assets/models/veh_electric_hatch.glb",
+      "meshes": 15,
+      "triangles": 2856,
+      "sizeKB": 221.2,
+      "syncId": "SYNC-007"
+    },
+    "veh_coastal_gt_supercar": {
+      "id": "veh_coastal_gt_supercar",
+      "label": "Coastal GT Supercar",
+      "tier": "vehicle",
+      "url": "/assets/models/veh_coastal_gt_supercar.glb",
+      "meshes": 16,
+      "triangles": 2940,
+      "sizeKB": 240.8,
+      "syncId": "SYNC-007"
+    },
+    "veh_sydney_taxi": {
+      "id": "veh_sydney_taxi",
+      "label": "Sydney Metro Taxi",
+      "tier": "vehicle",
+      "url": "/assets/models/veh_sydney_taxi.glb",
+      "meshes": 16,
+      "triangles": 2940,
+      "sizeKB": 239.3,
+      "syncId": "SYNC-007"
+    },
+    "veh_courier_van": {
+      "id": "veh_courier_van",
+      "label": "Express Courier Van",
+      "tier": "vehicle",
+      "url": "/assets/models/veh_courier_van.glb",
+      "meshes": 11,
+      "triangles": 2556,
+      "sizeKB": 186.6,
+      "syncId": "SYNC-007"
+    },
+    "veh_nsw_ambulance": {
+      "id": "veh_nsw_ambulance",
+      "label": "NSW Ambulance Paramedic Van",
+      "tier": "vehicle",
+      "url": "/assets/models/veh_nsw_ambulance.glb",
+      "meshes": 13,
+      "triangles": 2676,
+      "sizeKB": 221.7,
+      "syncId": "SYNC-007"
+    },
+    "veh_council_garbage_truck": {
+      "id": "veh_council_garbage_truck",
+      "label": "Lane Cove Council Waste Truck",
+      "tier": "vehicle",
+      "url": "/assets/models/veh_council_garbage_truck.glb",
+      "meshes": 11,
+      "triangles": 2556,
+      "sizeKB": 188.3,
+      "syncId": "SYNC-007"
+    },
+    "veh_tow_truck": {
+      "id": "veh_tow_truck",
+      "label": "North Shore Recovery Tow Truck",
+      "tier": "vehicle",
+      "url": "/assets/models/veh_tow_truck.glb",
+      "meshes": 13,
+      "triangles": 2676,
+      "sizeKB": 210.2,
+      "syncId": "SYNC-007"
+    },
+    "veh_fire_rescue_pumper": {
+      "id": "veh_fire_rescue_pumper",
+      "label": "Fire & Rescue NSW Pumper",
+      "tier": "vehicle",
+      "url": "/assets/models/veh_fire_rescue_pumper.glb",
+      "meshes": 13,
+      "triangles": 2676,
+      "sizeKB": 194.7,
+      "syncId": "SYNC-007"
+    },
+    "veh_sports_motorbike": {
+      "id": "veh_sports_motorbike",
+      "label": "Pacific Street Motorbike",
+      "tier": "vehicle",
+      "url": "/assets/models/veh_sports_motorbike.glb",
+      "meshes": 7,
+      "triangles": 1388,
+      "sizeKB": 143.3,
+      "syncId": "SYNC-007"
+    },
+    "veh_skateboard": {
+      "id": "veh_skateboard",
+      "label": "Cruiser Skateboard",
+      "tier": "vehicle",
+      "url": "/assets/models/veh_skateboard.glb",
+      "meshes": 9,
+      "triangles": 2396,
+      "sizeKB": 146.0,
+      "syncId": "SYNC-007"
+    },
+    "veh_harbour_speedboat": {
+      "id": "veh_harbour_speedboat",
+      "label": "Tambourine Bay Speedboat",
+      "tier": "vehicle",
+      "url": "/assets/models/veh_harbour_speedboat.glb",
+      "meshes": 4,
+      "triangles": 304,
+      "sizeKB": 78.8,
+      "syncId": "SYNC-007"
+    },
+    "veh_polair_helicopter": {
+      "id": "veh_polair_helicopter",
+      "label": "NSW PolAir Searchlight Helicopter",
+      "tier": "vehicle",
+      "url": "/assets/models/veh_polair_helicopter.glb",
+      "meshes": 9,
+      "triangles": 580,
+      "sizeKB": 126.8,
+      "syncId": "SYNC-007"
+    },
+    "wpn_smg_compact": {
+      "id": "wpn_smg_compact",
+      "label": "Compact Tactical SMG",
+      "tier": "weapon",
+      "url": "/assets/models/wpn_smg_compact.glb",
+      "meshes": 2,
+      "triangles": 120,
+      "sizeKB": 38.9,
+      "syncId": "SYNC-007"
+    },
+    "wpn_sniper_rifle": {
+      "id": "wpn_sniper_rifle",
+      "label": "Long-Range Precision Rifle",
+      "tier": "weapon",
+      "url": "/assets/models/wpn_sniper_rifle.glb",
+      "meshes": 4,
+      "triangles": 240,
+      "sizeKB": 46.8,
+      "syncId": "SYNC-007"
+    },
+    "wpn_frag_grenade": {
+      "id": "wpn_frag_grenade",
+      "label": "M67 Fragmentation Grenade",
+      "tier": "weapon",
+      "url": "/assets/models/wpn_frag_grenade.glb",
+      "meshes": 2,
+      "triangles": 160,
+      "sizeKB": 41.0,
+      "syncId": "SYNC-007"
+    },
+    "wpn_smoke_canister": {
+      "id": "wpn_smoke_canister",
+      "label": "Tactical Smoke Canister",
+      "tier": "weapon",
+      "url": "/assets/models/wpn_smoke_canister.glb",
+      "meshes": 2,
+      "triangles": 160,
+      "sizeKB": 39.5,
+      "syncId": "SYNC-007"
+    },
+    "char_player_north_shore": {
+      "id": "char_player_north_shore",
+      "label": "Player Character \u2014 North Shore Casual",
+      "tier": "npc",
+      "url": "/assets/models/char_player_north_shore.glb",
+      "meshes": 12,
+      "triangles": 800,
+      "sizeKB": 130.2,
+      "syncId": "SYNC-007"
+    },
+    "npc_commuter_business": {
+      "id": "npc_commuter_business",
+      "label": "Lane Cove Interchange Commuter",
+      "tier": "npc",
+      "url": "/assets/models/npc_commuter_business.glb",
+      "meshes": 12,
+      "triangles": 800,
+      "sizeKB": 114.5,
+      "syncId": "SYNC-007"
+    },
+    "npc_cafe_local": {
+      "id": "npc_cafe_local",
+      "label": "Lane Cove Plaza / Canopy Cafe Local",
+      "tier": "npc",
+      "url": "/assets/models/npc_cafe_local.glb",
+      "meshes": 12,
+      "triangles": 800,
+      "sizeKB": 130.8,
+      "syncId": "SYNC-007"
+    },
+    "npc_tradie_hivis": {
+      "id": "npc_tradie_hivis",
+      "label": "Lower North Shore Hi-Vis Tradie",
+      "tier": "npc",
+      "url": "/assets/models/npc_tradie_hivis.glb",
+      "meshes": 13,
+      "triangles": 860,
+      "sizeKB": 134.2,
+      "syncId": "SYNC-007"
+    },
+    "npc_nsw_police_officer": {
+      "id": "npc_nsw_police_officer",
+      "label": "NSW Police Force Officer",
+      "tier": "npc",
+      "url": "/assets/models/npc_nsw_police_officer.glb",
+      "meshes": 13,
+      "triangles": 860,
+      "sizeKB": 101.8,
+      "syncId": "SYNC-007"
+    },
+    "npc_pottery_green_dog": {
+      "id": "npc_pottery_green_dog",
+      "label": "Pottery Green Golden Retriever",
+      "tier": "npc",
+      "url": "/assets/models/npc_pottery_green_dog.glb",
+      "meshes": 7,
+      "triangles": 500,
+      "sizeKB": 46.5,
+      "syncId": "SYNC-007"
+    },
+    "bldg_kit_civic_hall": {
+      "id": "bldg_kit_civic_hall",
+      "label": "Lane Cove Music & Cultural Civic Hall",
+      "tier": "modular-kit",
+      "url": "/assets/models/bldg_kit_civic_hall.glb",
+      "meshes": 4,
+      "triangles": 240,
+      "sizeKB": 528.0,
+      "syncId": "SYNC-007"
+    },
+    "bldg_kit_village_cafe_awning": {
+      "id": "bldg_kit_village_cafe_awning",
+      "label": "Longueville Rd Cafe & Awning Shopfront",
+      "tier": "modular-kit",
+      "url": "/assets/models/bldg_kit_village_cafe_awning.glb",
+      "meshes": 4,
+      "triangles": 240,
+      "sizeKB": 245.6,
+      "syncId": "SYNC-007"
+    },
+    "bldg_kit_north_shore_retail_brick": {
+      "id": "bldg_kit_north_shore_retail_brick",
+      "label": "Lower North Shore 2-Storey Brick Retail",
+      "tier": "modular-kit",
+      "url": "/assets/models/bldg_kit_north_shore_retail_brick.glb",
+      "meshes": 4,
+      "triangles": 240,
+      "sizeKB": 527.6,
+      "syncId": "SYNC-007"
+    },
+    "bldg_kit_modern_glass_midrise": {
+      "id": "bldg_kit_modern_glass_midrise",
+      "label": "Lane Cove Village Modern Glass Mid-Rise",
+      "tier": "modular-kit",
+      "url": "/assets/models/bldg_kit_modern_glass_midrise.glb",
+      "meshes": 5,
+      "triangles": 300,
+      "sizeKB": 470.5,
+      "syncId": "SYNC-007"
+    },
+    "env_hero_lane_cove_tunnel_portal": {
+      "id": "env_hero_lane_cove_tunnel_portal",
+      "label": "Epping Rd \u2014 Lane Cove Tunnel Portal",
+      "tier": "hero",
+      "url": "/assets/models/env_hero_lane_cove_tunnel_portal.glb",
+      "meshes": 8,
+      "triangles": 480,
+      "sizeKB": 316.7,
+      "syncId": "SYNC-007"
+    },
+    "env_hero_pacific_hwy_interchange": {
+      "id": "env_hero_pacific_hwy_interchange",
+      "label": "Pacific Hwy / Gore Hill Freeway Interchange",
+      "tier": "hero",
+      "url": "/assets/models/env_hero_pacific_hwy_interchange.glb",
+      "meshes": 5,
+      "triangles": 300,
+      "sizeKB": 295.5,
+      "syncId": "SYNC-007"
+    },
+    "env_hero_tambourine_bay_reserve": {
+      "id": "env_hero_tambourine_bay_reserve",
+      "label": "Tambourine Bay Reserve, Jetty & Boat Launch",
+      "tier": "hero",
+      "url": "/assets/models/env_hero_tambourine_bay_reserve.glb",
+      "meshes": 6,
+      "triangles": 360,
+      "sizeKB": 559.4,
+      "syncId": "SYNC-007"
+    },
+    "env_hero_valentia_st_wharf": {
+      "id": "env_hero_valentia_st_wharf",
+      "label": "Valentia Street Wharf (Longueville F8 Ferry)",
+      "tier": "hero",
+      "url": "/assets/models/env_hero_valentia_st_wharf.glb",
+      "meshes": 6,
+      "triangles": 360,
+      "sizeKB": 261.1,
+      "syncId": "SYNC-007"
+    },
+    "env_hero_burns_bay_reserve": {
+      "id": "env_hero_burns_bay_reserve",
+      "label": "Burns Bay Reserve & Foreshore Parkland",
+      "tier": "hero",
+      "url": "/assets/models/env_hero_burns_bay_reserve.glb",
+      "meshes": 3,
+      "triangles": 180,
+      "sizeKB": 470.7,
+      "syncId": "SYNC-007"
+    },
+    "env_hero_bushland_park_trails": {
+      "id": "env_hero_bushland_park_trails",
+      "label": "Lane Cove Bushland Park Sandstone Fire-Trails",
+      "tier": "hero",
+      "url": "/assets/models/env_hero_bushland_park_trails.glb",
+      "meshes": 4,
+      "triangles": 240,
+      "sizeKB": 241.3,
+      "syncId": "SYNC-007"
+    },
+    "bldg_hero_riverview_village": {
+      "id": "bldg_hero_riverview_village",
+      "label": "Riverview Village Shops (Tambourine Bay Rd)",
+      "tier": "hero",
+      "url": "/assets/models/bldg_hero_riverview_village.glb",
+      "meshes": 4,
+      "triangles": 240,
+      "sizeKB": 580.8,
+      "syncId": "SYNC-007"
+    },
+    "env_hero_sydney_cbd_skyline_hlod": {
+      "id": "env_hero_sydney_cbd_skyline_hlod",
+      "label": "Distant Sydney CBD Skyline & Harbour Bridge HLOD",
+      "tier": "hero",
+      "url": "/assets/models/env_hero_sydney_cbd_skyline_hlod.glb",
+      "meshes": 9,
+      "triangles": 540,
+      "sizeKB": 270.3,
+      "syncId": "SYNC-007"
     }
   }
 }
