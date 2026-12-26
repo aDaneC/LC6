@@ -81,7 +81,7 @@ function buildAddresses() {
     const lng = dorrittStart.lng + (dorrittEnd.lng - dorrittStart.lng) * t + sideOffsetLng;
     const approx = toENU(lat, lng, 0);
     const elev = sampleLaneCoveElevation(approx.x, approx.z);
-    const isSafehouse = num === 12;
+    const isSafehouse = num === 1;
 
     records.push({
       id: `lc-dorritt-${String(num).padStart(3, '0')}`,
@@ -90,7 +90,7 @@ function buildAddresses() {
       suburb: 'Lane Cove',
       state: 'NSW',
       postcode: '2066',
-      ...(isSafehouse ? { landmarkName: 'Player Safehouse (Dorritt Street)' } : {}),
+      ...(isSafehouse ? { landmarkName: 'Player Safehouse (1 Dorritt Street)' } : {}),
       district: 'village-core',
       geo: {
         lat: Number(lat.toFixed(6)),
@@ -101,7 +101,7 @@ function buildAddresses() {
       facingYawDeg: isEven ? -98 : 82,
       assetTier: isSafehouse ? 'hero' : 'modular-kit',
       assetId: isSafehouse
-        ? 'bldg_hero_dorritt_12_safehouse'
+        ? 'bldg_hero_dorritt_01_safehouse'
         : houseStyles[num % houseStyles.length],
       enterable: isSafehouse,
       lotWidthM: isSafehouse ? 16 : 13,

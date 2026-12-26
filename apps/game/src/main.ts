@@ -1,4 +1,4 @@
-import { CoveEngine } from '@cove-vi/engine';
+import { CoveEngine, type CinematicShotRig } from '@cove-vi/engine';
 import {
   resolveQualityTier,
   type CameraCheckpoint,
@@ -23,12 +23,44 @@ declare global {
 const P0_QA_CHECKPOINT: CameraCheckpoint = {
   id: 'cam_p0_dorritt_sandstone_plinth',
   label: 'Dorritt St Sandstone Marker & Kerb PBR Calibration',
-  address: '12 Dorritt Street, Lane Cove NSW 2066',
+  address: '1 Dorritt Street, Lane Cove NSW 2066',
   position: [2.75, 1.38, 2.95],
   target: [0, 0.52, 0],
   fov: 38,
   timeOfDay: 10.5,
   weather: 'clear',
+};
+
+const P1_MATERIAL_CALIBRATION_CHECKPOINT: CameraCheckpoint = {
+  id: 'cam_p1_material_calibration',
+  label: 'Lane Cove Master 2K PBR Material Library Calibration Strip',
+  address: '1 Dorritt Street, Lane Cove NSW 2066',
+  position: [0.0, 2.45, 6.45],
+  target: [0.0, 0.48, -0.2],
+  fov: 38,
+  timeOfDay: 10.5,
+  weather: 'clear',
+};
+
+interface QaSceneSpec {
+  readonly checkpoint: CameraCheckpoint;
+  readonly assetUrl: string;
+  readonly landmark: string;
+}
+
+const DEFAULT_QA_SCENE: QaSceneSpec = {
+  checkpoint: P0_QA_CHECKPOINT,
+  assetUrl: '/assets/p0_lane_cove_plinth.glb',
+  landmark: 'Player Safehouse (1 Dorritt St) • Phase 0 PBR Harness',
+};
+
+const QA_SCENES: Record<string, QaSceneSpec> = {
+  cam_p0_dorritt_sandstone_plinth: DEFAULT_QA_SCENE,
+  cam_p1_material_calibration: {
+    checkpoint: P1_MATERIAL_CALIBRATION_CHECKPOINT,
+    assetUrl: '/assets/p1_lane_cove_material_calibration.glb',
+    landmark: 'Master 2K PBR Material Library • Look-Dev Strip (9 Materials)',
+  },
 };
 
 async function boot(): Promise<void> {
@@ -42,20 +74,25 @@ async function boot(): Promise<void> {
     machine
   );
 
-  const dorritt = findAddressById('lc-dorritt-012');
+  const dorritt = findAddressById('lc-dorritt-001');
   const addressText = dorritt
     ? formatStreetAddress(dorritt)
-    : '12 Dorritt Street, Lane Cove NSW 2066';
+    : '1 Dorritt Street, Lane Cove NSW 2066';
 
   const viewport = document.getElementById('viewport');
   if (!viewport) throw new Error('Missing #viewport element');
 
   const addressEl = document.getElementById('hud-address');
+  const landmarkEl = document.getElementById('hud-landmark');
   const tierEl = document.getElementById('hud-tier');
   const camEl = document.getElementById('hud-camera');
   const statusEl = document.getElementById('hud-status');
 
+  const requestedCam = params.get('cam') || 'cam_p0_dorritt_sandstone_plinth';
+  const sceneSpec = QA_SCENES[requestedCam] ?? DEFAULT_QA_SCENE;
+
   if (addressEl) addressEl.textContent = addressText;
+  if (landmarkEl) landmarkEl.textContent = sceneSpec.landmark;
   if (tierEl) tierEl.textContent = `${machine.toUpperCase()} • ${qualityTier.toUpperCase()}`;
 
   const engine = new CoveEngine({
@@ -65,13 +102,53 @@ async function boot(): Promise<void> {
     currentAddress: addressText,
   });
 
+  await engine.init();
+
+  const todParam = params.get('tod');
+  const weatherParam = params.get('weather');
+  const resolvedCheckpoint: CameraCheckpoint = {
+    ...sceneSpec.checkpoint,
+    timeOfDay: todParam !== null && !Number.isNaN(Number(todParam))
+      ? Number(todParam)
+      : sceneSpec.checkpoint.timeOfDay,
+    weather:
+      weatherParam === 'clear' || weatherParam === 'rain' || weatherParam === 'overcast'
+        ? weatherParam
+        : sceneSpec.checkpoint.weather,
+  };
+
+  const rigParam = params.get('rig') as CinematicShotRig | null;
+  const validRig: CinematicShotRig | undefined =
+    rigParam === 'low-kerbside-track' ||
+    rigParam === 'telephoto-bokeh' ||
+    rigParam === 'wheel-arch-chase' ||
+    rigParam === 'aerial-crane-glide'
+      ? rigParam
+      : undefined;
+  const enableDoF = params.get('dof') === '1';
+
   if (qaMode) {
-    engine.applyCheckpoint(P0_QA_CHECKPOINT);
-    if (camEl) camEl.textContent = `CAM: QA-LOCKED (${P0_QA_CHECKPOINT.id})`;
+    engine.applyCheckpoint(resolvedCheckpoint, {
+      rig: validRig,
+      enableDoF: enableDoF || Boolean(validRig),
+    });
+    if (camEl) {
+      const rigTag = validRig ? ` • ${validRig.toUpperCase()} DoF` : '';
+      camEl.textContent = `CAM: QA-LOCKED (${resolvedCheckpoint.id}${rigTag})`;
+    }
+  } else {
+    engine.setEnvironment({
+      timeOfDay: resolvedCheckpoint.timeOfDay,
+      weather: resolvedCheckpoint.weather,
+    });
   }
 
-  await engine.loadCustomModel('/assets/p0_lane_cove_plinth.glb');
+  await engine.loadCustomModel(sceneSpec.assetUrl);
   mountLiveSandboxHud(qualityTier, qaMode);
+
+  if (qaMode && landmarkEl) {
+    landmarkEl.textContent = sceneSpec.landmark;
+  }
 
   const audit = engine.auditScenePrimitives();
   if (audit.bannedPrimitivesFound > 0) {
@@ -88,13 +165,26 @@ async function boot(): Promise<void> {
   window.__GAME_READY__ = true;
 
   if (statusEl) {
-    statusEl.textContent = `READY • PBR Meshes: ${audit.totalMeshes} • Basic Primitives: ${audit.bannedPrimitivesFound}`;
+    const metrics = engine.getMetrics();
+    statusEl.textContent = `READY • ${metrics.rendererBackend.toUpperCase()} • PBR Meshes: ${audit.totalMeshes} • Basic Primitives: ${audit.bannedPrimitivesFound}`;
   }
 
   window.addEventListener('keydown', (e) => {
-    if (e.key.toLowerCase() === 'c') {
+    const key = e.key.toLowerCase();
+    if (key === 'c') {
       const next = engine.director.cycleMode();
-      if (camEl) camEl.textContent = `CAM: ${next.toUpperCase()} (Press C)`;
+      if (camEl) camEl.textContent = `CAM: ${next.toUpperCase()} (C: Mode • V: Rig • O: Photo)`;
+    } else if (key === 'v') {
+      const rig = engine.director.cycleAutoShotRig();
+      if (camEl) camEl.textContent = `CAM: AUTO-DIRECTOR [${rig.toUpperCase()}]`;
+    } else if (key === 'o') {
+      const photo = engine.director.togglePhotoMode();
+      const s = engine.director.getPhotoModeSettings();
+      if (camEl) {
+        camEl.textContent = photo
+          ? `PHOTO MODE • ${s.focalLengthMm}mm f/${s.fStop.toFixed(1)}`
+          : `CAM: ${engine.director.getMode().toUpperCase()} (C: Mode • V: Rig • O: Photo)`;
+      }
     }
   });
 }

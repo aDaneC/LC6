@@ -97,9 +97,9 @@ export class SandboxGameController {
   constructor(qualityTier: QualityTier) {
     this.streamer = new WorldChunkStreamer(qualityTier, 128);
 
-    // Spawn player-owned Tradie 4x4 Ute in the 12 Dorritt St Safehouse driveway
+    // Spawn player-owned Tradie 4x4 Ute in the 1 Dorritt St Safehouse driveway
     // and an e-bike outside The Canopy!
-    const home = findAddressById('lc-dorritt-012')!;
+    const home = findAddressById('lc-dorritt-001')!;
     const canopy = findAddressById('lc-rosenthal-002')!;
     const longy = findAddressById('lc-longueville-080')!;
 

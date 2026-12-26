@@ -6,6 +6,7 @@
     "suburb": "Lane Cove",
     "state": "NSW",
     "postcode": "2066",
+    "landmarkName": "Player Safehouse (1 Dorritt Street)",
     "district": "village-core",
     "geo": {
       "lat": -33.8155,
@@ -18,10 +19,10 @@
       "z": 77.79
     },
     "facingYawDeg": 82,
-    "assetTier": "modular-kit",
-    "assetId": "bldg_kit_californian_bungalow",
-    "enterable": false,
-    "lotWidthM": 13,
+    "assetTier": "hero",
+    "assetId": "bldg_hero_dorritt_01_safehouse",
+    "enterable": true,
+    "lotWidthM": 16,
     "lotDepthM": 28
   },
   {
@@ -281,7 +282,6 @@
     "suburb": "Lane Cove",
     "state": "NSW",
     "postcode": "2066",
-    "landmarkName": "Player Safehouse (Dorritt Street)",
     "district": "village-core",
     "geo": {
       "lat": -33.816223,
@@ -294,10 +294,10 @@
       "z": 158.13
     },
     "facingYawDeg": -98,
-    "assetTier": "hero",
-    "assetId": "bldg_hero_dorritt_12_safehouse",
-    "enterable": true,
-    "lotWidthM": 16,
+    "assetTier": "modular-kit",
+    "assetId": "bldg_kit_federation_red_brick",
+    "enterable": false,
+    "lotWidthM": 13,
     "lotDepthM": 28
   },
   {

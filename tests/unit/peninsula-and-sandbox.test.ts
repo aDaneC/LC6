@@ -84,7 +84,7 @@ describe('ARI-09: Unified 60Hz SandboxGameController & Render Snapshot Contract 
     expect(ticks).toBe(4);
 
     const snap = sandbox.getRenderSnapshot();
-    expect(snap.currentAddress).toBe('12 Dorritt Street, Lane Cove NSW 2066');
+    expect(snap.currentAddress).toBe('1 Dorritt Street, Lane Cove NSW 2066');
     expect(snap.chunks.withinBudget).toBe(true);
     expect(snap.transitServices.length).toBe(6);
     expect(snap.trafficCars.length).toBeGreaterThanOrEqual(20);

@@ -34,10 +34,10 @@ import {
 } from '../../packages/world-data/src/index.js';
 
 describe('ARI-01 & ARI-03: Lane Cove GIS, Dorritt Street (1-36), Terrain, Roads & Interiors', () => {
-  it('contains all 36 Dorritt Street addresses including 12 Dorritt St Safehouse', () => {
+  it('contains all 36 Dorritt Street addresses including 1 Dorritt St Safehouse', () => {
     const dorritt = getDorrittStreetAddresses();
     expect(dorritt.length).toBe(36);
-    const home = findAddressById('lc-dorritt-012');
+    const home = findAddressById('lc-dorritt-001');
     expect(home?.landmarkName).toContain('Safehouse');
     expect(home?.enterable).toBe(true);
     expect(LANE_COVE_ALL_ADDRESSES.length).toBeGreaterThanOrEqual(70);

@@ -25,13 +25,13 @@ export interface PlayerState {
 
 /**
  * Grounded Real-Life Player State & Movement Controller (ARI-05).
- * Spawns outside 12 Dorritt Street, Lane Cove NSW 2066.
+ * Spawns outside 1 Dorritt Street, Lane Cove NSW 2066.
  */
 export class PlayerLifeController {
   public readonly state: PlayerState;
 
   constructor() {
-    const home = findAddressById('lc-dorritt-012');
+    const home = findAddressById('lc-dorritt-001');
     const spawn = home?.worldPosition ?? { x: 166, y: 68, z: 200 };
     this.state = {
       x: spawn.x,

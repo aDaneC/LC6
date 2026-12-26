@@ -26,23 +26,23 @@ describe('Dual-Machine Quality Profiles (ARI Low vs SOL Ultra/Medium)', () => {
 });
 
 describe('Lane Cove NSW Geospatial & Dorritt Street Registry', () => {
-  it('maps Dorritt Street 12 into realistic local meters relative to Lane Cove Village', () => {
-    const dorritt = findAddressById('lc-dorritt-012');
+  it('maps Dorritt Street 1 into realistic local meters relative to Lane Cove Village', () => {
+    const dorritt = findAddressById('lc-dorritt-001');
     expect(dorritt).toBeDefined();
     expect(formatStreetAddress(dorritt!)).toBe(
-      '12 Dorritt Street, Lane Cove NSW 2066'
+      '1 Dorritt Street, Lane Cove NSW 2066'
     );
     const pos = getAddressWorldPosition(dorritt!);
-    // Roughly 150-260m east/south of Village origin
+    // Roughly 100-400m east/south of Village origin
     expect(Math.hypot(pos.x, pos.z)).toBeGreaterThan(100);
     expect(Math.hypot(pos.x, pos.z)).toBeLessThan(400);
     expect(pos.y).toBeGreaterThan(55);
-    expect(pos.y).toBeLessThan(75);
+    expect(pos.y).toBeLessThan(82);
   });
 
   it('includes iconic Lane Cove landmarks and real Busways/Ferry routes', () => {
     const ids = LANE_COVE_ANCHOR_ADDRESSES.map((a) => a.id);
-    expect(ids).toContain('lc-dorritt-012');
+    expect(ids).toContain('lc-dorritt-001');
     expect(ids).toContain('lc-phoenix-001');
     expect(ids).toContain('lc-longueville-080');
     expect(ids).toContain('lc-rosenthal-002');

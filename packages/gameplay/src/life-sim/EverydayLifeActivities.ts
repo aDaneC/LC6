@@ -83,7 +83,7 @@ export function performEverydayActivity(
       player.state.stamina = 100;
       return {
         success: true,
-        summary: 'Rested at 12 Dorritt Street Safehouse — full health & stamina restored (+6h).',
+        summary: 'Rested at 1 Dorritt Street Safehouse — full health & stamina restored (+6h).',
         cashDeltaAud: 0,
         staminaDelta: 100,
         healthDelta: 100,

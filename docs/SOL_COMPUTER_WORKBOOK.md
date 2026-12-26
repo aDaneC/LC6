@@ -76,7 +76,7 @@ Before starting any task, read [`AGENTS.md`](../AGENTS.md), [`docs/MILESTONES.md
 - **Can run while ARI builds:** `ARI-03` (parcel manifests & interior triggers)
 - **Deliverables:**
   1. **Zero basic primitives!** Sculpt & export bevelled, UV-mapped PBR `.glb` models matching `packages/world-data` asset IDs:
-     - `bldg_hero_dorritt_12_safehouse` (enterable Federation brick home with verandah, driveway, garage, living/bedroom/wardrobe interior)
+     - `bldg_hero_dorritt_01_safehouse` (`1 Dorritt St` — enterable Federation brick home with verandah, driveway, garage, living/bedroom/wardrobe interior)
      - Modular Lower North Shore house/townhouse kits for `1–36 Dorritt St`, sandstone front walls, letterboxes, wheelie bins, Phoenix St speed cushions
      - `env_hero_pottery_green_oval` + Dorritt/Phoenix Bushcare sandstone creek & Turpentine/Peppermint gum foliage.
 

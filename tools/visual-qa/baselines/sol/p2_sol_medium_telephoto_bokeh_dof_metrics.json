@@ -1,0 +1,21 @@
+{
+  "machine": "sol",
+  "quality": "medium",
+  "audit": {
+    "totalMeshes": 16,
+    "bannedPrimitivesFound": 0,
+    "violations": []
+  },
+  "metrics": {
+    "fps": 16.9,
+    "frameTimeMs": 59.02,
+    "drawCalls": 98,
+    "triangles": 18326,
+    "qualityTier": "medium",
+    "rendererBackend": "webgpu",
+    "cameraMode": "qa-locked",
+    "currentAddress": "12 Dorritt Street, Lane Cove NSW 2066",
+    "shaderErrors": 0
+  },
+  "screenshot": "tools/visual-qa/baselines/sol/p2_sol_medium_telephoto_bokeh_dof.png"
+}

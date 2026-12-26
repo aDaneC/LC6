@@ -1,0 +1,21 @@
+{
+  "machine": "sol",
+  "quality": "medium",
+  "audit": {
+    "totalMeshes": 12,
+    "bannedPrimitivesFound": 0,
+    "violations": []
+  },
+  "metrics": {
+    "fps": 15.2,
+    "frameTimeMs": 65.72,
+    "drawCalls": 12,
+    "triangles": 1832,
+    "qualityTier": "medium",
+    "rendererBackend": "webgl2",
+    "cameraMode": "qa-locked",
+    "currentAddress": "12 Dorritt Street, Lane Cove NSW 2066",
+    "shaderErrors": 0
+  },
+  "screenshot": "tools/visual-qa/baselines/sol/p1_sol_medium_material_calibration.png"
+}

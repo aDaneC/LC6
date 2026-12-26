@@ -203,7 +203,7 @@ Every visual, world, model, and camera change is inspected via automated **Playw
 
 | Checkpoint ID | Real Lane Cove Vantage Point | Lighting / Camera | Visual & Accuracy Verification |
 | :--- | :--- | :--- | :--- |
-| `cam_00_dorritt_morning` | `12 Dorritt St` looking down toward Phoenix St | 08:30 / Clear / 50mm | Brick/sandstone PBR relief, bevelled houses, verandahs, driveways, gum trees, zero boxy shapes |
+| `cam_00_dorritt_morning` | `1 Dorritt St` (Player Safehouse) looking down toward Phoenix St | 08:30 / Clear / 50mm | Brick/sandstone PBR relief, bevelled houses, verandahs, driveways, gum trees, zero boxy shapes |
 | `cam_00b_pottery_creek` | `1 Phoenix St` Pottery Green & Bushcare creek | 10:15 / Clear / 35mm | Native Turpentine/Peppermint foliage SSS, sandstone creek bed, oval turf, speed cushions |
 | `cam_01_plaza_midday` | Lane Cove Plaza looking toward Longueville Rd | 13:00 / Clear / 35mm | Crisp Sydney sun, CSM tree shadows, outdoor cafes, shopfront parallax windows, lively crowds |
 | `cam_02_canopy_golden` | `2 Rosenthal Ave` — The Canopy Village Green | 17:20 / Golden Hour / 85mm Cinematic | Timber amphitheatre, glazing reflections, lawn depth, warm golden sunshafts & bokeh |

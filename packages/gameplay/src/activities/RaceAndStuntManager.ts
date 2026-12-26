@@ -88,7 +88,7 @@ export class RaceAndStuntManager {
   public activeRace: ActiveRaceState | null = null;
   public readonly bestRaceTimes = new Map<string, number>();
   public readonly completedStunts = new Set<string>();
-  public readonly discoveredLandmarks = new Set<string>(['lc-dorritt-012']);
+  public readonly discoveredLandmarks = new Set<string>(['lc-dorritt-001']);
 
   public startRace(raceId: string): ActiveRaceState | null {
     const course = LANE_COVE_STREET_RACES.find((r) => r.id === raceId);

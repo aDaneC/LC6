@@ -58,11 +58,11 @@ export function getEnterableInteriors(): readonly EnterableInteriorZone[] {
 
   return [
     {
-      id: 'int-dorritt-12-safehouse',
-      addressId: 'lc-dorritt-012',
-      displayName: '12 Dorritt Street — Home Safehouse',
+      id: 'int-dorritt-01-safehouse',
+      addressId: 'lc-dorritt-001',
+      displayName: '1 Dorritt Street — Home Safehouse',
       category: 'safehouse',
-      entryPosition: byId('lc-dorritt-012'),
+      entryPosition: byId('lc-dorritt-001'),
       triggerRadiusM: 4.5,
       activities: ['sleep_advance_time', 'wardrobe_change_outfit', 'gear_weapon_locker', 'garage_park_car', 'brew_coffee'],
     },
