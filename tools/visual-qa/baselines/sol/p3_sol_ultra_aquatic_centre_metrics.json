@@ -1,0 +1,21 @@
+{
+  "machine": "sol",
+  "quality": "ultra",
+  "audit": {
+    "totalMeshes": 27,
+    "bannedPrimitivesFound": 0,
+    "violations": []
+  },
+  "metrics": {
+    "fps": 41.2,
+    "frameTimeMs": 24.3,
+    "drawCalls": 85,
+    "triangles": 3991,
+    "qualityTier": "ultra",
+    "rendererBackend": "webgpu",
+    "cameraMode": "qa-locked",
+    "currentAddress": "1 Dorritt Street, Lane Cove NSW 2066",
+    "shaderErrors": 0
+  },
+  "screenshot": "tools/visual-qa/baselines/sol/p3_sol_ultra_aquatic_centre.png"
+}

@@ -256,6 +256,206 @@
       "triangles": 34940,
       "sizeKB": 6419.3,
       "syncId": "SYNC-005"
+    },
+    "bldg_hero_the_canopy": {
+      "id": "bldg_hero_the_canopy",
+      "label": "2 Rosenthal Ave \u2014 The Canopy Village Green, Amphitheatre & Underground Carpark",
+      "tier": "hero",
+      "url": "/assets/models/bldg_hero_the_canopy.glb",
+      "meshes": 51,
+      "triangles": 4236,
+      "sizeKB": 1829.2,
+      "syncId": "SYNC-006"
+    },
+    "bldg_hero_longueville_hotel": {
+      "id": "bldg_hero_longueville_hotel",
+      "label": "80 Longueville Rd \u2014 The Longueville Hotel (\"The Longy\") Heritage Pub",
+      "tier": "hero",
+      "url": "/assets/models/bldg_hero_longueville_hotel.glb",
+      "meshes": 46,
+      "triangles": 3288,
+      "sizeKB": 1991.0,
+      "syncId": "SYNC-006"
+    },
+    "bldg_hero_civic_centre": {
+      "id": "bldg_hero_civic_centre",
+      "label": "48 Longueville Rd \u2014 Lane Cove Council Civic Centre",
+      "tier": "hero",
+      "url": "/assets/models/bldg_hero_civic_centre.glb",
+      "meshes": 18,
+      "triangles": 1064,
+      "sizeKB": 773.4,
+      "syncId": "SYNC-006"
+    },
+    "env_hero_lane_cove_plaza": {
+      "id": "env_hero_lane_cove_plaza",
+      "label": "104 Longueville Rd \u2014 Lane Cove Plaza Shade Sails & Outdoor Cafes",
+      "tier": "hero",
+      "url": "/assets/models/env_hero_lane_cove_plaza.glb",
+      "meshes": 28,
+      "triangles": 2744,
+      "sizeKB": 1291.5,
+      "syncId": "SYNC-006"
+    },
+    "bldg_hero_lane_cove_library": {
+      "id": "bldg_hero_lane_cove_library",
+      "label": "1 Library Walk \u2014 Lane Cove Library",
+      "tier": "hero",
+      "url": "/assets/models/bldg_hero_lane_cove_library.glb",
+      "meshes": 12,
+      "triangles": 712,
+      "sizeKB": 663.5,
+      "syncId": "SYNC-006"
+    },
+    "bldg_hero_market_square": {
+      "id": "bldg_hero_market_square",
+      "label": "24 Austin St \u2014 Lane Cove Market Square & Carpark",
+      "tier": "hero",
+      "url": "/assets/models/bldg_hero_market_square.glb",
+      "meshes": 7,
+      "triangles": 404,
+      "sizeKB": 921.3,
+      "syncId": "SYNC-006"
+    },
+    "bldg_hero_aquatic_centre": {
+      "id": "bldg_hero_aquatic_centre",
+      "label": "2 Little St \u2014 Lane Cove Aquatic & Leisure Centre (50m Pool)",
+      "tier": "hero",
+      "url": "/assets/models/bldg_hero_aquatic_centre.glb",
+      "meshes": 27,
+      "triangles": 2076,
+      "sizeKB": 777.9,
+      "syncId": "SYNC-006"
+    },
+    "env_hero_lane_cove_interchange": {
+      "id": "env_hero_lane_cove_interchange",
+      "label": "1 Epping Rd \u2014 Lane Cove Interchange Stands A/B & Bus Priority Lane",
+      "tier": "hero",
+      "url": "/assets/models/env_hero_lane_cove_interchange.glb",
+      "meshes": 19,
+      "triangles": 1116,
+      "sizeKB": 860.8,
+      "syncId": "SYNC-006"
+    },
+    "veh_busways_city_bus": {
+      "id": "veh_busways_city_bus",
+      "label": "Busways / TfNSW Route 261 City Bus",
+      "tier": "vehicle",
+      "url": "/assets/models/veh_busways_city_bus.glb",
+      "meshes": 31,
+      "triangles": 4372,
+      "sizeKB": 337.6,
+      "syncId": "SYNC-006"
+    },
+    "veh_tradie_4x4_ute": {
+      "id": "veh_tradie_4x4_ute",
+      "label": "Tradie Dual-Cab 4x4 Ute",
+      "tier": "vehicle",
+      "url": "/assets/models/veh_tradie_4x4_ute.glb",
+      "meshes": 20,
+      "triangles": 3824,
+      "sizeKB": 267.1,
+      "syncId": "SYNC-006"
+    },
+    "veh_v8_aussie_sedan": {
+      "id": "veh_v8_aussie_sedan",
+      "label": "Southern V8 Sports Sedan",
+      "tier": "vehicle",
+      "url": "/assets/models/veh_v8_aussie_sedan.glb",
+      "meshes": 17,
+      "triangles": 3764,
+      "sizeKB": 262.4,
+      "syncId": "SYNC-006"
+    },
+    "veh_nsw_highway_patrol": {
+      "id": "veh_nsw_highway_patrol",
+      "label": "NSW Highway Patrol Interceptor",
+      "tier": "vehicle",
+      "url": "/assets/models/veh_nsw_highway_patrol.glb",
+      "meshes": 20,
+      "triangles": 3944,
+      "sizeKB": 316.7,
+      "syncId": "SYNC-006"
+    },
+    "veh_share_ebike": {
+      "id": "veh_share_ebike",
+      "label": "Lane Cove Share E-Bike",
+      "tier": "vehicle",
+      "url": "/assets/models/veh_share_ebike.glb",
+      "meshes": 9,
+      "triangles": 1756,
+      "sizeKB": 134.1,
+      "syncId": "SYNC-006"
+    },
+    "veh_sydney_ferry_f8": {
+      "id": "veh_sydney_ferry_f8",
+      "label": "Sydney Ferries F8 RiverCat",
+      "tier": "vehicle",
+      "url": "/assets/models/veh_sydney_ferry_f8.glb",
+      "meshes": 8,
+      "triangles": 776,
+      "sizeKB": 97.7,
+      "syncId": "SYNC-006"
+    },
+    "wpn_pistol_9mm": {
+      "id": "wpn_pistol_9mm",
+      "label": "9mm Tactical Sidearm",
+      "tier": "weapon",
+      "url": "/assets/models/wpn_pistol_9mm.glb",
+      "meshes": 2,
+      "triangles": 120,
+      "sizeKB": 35.5,
+      "syncId": "SYNC-006"
+    },
+    "wpn_carbine_rifle": {
+      "id": "wpn_carbine_rifle",
+      "label": "Tactical Carbine Rifle",
+      "tier": "weapon",
+      "url": "/assets/models/wpn_carbine_rifle.glb",
+      "meshes": 4,
+      "triangles": 240,
+      "sizeKB": 43.0,
+      "syncId": "SYNC-006"
+    },
+    "wpn_pump_shotgun": {
+      "id": "wpn_pump_shotgun",
+      "label": "12G Pump Action Shotgun",
+      "tier": "weapon",
+      "url": "/assets/models/wpn_pump_shotgun.glb",
+      "meshes": 4,
+      "triangles": 280,
+      "sizeKB": 60.5,
+      "syncId": "SYNC-006"
+    },
+    "wpn_cricket_bat": {
+      "id": "wpn_cricket_bat",
+      "label": "Aussie English Willow Cricket Bat",
+      "tier": "weapon",
+      "url": "/assets/models/wpn_cricket_bat.glb",
+      "meshes": 2,
+      "triangles": 160,
+      "sizeKB": 39.2,
+      "syncId": "SYNC-006"
+    },
+    "wpn_crowbar": {
+      "id": "wpn_crowbar",
+      "label": "Forged Steel Crowbar",
+      "tier": "weapon",
+      "url": "/assets/models/wpn_crowbar.glb",
+      "meshes": 2,
+      "triangles": 120,
+      "sizeKB": 35.8,
+      "syncId": "SYNC-006"
+    },
+    "p4_vehicle_studio_lineup": {
+      "id": "p4_vehicle_studio_lineup",
+      "label": "Lane Cove Hero Vehicle Studio Lineup (Bus 261, HWP, Ute, V8, E-Bike)",
+      "tier": "vehicle",
+      "url": "/assets/models/p4_vehicle_studio_lineup.glb",
+      "meshes": 98,
+      "triangles": 17720,
+      "sizeKB": 1300.2,
+      "syncId": "SYNC-006"
     }
   }
 }

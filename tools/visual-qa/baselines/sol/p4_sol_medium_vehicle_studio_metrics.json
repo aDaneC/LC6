@@ -1,0 +1,21 @@
+{
+  "machine": "sol",
+  "quality": "medium",
+  "audit": {
+    "totalMeshes": 98,
+    "bannedPrimitivesFound": 0,
+    "violations": []
+  },
+  "metrics": {
+    "fps": 25.4,
+    "frameTimeMs": 39.33,
+    "drawCalls": 82,
+    "triangles": 40646,
+    "qualityTier": "medium",
+    "rendererBackend": "webgpu",
+    "cameraMode": "qa-locked",
+    "currentAddress": "1 Dorritt Street, Lane Cove NSW 2066",
+    "shaderErrors": 0
+  },
+  "screenshot": "tools/visual-qa/baselines/sol/p4_sol_medium_vehicle_studio.png"
+}

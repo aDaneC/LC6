@@ -64,6 +64,50 @@ const P3_POTTERY_GREEN_CHECKPOINT: CameraCheckpoint = {
   weather: 'clear',
 };
 
+const P3_CANOPY_GOLDEN_CHECKPOINT: CameraCheckpoint = {
+  id: 'cam_02_canopy_golden',
+  label: '2 Rosenthal Ave — The Canopy Village Green & Timber Amphitheatre',
+  address: '2 Rosenthal Avenue, Lane Cove NSW 2066',
+  position: [-14.0, 12.5, 34.0],
+  target: [1.0, 4.5, 1.0],
+  fov: 40,
+  timeOfDay: 17.35,
+  weather: 'clear',
+};
+
+const P3_LONGY_DUSK_RAIN_CHECKPOINT: CameraCheckpoint = {
+  id: 'cam_03_longy_dusk_rain',
+  label: '80 Longueville Rd — The Longueville Hotel ("The Longy") Dusk Rain',
+  address: '80 Longueville Road, Lane Cove NSW 2066',
+  position: [13.5, 5.2, 26.5],
+  target: [1.5, 4.2, 0.0],
+  fov: 40,
+  timeOfDay: 19.75,
+  weather: 'rain',
+};
+
+const P3_AQUATIC_CHECKPOINT: CameraCheckpoint = {
+  id: 'cam_06_aquatic_little_st',
+  label: '2 Little St — Lane Cove Aquatic Centre 50m Heated Pool & Grandstand',
+  address: '2 Little Street, Lane Cove NSW 2066',
+  position: [-18.0, 18.0, 36.0],
+  target: [0.0, 2.0, 0.0],
+  fov: 42,
+  timeOfDay: 15.5,
+  weather: 'clear',
+};
+
+const P4_VEHICLE_STUDIO_CHECKPOINT: CameraCheckpoint = {
+  id: 'cam_07_vehicle_studio',
+  label: 'Lane Cove Vehicle Studio — Bus 261, NSW Highway Patrol, Ute, V8 & E-Bike',
+  address: '48 Longueville Road, Lane Cove NSW 2066',
+  position: [6.8, 3.6, 14.5],
+  target: [0.5, 1.15, -0.4],
+  fov: 38,
+  timeOfDay: 19.6,
+  weather: 'rain',
+};
+
 interface QaSceneSpec {
   readonly checkpoint: CameraCheckpoint;
   readonly assetUrl: string;
@@ -92,6 +136,26 @@ const QA_SCENES: Record<string, QaSceneSpec> = {
     checkpoint: P3_POTTERY_GREEN_CHECKPOINT,
     assetUrl: '/assets/models/env_hero_pottery_green_oval.glb',
     landmark: 'Pottery Green Oval, Speed Cushions & Bushcare Sandstone Creek',
+  },
+  cam_02_canopy_golden: {
+    checkpoint: P3_CANOPY_GOLDEN_CHECKPOINT,
+    assetUrl: '/assets/models/bldg_hero_the_canopy.glb',
+    landmark: 'The Canopy (2 Rosenthal Ave) • Village Green, Amphitheatre & Underground Carpark',
+  },
+  cam_03_longy_dusk_rain: {
+    checkpoint: P3_LONGY_DUSK_RAIN_CHECKPOINT,
+    assetUrl: '/assets/models/bldg_hero_longueville_hotel.glb',
+    landmark: 'The Longueville Hotel ("The Longy" • 80 Longueville Rd) • Heritage Pub & Terrace',
+  },
+  cam_06_aquatic_little_st: {
+    checkpoint: P3_AQUATIC_CHECKPOINT,
+    assetUrl: '/assets/models/bldg_hero_aquatic_centre.glb',
+    landmark: 'Lane Cove Aquatic & Leisure Centre (2 Little St) • 50m Heated Pool & Grandstand',
+  },
+  cam_07_vehicle_studio: {
+    checkpoint: P4_VEHICLE_STUDIO_CHECKPOINT,
+    assetUrl: '/assets/models/p4_vehicle_studio_lineup.glb',
+    landmark: 'Vehicle Studio • Busways Route 261, NSW Highway Patrol, Tradie Ute, V8 Sedan & E-Bike',
   },
 };
 

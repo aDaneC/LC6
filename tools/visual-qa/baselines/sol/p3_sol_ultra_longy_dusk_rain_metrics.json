@@ -1,0 +1,21 @@
+{
+  "machine": "sol",
+  "quality": "ultra",
+  "audit": {
+    "totalMeshes": 46,
+    "bannedPrimitivesFound": 0,
+    "violations": []
+  },
+  "metrics": {
+    "fps": 22.6,
+    "frameTimeMs": 44.26,
+    "drawCalls": 102,
+    "triangles": 12463,
+    "qualityTier": "ultra",
+    "rendererBackend": "webgpu",
+    "cameraMode": "qa-locked",
+    "currentAddress": "1 Dorritt Street, Lane Cove NSW 2066",
+    "shaderErrors": 0
+  },
+  "screenshot": "tools/visual-qa/baselines/sol/p3_sol_ultra_longy_dusk_rain.png"
+}

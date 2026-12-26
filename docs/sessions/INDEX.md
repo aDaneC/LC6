@@ -13,3 +13,4 @@ Chronological log of all verified agent sessions across `ARI COMPUTER` and `SOL 
 | 2026-12-26 | `SOL COMPUTER` | `sol/feat/p2-webgpu-tsl-lighting-and-rain` | Phase 2 (M2) | `COMPLETED` | [2026-12-26_sol_p2-webgpu-tsl-lighting-and-rain_03.md](./2026-12-26_sol_p2-webgpu-tsl-lighting-and-rain_03.md) |
 | 2026-12-26 | `SOL COMPUTER` | `sol/feat/p2-cinematic-camera-dof-director` | Phase 2 (M2) | `COMPLETED` | [2026-12-26_sol_p2-cinematic-camera-dof-director_04.md](./2026-12-26_sol_p2-cinematic-camera-dof-director_04.md) |
 | 2026-12-26 | `SOL COMPUTER` | `sol/asset/p3-dorritt-street-hero-and-houses` | Phase 3 (M3) | `COMPLETED` | [2026-12-26_sol_p3-dorritt-street-hero-and-houses_05.md](./2026-12-26_sol_p3-dorritt-street-hero-and-houses_05.md) |
+| 2026-12-26 | `SOL COMPUTER` | `sol/asset/p3-village-hero-landmarks` | Phases 3–5 `[SOL]` | `COMPLETED` | [2026-12-26_sol_p3-village-hero-landmarks_06.md](./2026-12-26_sol_p3-village-hero-landmarks_06.md) |

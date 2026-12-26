@@ -59,6 +59,30 @@ const CASES: readonly VisualQaCase[] = [
     fileSlug: `p3_${machine}_${quality}_pottery_green_creek`,
     minMeshes: 30,
   },
+  {
+    label: 'P3 — The Canopy Village Green Golden Hour (cam_02_canopy_golden)',
+    query: `/?qa=1&machine=${machine}&quality=${quality}&cam=cam_02_canopy_golden`,
+    fileSlug: `p3_${machine}_${quality}_the_canopy_golden`,
+    minMeshes: 30,
+  },
+  {
+    label: 'P3 — The Longy Heritage Pub Dusk Rain (cam_03_longy_dusk_rain)',
+    query: `/?qa=1&machine=${machine}&quality=${quality}&cam=cam_03_longy_dusk_rain`,
+    fileSlug: `p3_${machine}_${quality}_longy_dusk_rain`,
+    minMeshes: 30,
+  },
+  {
+    label: 'P3 — Lane Cove Aquatic Centre 50m Pool (cam_06_aquatic_little_st)',
+    query: `/?qa=1&machine=${machine}&quality=${quality}&cam=cam_06_aquatic_little_st`,
+    fileSlug: `p3_${machine}_${quality}_aquatic_centre`,
+    minMeshes: 20,
+  },
+  {
+    label: 'P4 — Hero Vehicle Studio Lineup Wet Night (cam_07_vehicle_studio)',
+    query: `/?qa=1&machine=${machine}&quality=${quality}&cam=cam_07_vehicle_studio`,
+    fileSlug: `p4_${machine}_${quality}_vehicle_studio`,
+    minMeshes: 40,
+  },
 ];
 
 async function runVisualQaCase(page: Page, spec: VisualQaCase): Promise<void> {

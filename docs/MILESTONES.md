@@ -21,7 +21,7 @@
 
 ## Phase 3 (M3): Custom Blender PBR Models — Dorritt Street, Pottery Green & Village
 - [x] `[ARI]` Parcel placement manifests (`buildChunkParcelManifest`), enterable interior triggers (`1 Dorritt St` Safehouse, The Longy, cafes, Aquatic Centre, Library, Market Square) & `LaneCoveNavGraph` A* navmesh
-- [ ] `[SOL]` Custom Blender PBR models: `1–36 Dorritt St` houses + `1 Dorritt St` Safehouse, Pottery Green Oval & Bushcare Creek, 7 Hero Landmarks (The Canopy + underground carpark, The Longy, Civic Centre, Plaza, Library, Market Square, Aquatic Centre), shopfront kits & Sydney flora
+- [x] `[SOL]` Custom Blender PBR models: `1–36 Dorritt St` houses + `1 Dorritt St` Safehouse, Pottery Green Oval & Bushcare Creek, 7 Hero Landmarks (The Canopy + underground carpark, The Longy, Civic Centre, Plaza, Library, Market Square, Aquatic Centre), shopfront kits & Sydney flora
 
 ## Phase 4 (M4): Full Vehicle Ecosystem & Live Rideable Public Transport
 - [x] `[ARI]` 19-vehicle Australian catalog physics, trunk/boot storage, GTA 6 lockpicking/entry, LHD AI traffic & live rideable TfNSW Busways Routes (`261`, `253`, `254`, `288`, `292`) + Ferry (`F8`)
