@@ -101,8 +101,8 @@ export class SandboxGameController {
   constructor(qualityTier: QualityTier) {
     this.streamer = new WorldChunkStreamer(qualityTier, 128);
 
-    // Spawn player-owned Tradie 4x4 Ute in the 1 Dorritt St Safehouse driveway
-    // and an e-bike outside The Canopy!
+    // Spawn player-owned Tradie 4x4 Ute cleanly on the Dorritt St roadside apron facing down Dorritt St
+    // (clear of the 1 Dorritt St Safehouse brick walls so F + W drives smoothly right away!)
     const home = findAddressById('lc-dorritt-001')!;
     const canopy = findAddressById('lc-rosenthal-002')!;
     const longy = findAddressById('lc-longueville-080')!;
@@ -110,8 +110,8 @@ export class SandboxGameController {
     this.vehicles.spawnVehicle(
       'veh-player-dorritt-ute',
       'tradie-ute',
-      [home.worldPosition.x - 4, home.worldPosition.y, home.worldPosition.z + 3],
-      { ownedByPlayer: true, locked: false, headingRad: 0.1 }
+      [home.worldPosition.x + 15.5, home.worldPosition.y, home.worldPosition.z - 2.0],
+      { ownedByPlayer: true, locked: false, headingRad: 0.22 }
     );
     this.vehicles.storeItemInBoot('veh-player-dorritt-ute', 'carbine-rifle');
     this.vehicles.storeItemInBoot('veh-player-dorritt-ute', 'skateboard');
@@ -195,6 +195,8 @@ export class SandboxGameController {
       sprint: boolean;
       handbrake: boolean;
       isRaining?: boolean;
+      cameraForwardX?: number;
+      cameraForwardZ?: number;
     },
     dtSeconds: number
   ): void {
@@ -228,7 +230,34 @@ export class SandboxGameController {
       return;
     }
 
-    this.player.moveOnFoot(input.forward, input.strafe, input.sprint, dtSeconds);
+    const mag = Math.hypot(input.forward, input.strafe);
+    if (mag > 0.01 && input.cameraForwardX !== undefined && input.cameraForwardZ !== undefined) {
+      // Camera-relative GTA movement: W walks forward along camera look direction!
+      const fx = input.cameraForwardX;
+      const fz = input.cameraForwardZ;
+      const flen = Math.hypot(fx, fz) || 1;
+      const nfx = fx / flen;
+      const nfz = fz / flen;
+      // Right vector in Three.js Y-up: (-nfz, nfx)
+      const rx = -nfz;
+      const rz = nfx;
+
+      const moveX = (nfx * input.forward + rx * input.strafe) / mag;
+      const moveZ = (nfz * input.forward + rz * input.strafe) / mag;
+      const canSprint = input.sprint && this.player.state.stamina > 5;
+      const speedMs = canSprint ? 7.2 : 3.6;
+
+      this.player.state.x += moveX * speedMs * dtSeconds;
+      this.player.state.z += moveZ * speedMs * dtSeconds;
+      this.player.state.yawRad = Math.atan2(moveX, moveZ);
+      this.player.state.posture = canSprint ? 'jogging' : 'walking';
+      this.player.state.stamina = canSprint
+        ? Math.max(0, this.player.state.stamina - 14 * dtSeconds)
+        : Math.min(100, this.player.state.stamina + 8 * dtSeconds);
+    } else {
+      this.player.moveOnFoot(input.forward, input.strafe, input.sprint, dtSeconds);
+    }
+
     const water = queryWaterAt(this.player.state.x, this.player.state.z);
     if (water && water.depthM >= 1.2) {
       this.player.state.y = water.surfaceY;
@@ -241,6 +270,59 @@ export class SandboxGameController {
     }
   }
 
+  public getContextPrompt(): string {
+    if (this.player.state.currentVehicleId) {
+      const veh = this.vehicles.getVehicle(this.player.state.currentVehicleId);
+      const kmh = Math.round(Math.abs((veh?.speedMs ?? 0) * 3.6));
+      return `${veh?.spec.displayName ?? 'Vehicle'} (${kmh} km/h) • WASD Drive • Space Handbrake • F Exit`;
+    }
+    if (this.player.state.currentTransitServiceId) {
+      const svc = this.transit
+        .getServices()
+        .find((s) => s.serviceId === this.player.state.currentTransitServiceId);
+      return `On Route ${svc?.routeNumber ?? 'Bus'} • ${svc?.nextStopAnnouncement ?? ''} • F ${svc?.doorsOpen ? 'Alight' : 'Ring Bell'}`;
+    }
+
+    for (const svc of this.transit.getServices()) {
+      const dist = Math.hypot(svc.x - this.player.state.x, svc.z - this.player.state.z);
+      if (dist <= 22 && svc.doorsOpen) {
+        return `[F] Tap Opal & Board Route ${svc.routeNumber} (${svc.operator})`;
+      }
+    }
+
+    for (const v of this.vehicles.getAllVehicles()) {
+      const dist = Math.hypot(v.x - this.player.state.x, v.z - this.player.state.z);
+      if (dist <= 14) {
+        return `[F] ${v.ownedByPlayer ? 'Drive' : 'Enter'} ${v.spec.displayName} • Drag Mouse Look • WASD Move • E Interact • X Fire`;
+      }
+    }
+
+    return 'Drag or Double-Click Canvas for Mouse Look • WASD Move • Shift Sprint • F Car/Bus • E Interact • X Fire • P Phone • Tab Weapons';
+  }
+
+  public boardRouteDirect(routeNumber = '261'): string {
+    const svc = this.transit.getServices().find((s) => s.routeNumber === routeNumber);
+    if (!svc) return `Route ${routeNumber} not active`;
+    svc.doorsOpen = true;
+    const res = this.transit.boardService(
+      svc.serviceId,
+      true,
+      this.player.state.opalBalanceAud
+    );
+    if (!res.success) return res.message;
+    this.player.state.currentVehicleId = null;
+    this.player.state.currentTransitServiceId = svc.serviceId;
+    this.player.state.opalBalanceAud = Number(
+      (this.player.state.opalBalanceAud - res.fareChargedAud).toFixed(2)
+    );
+    this.player.state.x = svc.x;
+    this.player.state.y = svc.y + 1.1;
+    this.player.state.z = svc.z;
+    this.player.state.posture = 'riding-transit';
+    this.audio.playOpalTapBeep();
+    return res.message;
+  }
+
   /**
    * Press F: Enter/exit nearest vehicle OR tap Opal & board/alight nearest TfNSW Bus/Ferry.
    */
@@ -251,7 +333,11 @@ export class SandboxGameController {
       this.player.state.currentVehicleId = null;
       this.player.state.posture = 'standing';
       if (veh) {
-        this.player.state.x = veh.x + 2.2;
+        // Step out cleanly 3.2m beside the vehicle (Australian driver side, clear of chassis!)
+        const sideX = Math.cos(veh.headingRad) * 3.2;
+        const sideZ = -Math.sin(veh.headingRad) * 3.2;
+        this.player.state.x = veh.x + sideX;
+        this.player.state.z = veh.z + sideZ;
         this.player.state.y = sampleTerrainElevation(this.player.state.x, this.player.state.z);
       }
       this.audio.setVehicleEngineRpm(800, false);

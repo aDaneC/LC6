@@ -32,7 +32,13 @@ export class PlayerLifeController {
 
   constructor() {
     const home = findAddressById('lc-dorritt-001');
-    const spawn = home?.worldPosition ?? { x: 166, y: 68, z: 200 };
+    const spawn = home
+      ? {
+          x: Number((home.worldPosition.x + 11.4).toFixed(2)),
+          y: home.worldPosition.y,
+          z: Number((home.worldPosition.z + 2.4).toFixed(2)),
+        }
+      : { x: 166, y: 68, z: 200 };
     this.state = {
       x: spawn.x,
       y: spawn.y,

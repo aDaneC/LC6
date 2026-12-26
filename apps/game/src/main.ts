@@ -250,26 +250,45 @@ async function boot(): Promise<void> {
     );
 
     const initialSnap = hudHandles.sandbox.getRenderSnapshot();
-    // Position player on the front footpath and Tradie 4x4 Ute cleanly in the 1 Dorritt St driveway
+    // Position player on the front footpath & Tradie Ute cleanly (QA driveway vs live Dorritt St kerb)
     const dorrittHome = initialSnap.nearestParcel;
+    const homeGroundY = dorrittHome
+      ? sampleTerrainElevation(dorrittHome.worldPosition.x, dorrittHome.worldPosition.z)
+      : sampleTerrainElevation(initialSnap.player.x, initialSnap.player.z);
+
+    const sampleWalkableY = (wx: number, wz: number): number => {
+      const demY = sampleTerrainElevation(wx, wz);
+      if (dorrittHome?.id === 'lc-dorritt-001') {
+        const dx = wx - dorrittHome.worldPosition.x;
+        const dz = wz - dorrittHome.worldPosition.z;
+        if (Math.abs(dx) < 19 && Math.abs(dz) < 16) {
+          return Math.max(demY, homeGroundY + 0.14);
+        }
+      }
+      return demY;
+    };
+
     if (dorrittHome?.id === 'lc-dorritt-001') {
-      const homeGroundY = sampleTerrainElevation(
-        dorrittHome.worldPosition.x,
-        dorrittHome.worldPosition.z
-      );
       const pState = hudHandles.sandbox.player.state;
       pState.x = dorrittHome.worldPosition.x + 11.4;
       pState.z = dorrittHome.worldPosition.z + 2.4;
-      pState.y = homeGroundY + 0.14;
+      pState.y = sampleWalkableY(pState.x, pState.z);
       pState.yawRad = Math.PI * 0.45;
       const homeUte = hudHandles.sandbox.vehicles
         .getAllVehicles()
         .find((v) => v.id === 'veh-player-dorritt-ute');
       if (homeUte) {
-        homeUte.x = dorrittHome.worldPosition.x + 7.4;
-        homeUte.z = dorrittHome.worldPosition.z - 6.3;
-        homeUte.y = homeGroundY + 0.14;
-        homeUte.headingRad = Math.PI * 0.46;
+        if (qaMode) {
+          homeUte.x = dorrittHome.worldPosition.x + 7.4;
+          homeUte.z = dorrittHome.worldPosition.z - 6.3;
+          homeUte.y = homeGroundY + 0.14;
+          homeUte.headingRad = Math.PI * 0.46;
+        } else {
+          homeUte.x = dorrittHome.worldPosition.x + 16.2;
+          homeUte.z = dorrittHome.worldPosition.z - 1.5;
+          homeUte.y = sampleWalkableY(homeUte.x, homeUte.z);
+          homeUte.headingRad = 0.22;
+        }
       }
     }
 
@@ -303,10 +322,10 @@ async function boot(): Promise<void> {
           'Live Lane Cove Open World • 1 Dorritt St Safehouse, Real OSM Streets & 255 Buildings';
       }
     } else {
-      // Unified Playable Camera (Pointer Lock OR Click-and-Drag Orbit + Scroll Zoom)
-      // ARI's LiveSandboxHud drives WASD/Shift/Space/F/E/X/P/Tab/R & Web Audio!
+      // Unified Playable Camera + Single Authoritative Input Loop (Zero duplicate listeners!)
       engine.director.setMode('third-person');
-      const subjectPos = new THREE.Vector3(px, py, pz);
+      const startY = sampleWalkableY(px, pz);
+      const subjectPos = new THREE.Vector3(px, startY, pz);
       const prevSubjectPos = subjectPos.clone();
       const subjectVel = new THREE.Vector3();
       engine.director.snapToSubject(subjectPos, readySnap.player.yawRad, false);
@@ -314,18 +333,54 @@ async function boot(): Promise<void> {
         camEl.textContent = 'CAM: THIRD-PERSON (Click/Drag Mouse Look • Scroll Zoom • C Switch)';
       }
 
+      // 3D Muzzle Flash & Bullet Tracer VFX (zero basic primitives!)
+      const muzzleLight = new THREE.PointLight('#ffbb55', 0, 14, 2);
+      engine.scene.add(muzzleLight);
+      const tracerGeo = new THREE.BufferGeometry().setFromPoints([
+        new THREE.Vector3(0, 0, 0),
+        new THREE.Vector3(0, 0, 1),
+      ]);
+      const tracerMat = new THREE.LineBasicMaterial({ color: '#ffe082', transparent: true, opacity: 0.9 });
+      const tracerLine = new THREE.Line(tracerGeo, tracerMat);
+      tracerLine.visible = false;
+      engine.scene.add(tracerLine);
+      let flashRemainingSec = 0;
+
+      const triggerShotVfx = () => {
+        const msg = hudHandles.sandbox.fireActiveWeapon();
+        const p = hudHandles.sandbox.player.state;
+        const lookYaw = engine.director.getLookYaw();
+        const fx = Math.sin(lookYaw);
+        const fz = Math.cos(lookYaw);
+        p.yawRad = lookYaw;
+
+        const origin = new THREE.Vector3(p.x + fx * 0.6, p.y + 1.48, p.z + fz * 0.6);
+        const end = new THREE.Vector3(p.x + fx * 38, p.y + 1.42, p.z + fz * 38);
+        muzzleLight.position.copy(origin);
+        muzzleLight.intensity = 18;
+        tracerGeo.setFromPoints([origin, end]);
+        tracerLine.visible = true;
+        flashRemainingSec = 0.09;
+        hudHandles.refresh(msg);
+      };
+
       let isDragging = false;
       let lastMouseX = 0;
       let lastMouseY = 0;
 
       viewport.addEventListener('mousedown', (e) => {
+        if (hudHandles.isOverlayOpen()) return;
+        if (document.pointerLockElement === viewport && e.button === 0) {
+          triggerShotVfx();
+          return;
+        }
         if (e.button !== 0) return;
         isDragging = true;
         lastMouseX = e.clientX;
         lastMouseY = e.clientY;
       });
       viewport.addEventListener('dblclick', () => {
-        if (document.pointerLockElement !== viewport) {
+        if (!hudHandles.isOverlayOpen() && document.pointerLockElement !== viewport) {
           viewport.requestPointerLock?.();
         }
       });
@@ -333,6 +388,7 @@ async function boot(): Promise<void> {
         isDragging = false;
       });
       window.addEventListener('mousemove', (e) => {
+        if (hudHandles.isOverlayOpen()) return;
         if (document.pointerLockElement === viewport) {
           engine.director.addLookDelta(e.movementX, e.movementY);
         } else if (isDragging) {
@@ -346,27 +402,102 @@ async function boot(): Promise<void> {
       viewport.addEventListener(
         'wheel',
         (e) => {
+          if (hudHandles.isOverlayOpen()) return;
           e.preventDefault();
           engine.director.addZoomDelta(e.deltaY);
         },
         { passive: false }
       );
 
+      const keys = new Set<string>();
+      const isTyping = (target: EventTarget | null) =>
+        target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement;
+
+      window.addEventListener('keydown', (e) => {
+        if (isTyping(e.target)) return;
+        const k = e.key.toLowerCase();
+        keys.add(k);
+
+        if (k === 'f') {
+          const msg = hudHandles.sandbox.enterOrExitNearestVehicleOrTransit();
+          const p = hudHandles.sandbox.player.state;
+          const wy = sampleWalkableY(p.x, p.z);
+          p.y = Math.max(p.y, wy);
+          engine.director.snapToSubject(
+            new THREE.Vector3(p.x, p.y, p.z),
+            p.yawRad,
+            Boolean(p.currentVehicleId || p.currentTransitServiceId)
+          );
+          hudHandles.refresh(msg);
+        } else if (k === 'e') {
+          hudHandles.refresh(hudHandles.sandbox.interactContext());
+        } else if (k === 'x') {
+          triggerShotVfx();
+        } else if (k === 'p') {
+          hudHandles.togglePhone();
+        } else if (k === 'tab') {
+          e.preventDefault();
+          hudHandles.toggleWeaponWheel();
+        } else if (k === 'r') {
+          const st = hudHandles.sandbox.audio.cycleRadioStation();
+          hudHandles.refresh(`RADIO: ${st.name} (${st.frequencyMHz})`);
+        }
+      });
+      window.addEventListener('keyup', (e) => {
+        keys.delete(e.key.toLowerCase());
+      });
+
       engine.setFrameCallback((dt) => {
+        if (flashRemainingSec > 0) {
+          flashRemainingSec -= dt;
+          if (flashRemainingSec <= 0) {
+            muzzleLight.intensity = 0;
+            tracerLine.visible = false;
+          }
+        }
+
+        const overlayOpen = hudHandles.isOverlayOpen();
+        const forward = overlayOpen
+          ? 0
+          : (keys.has('w') || keys.has('arrowup') ? 1 : 0) -
+            (keys.has('s') || keys.has('arrowdown') ? 1 : 0);
+        const strafe = overlayOpen
+          ? 0
+          : (keys.has('d') || keys.has('arrowright') ? 1 : 0) -
+            (keys.has('a') || keys.has('arrowleft') ? 1 : 0);
+
+        const lookYaw = engine.director.getLookYaw();
+        hudHandles.sandbox.applyControlInput(
+          {
+            forward,
+            strafe,
+            sprint: keys.has('shift'),
+            handbrake: keys.has(' '),
+            cameraForwardX: Math.sin(lookYaw),
+            cameraForwardZ: Math.cos(lookYaw),
+          },
+          dt
+        );
+        hudHandles.sandbox.step(dt);
+
         const pState = hudHandles.sandbox.player.state;
         const driving = Boolean(pState.currentVehicleId);
         const onTransit = Boolean(pState.currentTransitServiceId);
 
-        // When walking on foot, align movement forward direction with where the camera looks
-        if (!driving && !onTransit && engine.director.getMode() !== 'cinematic-auto') {
-          pState.yawRad = engine.director.getLookYaw();
+        const walkY = sampleWalkableY(pState.x, pState.z);
+        if (!onTransit) {
+          pState.y = Math.max(pState.y, walkY);
+        }
+        if (driving && pState.currentVehicleId) {
+          const activeVeh = hudHandles.sandbox.vehicles.getVehicle(pState.currentVehicleId);
+          if (activeVeh) {
+            activeVeh.y = Math.max(activeVeh.y, walkY);
+            pState.y = activeVeh.y + 0.6;
+          }
         }
 
         const snap = hudHandles.sandbox.getRenderSnapshot();
-        const curY = Math.max(
-          sampleTerrainElevation(snap.player.x, snap.player.z),
-          snap.player.y
-        );
+        const curY = Math.max(walkY, snap.player.y);
         subjectPos.set(snap.player.x, curY, snap.player.z);
         if (dt > 0.0001) {
           subjectVel.copy(subjectPos).sub(prevSubjectPos).divideScalar(dt);
@@ -380,10 +511,11 @@ async function boot(): Promise<void> {
           subjectPosition: subjectPos,
           subjectVelocity: subjectVel,
           subjectYawRad: snap.player.yawRad,
-          isDriving: driving,
-          sampleGroundY: sampleTerrainElevation,
+          isDriving: driving || onTransit,
+          sampleGroundY: sampleWalkableY,
           walkCadence: !driving && !onTransit && horizSpeed > 0.4 ? 1 : 0,
         });
+        hudHandles.refresh();
       });
     }
   } else {

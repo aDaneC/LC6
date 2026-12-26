@@ -42,19 +42,43 @@ test(`Interactive Gameplay E2E [${machine.toUpperCase()} / ${quality.toUpperCase
   const beforeWalk = await getSnap();
   expect(beforeWalk.currentAddress).toBe('1 Dorritt Street, Lane Cove NSW 2066');
 
-  // 1. Hold W to walk down Dorritt Street
+  // 1. Hold W across real animation frames to walk down Dorritt Street
   await page.keyboard.down('w');
-  await page.waitForTimeout(350);
+  await page.evaluate(
+    () =>
+      new Promise<void>((resolve) => {
+        let frames = 0;
+        const step = () => {
+          frames += 1;
+          if (frames >= 12) resolve();
+          else requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      })
+  );
   await page.keyboard.up('w');
   const afterWalk = await getSnap();
-  expect(Math.hypot(afterWalk.player.x - beforeWalk.player.x, afterWalk.player.z - beforeWalk.player.z)).toBeGreaterThan(0.2);
+  expect(
+    Math.hypot(afterWalk.player.x - beforeWalk.player.x, afterWalk.player.z - beforeWalk.player.z)
+  ).toBeGreaterThan(0.2);
 
-  // 2. Press F to enter the player-owned Tradie 4x4 Ute in 12 Dorritt St driveway, drive, then exit
+  // 2. Press F to enter the player-owned Tradie 4x4 Ute at 1 Dorritt St kerb, drive, then exit
   await page.keyboard.press('f');
   const inCar = await getSnap();
   expect(inCar.player.currentVehicleId).toBe('veh-player-dorritt-ute');
   await page.keyboard.down('w');
-  await page.waitForTimeout(300);
+  await page.evaluate(
+    () =>
+      new Promise<void>((resolve) => {
+        let frames = 0;
+        const step = () => {
+          frames += 1;
+          if (frames >= 12) resolve();
+          else requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      })
+  );
   await page.keyboard.up('w');
   await page.keyboard.press('f');
   const exitedCar = await getSnap();
