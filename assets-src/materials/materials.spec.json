@@ -1,0 +1,192 @@
+[
+  {
+    "id": "mat_hawkesbury_sandstone",
+    "label": "Hawkesbury Sandstone (Weathered Sedimentary)",
+    "resolution": 2048,
+    "detailResolution": 512,
+    "tilingMeters": [
+      2.0,
+      2.0
+    ],
+    "microDetailTiling": 8.0,
+    "normalScale": 0.9,
+    "shaderHint": "triplanar-sandstone",
+    "doubleSided": false,
+    "sss": false,
+    "maps": {
+      "albedo": "materials/mat_hawkesbury_sandstone/albedo.png",
+      "normal": "materials/mat_hawkesbury_sandstone/normal.png",
+      "orm": "materials/mat_hawkesbury_sandstone/orm.png",
+      "detailNormal": "materials/mat_hawkesbury_sandstone/detail_normal.png"
+    }
+  },
+  {
+    "id": "mat_sydney_asphalt_wet",
+    "label": "Sydney Wet Asphalt & Puddle Mask",
+    "resolution": 2048,
+    "detailResolution": 512,
+    "tilingMeters": [
+      3.0,
+      3.0
+    ],
+    "microDetailTiling": 10.0,
+    "normalScale": 0.85,
+    "shaderHint": "wet-asphalt-puddle",
+    "doubleSided": false,
+    "sss": false,
+    "maps": {
+      "albedo": "materials/mat_sydney_asphalt_wet/albedo.png",
+      "normal": "materials/mat_sydney_asphalt_wet/normal.png",
+      "orm": "materials/mat_sydney_asphalt_wet/orm.png",
+      "detailNormal": "materials/mat_sydney_asphalt_wet/detail_normal.png"
+    }
+  },
+  {
+    "id": "mat_federation_red_brick",
+    "label": "Federation Red Brick (Lower North Shore 1920s)",
+    "resolution": 2048,
+    "detailResolution": 512,
+    "tilingMeters": [
+      2.0,
+      2.0
+    ],
+    "microDetailTiling": 8.0,
+    "normalScale": 1.0,
+    "shaderHint": "standard-pbr",
+    "doubleSided": false,
+    "sss": false,
+    "maps": {
+      "albedo": "materials/mat_federation_red_brick/albedo.png",
+      "normal": "materials/mat_federation_red_brick/normal.png",
+      "orm": "materials/mat_federation_red_brick/orm.png",
+      "detailNormal": "materials/mat_federation_red_brick/detail_normal.png"
+    }
+  },
+  {
+    "id": "mat_terracotta_roof_tile",
+    "label": "Sydney Marseilles Terracotta Roof Tile",
+    "resolution": 2048,
+    "detailResolution": 512,
+    "tilingMeters": [
+      1.8,
+      1.8
+    ],
+    "microDetailTiling": 6.0,
+    "normalScale": 1.0,
+    "shaderHint": "standard-pbr",
+    "doubleSided": false,
+    "sss": false,
+    "maps": {
+      "albedo": "materials/mat_terracotta_roof_tile/albedo.png",
+      "normal": "materials/mat_terracotta_roof_tile/normal.png",
+      "orm": "materials/mat_terracotta_roof_tile/orm.png",
+      "detailNormal": "materials/mat_terracotta_roof_tile/detail_normal.png"
+    }
+  },
+  {
+    "id": "mat_colorbond_corrugated",
+    "label": "Colorbond Corrugated Iron (Monument)",
+    "resolution": 2048,
+    "detailResolution": 512,
+    "tilingMeters": [
+      1.5,
+      1.5
+    ],
+    "microDetailTiling": 6.0,
+    "normalScale": 1.0,
+    "shaderHint": "metallic-roof",
+    "doubleSided": false,
+    "sss": false,
+    "maps": {
+      "albedo": "materials/mat_colorbond_corrugated/albedo.png",
+      "normal": "materials/mat_colorbond_corrugated/normal.png",
+      "orm": "materials/mat_colorbond_corrugated/orm.png",
+      "detailNormal": "materials/mat_colorbond_corrugated/detail_normal.png"
+    }
+  },
+  {
+    "id": "mat_canopy_timber_batten",
+    "label": "The Canopy Spotted Gum Timber Batten",
+    "resolution": 2048,
+    "detailResolution": 512,
+    "tilingMeters": [
+      2.0,
+      2.0
+    ],
+    "microDetailTiling": 8.0,
+    "normalScale": 0.95,
+    "shaderHint": "standard-pbr",
+    "doubleSided": false,
+    "sss": false,
+    "maps": {
+      "albedo": "materials/mat_canopy_timber_batten/albedo.png",
+      "normal": "materials/mat_canopy_timber_batten/normal.png",
+      "orm": "materials/mat_canopy_timber_batten/orm.png",
+      "detailNormal": "materials/mat_canopy_timber_batten/detail_normal.png"
+    }
+  },
+  {
+    "id": "mat_concrete_paver_plaza",
+    "label": "Lane Cove Plaza Honed Concrete Pavers",
+    "resolution": 2048,
+    "detailResolution": 512,
+    "tilingMeters": [
+      2.4,
+      2.4
+    ],
+    "microDetailTiling": 8.0,
+    "normalScale": 0.85,
+    "shaderHint": "standard-pbr",
+    "doubleSided": false,
+    "sss": false,
+    "maps": {
+      "albedo": "materials/mat_concrete_paver_plaza/albedo.png",
+      "normal": "materials/mat_concrete_paver_plaza/normal.png",
+      "orm": "materials/mat_concrete_paver_plaza/orm.png",
+      "detailNormal": "materials/mat_concrete_paver_plaza/detail_normal.png"
+    }
+  },
+  {
+    "id": "mat_eucalyptus_bark",
+    "label": "Sydney Eucalyptus / Turpentine Gum Bark",
+    "resolution": 2048,
+    "detailResolution": 512,
+    "tilingMeters": [
+      1.5,
+      2.5
+    ],
+    "microDetailTiling": 8.0,
+    "normalScale": 1.0,
+    "shaderHint": "standard-pbr",
+    "doubleSided": false,
+    "sss": false,
+    "maps": {
+      "albedo": "materials/mat_eucalyptus_bark/albedo.png",
+      "normal": "materials/mat_eucalyptus_bark/normal.png",
+      "orm": "materials/mat_eucalyptus_bark/orm.png",
+      "detailNormal": "materials/mat_eucalyptus_bark/detail_normal.png"
+    }
+  },
+  {
+    "id": "mat_gum_foliage_sss",
+    "label": "Peppermint & Turpentine Gum Foliage (SSS)",
+    "resolution": 2048,
+    "detailResolution": 512,
+    "tilingMeters": [
+      1.0,
+      1.0
+    ],
+    "microDetailTiling": 4.0,
+    "normalScale": 0.8,
+    "shaderHint": "foliage-sss",
+    "doubleSided": true,
+    "sss": true,
+    "maps": {
+      "albedo": "materials/mat_gum_foliage_sss/albedo.png",
+      "normal": "materials/mat_gum_foliage_sss/normal.png",
+      "orm": "materials/mat_gum_foliage_sss/orm.png",
+      "detailNormal": "materials/mat_gum_foliage_sss/detail_normal.png"
+    },
+    "sssColor": "#7ea852"
+  }
+]

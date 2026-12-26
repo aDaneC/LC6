@@ -12,7 +12,7 @@
 ## Phase 1 (M1): Lane Cove GIS Truth, Dorritt Street & Village Backbone
 - [ ] `[ARI]` ELVIS 1m LiDAR DEM terrain pipeline + `lane-cove-2066.json` real addresses (`1–36 Dorritt St`, Pottery Green, Little St, Longueville Rd, Burns Bay Rd, Rosenthal Ave)
 - [ ] `[ARI]` LHD road splines, TfNSW bus stop coordinates, live GPS address HUD & Street View reference dossiers (`docs/world-survey/`)
-- [ ] `[SOL]` Master PBR surface libraries (Hawkesbury sandstone, worn asphalt, Federation red brick, terracotta tile, Colorbond iron) & terrain/road splat shaders
+- [x] `[SOL]` Master PBR surface libraries (Hawkesbury sandstone, worn asphalt, Federation red brick, terracotta tile, Colorbond iron) & terrain/road splat shaders
 
 ## Phase 2 (M2): AAA Photorealistic Look-Dev, Sydney Sky & Cinematic Camera
 - [ ] `[ARI]` 128m/256m chunk streamer, Rapier3D physics world & `quality=low` VRAM guardrails (`<= 384 MB`)

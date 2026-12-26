@@ -30,6 +30,38 @@ const P0_QA_CHECKPOINT: CameraCheckpoint = {
   weather: 'clear',
 };
 
+const P1_MATERIAL_CALIBRATION_CHECKPOINT: CameraCheckpoint = {
+  id: 'cam_p1_material_calibration',
+  label: 'Lane Cove Master 2K PBR Material Library Calibration Strip',
+  address: '12 Dorritt Street, Lane Cove NSW 2066',
+  position: [0.0, 2.45, 6.45],
+  target: [0.0, 0.48, -0.2],
+  fov: 38,
+  timeOfDay: 10.5,
+  weather: 'clear',
+};
+
+interface QaSceneSpec {
+  readonly checkpoint: CameraCheckpoint;
+  readonly assetUrl: string;
+  readonly landmark: string;
+}
+
+const DEFAULT_QA_SCENE: QaSceneSpec = {
+  checkpoint: P0_QA_CHECKPOINT,
+  assetUrl: '/assets/p0_lane_cove_plinth.glb',
+  landmark: 'Player Safehouse • Phase 0 PBR Harness',
+};
+
+const QA_SCENES: Record<string, QaSceneSpec> = {
+  cam_p0_dorritt_sandstone_plinth: DEFAULT_QA_SCENE,
+  cam_p1_material_calibration: {
+    checkpoint: P1_MATERIAL_CALIBRATION_CHECKPOINT,
+    assetUrl: '/assets/p1_lane_cove_material_calibration.glb',
+    landmark: 'Master 2K PBR Material Library • Look-Dev Strip (9 Materials)',
+  },
+};
+
 async function boot(): Promise<void> {
   const params = new URLSearchParams(window.location.search);
   const qaMode = params.get('qa') === '1';
@@ -50,11 +82,16 @@ async function boot(): Promise<void> {
   if (!viewport) throw new Error('Missing #viewport element');
 
   const addressEl = document.getElementById('hud-address');
+  const landmarkEl = document.getElementById('hud-landmark');
   const tierEl = document.getElementById('hud-tier');
   const camEl = document.getElementById('hud-camera');
   const statusEl = document.getElementById('hud-status');
 
+  const requestedCam = params.get('cam') || 'cam_p0_dorritt_sandstone_plinth';
+  const sceneSpec = QA_SCENES[requestedCam] ?? DEFAULT_QA_SCENE;
+
   if (addressEl) addressEl.textContent = addressText;
+  if (landmarkEl) landmarkEl.textContent = sceneSpec.landmark;
   if (tierEl) tierEl.textContent = `${machine.toUpperCase()} • ${qualityTier.toUpperCase()}`;
 
   const engine = new CoveEngine({
@@ -65,11 +102,11 @@ async function boot(): Promise<void> {
   });
 
   if (qaMode) {
-    engine.applyCheckpoint(P0_QA_CHECKPOINT);
-    if (camEl) camEl.textContent = `CAM: QA-LOCKED (${P0_QA_CHECKPOINT.id})`;
+    engine.applyCheckpoint(sceneSpec.checkpoint);
+    if (camEl) camEl.textContent = `CAM: QA-LOCKED (${sceneSpec.checkpoint.id})`;
   }
 
-  await engine.loadCustomModel('/assets/p0_lane_cove_plinth.glb');
+  await engine.loadCustomModel(sceneSpec.assetUrl);
 
   const audit = engine.auditScenePrimitives();
   if (audit.bannedPrimitivesFound > 0) {
