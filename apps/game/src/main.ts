@@ -1,4 +1,4 @@
-import { CoveEngine } from '@cove-vi/engine';
+import { CoveEngine, type CinematicShotRig } from '@cove-vi/engine';
 import {
   resolveQualityTier,
   type CameraCheckpoint,
@@ -116,9 +116,25 @@ async function boot(): Promise<void> {
         : sceneSpec.checkpoint.weather,
   };
 
+  const rigParam = params.get('rig') as CinematicShotRig | null;
+  const validRig: CinematicShotRig | undefined =
+    rigParam === 'low-kerbside-track' ||
+    rigParam === 'telephoto-bokeh' ||
+    rigParam === 'wheel-arch-chase' ||
+    rigParam === 'aerial-crane-glide'
+      ? rigParam
+      : undefined;
+  const enableDoF = params.get('dof') === '1';
+
   if (qaMode) {
-    engine.applyCheckpoint(resolvedCheckpoint);
-    if (camEl) camEl.textContent = `CAM: QA-LOCKED (${resolvedCheckpoint.id})`;
+    engine.applyCheckpoint(resolvedCheckpoint, {
+      rig: validRig,
+      enableDoF: enableDoF || Boolean(validRig),
+    });
+    if (camEl) {
+      const rigTag = validRig ? ` • ${validRig.toUpperCase()} DoF` : '';
+      camEl.textContent = `CAM: QA-LOCKED (${resolvedCheckpoint.id}${rigTag})`;
+    }
   } else {
     engine.setEnvironment({
       timeOfDay: resolvedCheckpoint.timeOfDay,
@@ -148,9 +164,21 @@ async function boot(): Promise<void> {
   }
 
   window.addEventListener('keydown', (e) => {
-    if (e.key.toLowerCase() === 'c') {
+    const key = e.key.toLowerCase();
+    if (key === 'c') {
       const next = engine.director.cycleMode();
-      if (camEl) camEl.textContent = `CAM: ${next.toUpperCase()} (Press C)`;
+      if (camEl) camEl.textContent = `CAM: ${next.toUpperCase()} (C: Mode • V: Rig • P: Photo)`;
+    } else if (key === 'v') {
+      const rig = engine.director.cycleAutoShotRig();
+      if (camEl) camEl.textContent = `CAM: AUTO-DIRECTOR [${rig.toUpperCase()}]`;
+    } else if (key === 'p') {
+      const photo = engine.director.togglePhotoMode();
+      const s = engine.director.getPhotoModeSettings();
+      if (camEl) {
+        camEl.textContent = photo
+          ? `PHOTO MODE • ${s.focalLengthMm}mm f/${s.fStop.toFixed(1)}`
+          : `CAM: ${engine.director.getMode().toUpperCase()} (C: Mode • V: Rig • P: Photo)`;
+      }
     }
   });
 }

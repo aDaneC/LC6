@@ -177,13 +177,23 @@ export class CoveEngine {
     };
   }
 
-  public applyCheckpoint(cp: CameraCheckpoint): void {
-    this.director.applyCheckpoint(cp);
+  public applyCheckpoint(
+    cp: CameraCheckpoint,
+    options?: {
+      readonly rig?: import('./camera/CinematicCameraDirector.js').CinematicShotRig;
+      readonly enableDoF?: boolean;
+      readonly focalLengthMm?: number;
+      readonly fStop?: number;
+    }
+  ): void {
+    this.director.applyCheckpoint(cp, options);
     this.setEnvironment({ timeOfDay: cp.timeOfDay, weather: cp.weather });
+    this.coveRenderer.setDoF(this.director.getDoFParameters());
   }
 
   public renderWarmupFrames(count = 5): void {
     if (!this.initialized) return;
+    this.coveRenderer.setDoF(this.director.getDoFParameters());
     for (let i = 0; i < count; i += 1) {
       this.coveRenderer.render(this.scene, this.director.camera);
     }
@@ -203,6 +213,7 @@ export class CoveEngine {
       this.lastFrameMs = this.lastFrameMs * 0.85 + dtMs * 0.15;
 
       this.director.update(dtMs / 1000, this.qaMode);
+      this.coveRenderer.setDoF(this.director.getDoFParameters());
       this.coveRenderer.render(this.scene, this.director.camera);
 
       this.rafId = requestAnimationFrame(tick);

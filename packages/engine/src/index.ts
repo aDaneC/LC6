@@ -1,5 +1,13 @@
 export { CoveEngine, type CoveEngineOptions } from './CoveEngine.js';
-export { CinematicCameraDirector } from './camera/CinematicCameraDirector.js';
+export {
+  CinematicCameraDirector,
+  computeOpticalDoF,
+  focalLengthToVerticalFov,
+  type CameraMotionInput,
+  type CinematicShotRig,
+  type PhotoModeSettings,
+  type ThirdPersonFraming,
+} from './camera/CinematicCameraDirector.js';
 export {
   CoveRenderer,
   SydneyAtmosphere,

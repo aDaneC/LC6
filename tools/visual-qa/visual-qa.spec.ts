@@ -41,6 +41,12 @@ const CASES: readonly VisualQaCase[] = [
     fileSlug: `p2_${machine}_${quality}_dorritt_dusk_rain`,
     minMeshes: 1,
   },
+  {
+    label: 'P2 — Cinematic 95mm Telephoto Bokeh DoF (Auto-Director Rig)',
+    query: `/?qa=1&machine=${machine}&quality=${quality}&cam=cam_p0_dorritt_sandstone_plinth&tod=17.35&weather=clear&rig=telephoto-bokeh&dof=1`,
+    fileSlug: `p2_${machine}_${quality}_telephoto_bokeh_dof`,
+    minMeshes: 1,
+  },
 ];
 
 async function runVisualQaCase(page: Page, spec: VisualQaCase): Promise<void> {
