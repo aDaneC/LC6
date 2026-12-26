@@ -10,6 +10,7 @@ import {
   findAddressById,
   findNearestAddress,
   formatStreetAddress,
+  getEnterableInteriors,
   queryWaterAt,
   sampleTerrainElevation,
   type LaneCoveParcelRecord,
@@ -60,6 +61,9 @@ export interface SandboxRenderSnapshot {
     readonly cashAud: number;
     readonly opalBalanceAud: number;
     readonly heldProp: string | null;
+    readonly currentVehicleId: string | null;
+    readonly currentTransitServiceId: string | null;
+    readonly activeWeaponId: string;
   };
   readonly currentAddress: string;
   readonly nearestParcel: LaneCoveParcelRecord;
@@ -184,8 +188,210 @@ export class SandboxGameController {
     return this.ecs.step(frameDeltaSeconds);
   }
 
+  public applyControlInput(
+    input: {
+      forward: number;
+      strafe: number;
+      sprint: boolean;
+      handbrake: boolean;
+      isRaining?: boolean;
+    },
+    dtSeconds: number
+  ): void {
+    if (this.player.state.currentVehicleId) {
+      const vid = this.player.state.currentVehicleId;
+      this.vehicles.stepDriving(
+        vid,
+        {
+          throttle: input.forward,
+          steer: -input.strafe,
+          handbrake: input.handbrake,
+          isRaining: Boolean(input.isRaining),
+        },
+        dtSeconds
+      );
+      const veh = this.vehicles.getVehicle(vid);
+      if (veh) {
+        veh.y = sampleTerrainElevation(veh.x, veh.z);
+        this.player.state.x = veh.x;
+        this.player.state.y = veh.y + 0.9;
+        this.player.state.z = veh.z;
+        this.player.state.yawRad = veh.headingRad;
+        this.player.state.posture = 'driving';
+        const rpm = 900 + Math.abs(veh.speedMs) * 185;
+        this.audio.setVehicleEngineRpm(rpm, true);
+      }
+      return;
+    }
+
+    if (this.player.state.currentTransitServiceId) {
+      return;
+    }
+
+    this.player.moveOnFoot(input.forward, input.strafe, input.sprint, dtSeconds);
+    const water = queryWaterAt(this.player.state.x, this.player.state.z);
+    if (water && water.depthM >= 1.2) {
+      this.player.state.y = water.surfaceY;
+      this.player.state.posture = 'swimming';
+    } else {
+      this.player.state.y = sampleTerrainElevation(
+        this.player.state.x,
+        this.player.state.z
+      );
+    }
+  }
+
+  /**
+   * Press F: Enter/exit nearest vehicle OR tap Opal & board/alight nearest TfNSW Bus/Ferry.
+   */
+  public enterOrExitNearestVehicleOrTransit(): string {
+    if (this.player.state.currentVehicleId) {
+      const vid = this.player.state.currentVehicleId;
+      const veh = this.vehicles.getVehicle(vid);
+      this.player.state.currentVehicleId = null;
+      this.player.state.posture = 'standing';
+      if (veh) {
+        this.player.state.x = veh.x + 2.2;
+        this.player.state.y = sampleTerrainElevation(this.player.state.x, this.player.state.z);
+      }
+      this.audio.setVehicleEngineRpm(800, false);
+      return `Exited ${veh?.spec.displayName ?? 'vehicle'}`;
+    }
+
+    if (this.player.state.currentTransitServiceId) {
+      const sid = this.player.state.currentTransitServiceId;
+      const alighted = this.transit.alightService(sid);
+      if (alighted.alighted) {
+        this.player.state.currentTransitServiceId = null;
+        this.player.state.posture = 'standing';
+        this.audio.playOpalTapBeep();
+        return `Tapped off Opal & alighted at ${alighted.stopName}`;
+      }
+      this.transit.pressStopBell(sid);
+      this.audio.playBusStopBell();
+      return 'Stop bell pressed — alighting at next stop';
+    }
+
+    // Check nearby open-door TfNSW bus/ferry within 22m
+    for (const svc of this.transit.getServices()) {
+      const dist = Math.hypot(svc.x - this.player.state.x, svc.z - this.player.state.z);
+      if (dist <= 22 && svc.doorsOpen) {
+        const res = this.transit.boardService(
+          svc.serviceId,
+          true,
+          this.player.state.opalBalanceAud
+        );
+        if (res.success) {
+          this.player.state.opalBalanceAud = Number(
+            (this.player.state.opalBalanceAud - res.fareChargedAud).toFixed(2)
+          );
+          this.player.state.currentTransitServiceId = svc.serviceId;
+          this.player.state.posture = 'riding-transit';
+          this.audio.playOpalTapBeep();
+          return res.message;
+        }
+      }
+    }
+
+    // Check nearest parked vehicle within 14m
+    let bestVeh = null;
+    let bestDist = 14;
+    for (const v of this.vehicles.getAllVehicles()) {
+      const dist = Math.hypot(v.x - this.player.state.x, v.z - this.player.state.z);
+      if (dist < bestDist) {
+        bestDist = dist;
+        bestVeh = v;
+      }
+    }
+
+    if (bestVeh) {
+      const method = bestVeh.ownedByPlayer ? 'unlock-owned' : 'break-window-alarm';
+      const entry = this.vehicles.attemptEnterVehicle(bestVeh.id, 'player', method);
+      if (entry.entered) {
+        this.player.state.currentVehicleId = bestVeh.id;
+        this.player.state.posture = 'driving';
+        this.audio.setVehicleEngineRpm(1100, true);
+        if (entry.witnessAlertRadiusM > 0) {
+          this.npcs.notifyCrimeNoise(bestVeh.x, bestVeh.z, entry.witnessAlertRadiusM, 1);
+        }
+        return `Entered ${bestVeh.spec.displayName}${entry.triggeredAlarm ? ' (ALARM!)' : ''}`;
+      }
+    }
+
+    return 'No vehicle or open bus doors nearby';
+  }
+
+  /**
+   * Press E: Context-sensitive real-life interaction (interior venue activity or NPC greeting).
+   */
+  public interactContext(): string {
+    const interiors = getEnterableInteriors();
+    for (const z of interiors) {
+      const dist = Math.hypot(
+        z.entryPosition[0] - this.player.state.x,
+        z.entryPosition[2] - this.player.state.z
+      );
+      if (dist <= z.triggerRadiusM + 4) {
+        const act: EverydayActivityId =
+          z.category === 'safehouse'
+            ? 'sleep_advance_time'
+            : z.category === 'pub'
+              ? 'order_schooner_and_meal'
+              : z.category === 'aquatic'
+                ? 'swim_50m_laps'
+                : 'order_flat_white';
+        const out = this.runActivity(act);
+        if (out.success) this.audio.playCoffeeChime();
+        return out.summary;
+      }
+    }
+
+    for (const npc of this.npcs.getNpcs()) {
+      const dist = Math.hypot(npc.x - this.player.state.x, npc.z - this.player.state.z);
+      if (dist <= 12) {
+        return this.npcs.interactWithNpc(npc.id, 'greet').dialogue;
+      }
+    }
+
+    const out = this.runActivity('order_flat_white');
+    if (out.success) this.audio.playCoffeeChime();
+    return out.summary;
+  }
+
+  public fireActiveWeapon(): string {
+    const yaw = this.player.state.yawRad;
+    const spec = this.weapons.getActiveWeapon();
+    const res = this.weapons.fireShot(
+      this.physics,
+      [this.player.state.x, this.player.state.y + 1.55, this.player.state.z],
+      [Math.sin(yaw), 0, Math.cos(yaw)]
+    );
+    if (!res.fired) return `${spec.name}: Out of ammo!`;
+
+    this.audio.playGunshot(spec.slot === 'heavy-boot');
+    const prevStars = this.npcs.getWantedStatus().stars;
+    const witnesses = this.npcs.notifyCrimeNoise(
+      this.player.state.x,
+      this.player.state.z,
+      res.noiseRadiusM,
+      2
+    );
+    const nextStars = this.npcs.getWantedStatus().stars;
+    if (nextStars > prevStars) {
+      this.audio.playPoliceSirenPulse();
+      this.phone.publishWitnessViralPost(
+        this.getRenderSnapshot().currentAddress,
+        `Shots heard near ${this.getRenderSnapshot().currentAddress} — NSW Police responding!`,
+        nextStars
+      );
+    }
+    return `Fired ${spec.name} (${res.ammoRemaining} left${witnesses > 0 ? `, ${witnesses} witness` : ''})`;
+  }
+
   public runActivity(activity: EverydayActivityId): ActivityOutcome {
-    return performEverydayActivity(this.player, activity);
+    const out = performEverydayActivity(this.player, activity);
+    if (out.success) this.audio.playCoffeeChime();
+    return out;
   }
 
   public saveProgress(): boolean {
@@ -214,6 +420,9 @@ export class SandboxGameController {
         cashAud: this.player.state.cashAud,
         opalBalanceAud: this.player.state.opalBalanceAud,
         heldProp: this.player.state.heldProp,
+        currentVehicleId: this.player.state.currentVehicleId,
+        currentTransitServiceId: this.player.state.currentTransitServiceId,
+        activeWeaponId: this.weapons.getActiveWeapon().id,
       },
       currentAddress: formatStreetAddress(nearestParcel),
       nearestParcel,

@@ -2,8 +2,16 @@ import {
   LANE_COVE_STREET_RACES,
   LANE_COVE_WEAPON_CATALOG,
   SandboxGameController,
+  type SandboxRenderSnapshot,
 } from '@cove-vi/gameplay';
 import type { QualityTier } from '@cove-vi/shared';
+import { LANE_COVE_OSM } from '@cove-vi/world-data';
+
+declare global {
+  interface Window {
+    __SANDBOX_STATE__?: () => SandboxRenderSnapshot;
+  }
+}
 
 export interface SandboxHudHandles {
   readonly sandbox: SandboxGameController;
@@ -11,18 +19,18 @@ export interface SandboxHudHandles {
 }
 
 /**
- * ARI-owned Interactive Diegetic HUD & Live Simulation Bridge (`apps/game/src/ui/`).
+ * ARI-owned Interactive Diegetic HUD, Real-OSM Radar Minimap & Controls (`apps/game/src/ui/`).
  * - In `?qa=1` mode: keeps the frame completely clean & deterministic for Playwright baselines.
- * - In interactive mode: ticks `SandboxGameController` at 60 Hz and provides live Lane Cove
- *   GPS minimap, tabbed CoveLife Smartphone (`P`), Radial Weapon Wheel (`Tab`), Radio (`R`),
- *   and quick real-life actions (`E`).
+ * - In interactive mode: full WASD walk/drive controls, F enter/exit car or Opal-board Busways,
+ *   E contextual interact, X fire weapon, P CoveLife Smartphone, Tab Weapon Wheel, R Radio,
+ *   plus live SVG Radar rendering REAL OpenStreetMap Lane Cove road curves & building footprints!
  */
 export function mountLiveSandboxHud(
   qualityTier: QualityTier,
   qaMode: boolean
 ): SandboxHudHandles {
   const sandbox = new SandboxGameController(qualityTier);
-  const snap = sandbox.getRenderSnapshot();
+  window.__SANDBOX_STATE__ = () => sandbox.getRenderSnapshot();
 
   const addressEl = document.getElementById('hud-address');
   const landmarkEl = document.getElementById('hud-landmark');
@@ -36,8 +44,13 @@ export function mountLiveSandboxHud(
       const busSummary = nextBus
         ? `Route ${nextBus.routeNumber} in ${nextBus.minutesUntilArrival}m`
         : 'TfNSW Live';
+      const modeTag = s.player.currentVehicleId
+        ? ' • DRIVING'
+        : s.player.currentTransitServiceId
+          ? ' • ON BUS'
+          : '';
       const stars = s.wanted.stars > 0 ? ` • ${'★'.repeat(s.wanted.stars)}` : '';
-      landmarkEl.textContent = `${s.nearestParcel.landmarkName ?? 'Lane Cove Village'} • ${busSummary} • Cash $${s.player.cashAud.toFixed(0)} • Opal $${s.player.opalBalanceAud.toFixed(2)}${stars}`;
+      landmarkEl.textContent = `${s.nearestParcel.landmarkName ?? 'Lane Cove Village'} • ${busSummary} • Cash $${s.player.cashAud.toFixed(0)} • Opal $${s.player.opalBalanceAud.toFixed(2)}${modeTag}${stars}`;
     }
   };
 
@@ -47,7 +60,7 @@ export function mountLiveSandboxHud(
     return { sandbox, dispose: () => {} };
   }
 
-  // Interactive Mode: Live Smartphone OS Drawer (P) + Weapon Wheel (Tab) + Minimap Radar
+  // Interactive Mode: Live Smartphone OS Drawer (P) + Weapon Wheel (Tab) + Real-OSM Minimap Radar
   const phoneDrawer = document.createElement('div');
   phoneDrawer.id = 'cove-phone-drawer';
   phoneDrawer.style.cssText =
@@ -57,7 +70,7 @@ export function mountLiveSandboxHud(
   const minimap = document.createElement('div');
   minimap.id = 'cove-minimap';
   minimap.style.cssText =
-    'position:fixed;left:24px;bottom:74px;width:170px;height:124px;background:rgba(12,18,26,0.78);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.16);border-radius:12px;padding:8px;color:#dce7f5;font-size:10px;pointer-events:none;z-index:15;';
+    'position:fixed;left:24px;bottom:74px;width:196px;height:142px;background:rgba(12,18,26,0.82);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.16);border-radius:12px;padding:8px;color:#dce7f5;font-size:10px;pointer-events:none;z-index:15;';
   document.body.appendChild(minimap);
 
   let weaponWheelVisible = false;
@@ -71,19 +84,46 @@ export function mountLiveSandboxHud(
     const s = sandbox.getRenderSnapshot();
     const px = s.player.x;
     const pz = s.player.z;
+    const scale = 0.34;
+    const cx = 90;
+    const cy = 58;
+    const toMap = (wx: number, wz: number): [number, number] => [
+      cx + (wx - px) * scale,
+      cy + (wz - pz) * scale,
+    ];
+
+    // Draw real OpenStreetMap curved Lane Cove road polylines within radar radius
+    const roadPaths: string[] = [];
+    for (const r of LANE_COVE_OSM.roads) {
+      if (r.highway === 'footway') continue;
+      const first = r.pointsXZ[0];
+      if (!first || Math.hypot(first[0] - px, first[1] - pz) > 360) continue;
+      const d = r.pointsXZ
+        .map(([rx, rz], i) => {
+          const [mx, my] = toMap(rx, rz);
+          return `${i === 0 ? 'M' : 'L'}${mx.toFixed(1)},${my.toFixed(1)}`;
+        })
+        .join(' ');
+      const stroke = r.name === 'Dorritt Street' ? '#f5b95b' : 'rgba(200,220,245,0.34)';
+      roadPaths.push(`<path d="${d}" fill="none" stroke="${stroke}" stroke-width="${r.name === 'Dorritt Street' ? 2.2 : 1.3}"/>`);
+    }
+
     const mapDot = (wx: number, wz: number, color: string, r = 3) => {
-      const mx = Math.max(6, Math.min(148, 77 + (wx - px) * 0.22));
-      const my = Math.max(6, Math.min(92, 49 + (wz - pz) * 0.22));
+      const [mx, my] = toMap(wx, wz);
+      if (mx < 2 || mx > 178 || my < 2 || my > 114) return '';
       return `<circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="${r}" fill="${color}"/>`;
     };
+
+    const vehDots = s.vehicles.map((v) => mapDot(v.x, v.z, '#e2e8f0', 2.4)).join('');
     const busDots = s.transitServices
       .filter((b) => b.mode === 'bus')
-      .map((b) => mapDot(b.x, b.z, '#4dc3ff', 3.5))
+      .map((b) => mapDot(b.x, b.z, '#4dc3ff', 3.4))
       .join('');
     const npcDots = s.npcs.map((n) => mapDot(n.x, n.z, '#9de3b0', 2)).join('');
     const wp = sandbox.phone.activeWaypoint;
     const wpDot = wp ? mapDot(wp.destination[0], wp.destination[2], '#f5b95b', 4) : '';
-    minimap.innerHTML = `<div style="display:flex;justify-content:space-between;margin-bottom:4px;opacity:.8"><span>LANE COVE RADAR</span><span>${s.chunks.activeCount} chunks</span></div><svg width="154" height="96" viewBox="0 0 154 96" style="background:rgba(255,255,255,0.05);border-radius:8px">${npcDots}${busDots}${wpDot}<circle cx="77" cy="49" r="4" fill="#ffffff" stroke="#f5b95b" stroke-width="1.5"/></svg>`;
+
+    minimap.innerHTML = `<div style="display:flex;justify-content:space-between;margin-bottom:4px;opacity:.85"><span>OSM LANE COVE RADAR</span><span>${s.chunks.activeCount} ch • WASD/F/E/P</span></div><svg width="180" height="114" viewBox="0 0 180 114" style="background:rgba(255,255,255,0.05);border-radius:8px;overflow:hidden">${roadPaths.join('')}${vehDots}${npcDots}${busDots}${wpDot}<circle cx="${cx}" cy="${cy}" r="4" fill="#ffffff" stroke="#f5b95b" stroke-width="1.6"/></svg>`;
   };
 
   const renderWeaponWheel = () => {
@@ -131,7 +171,7 @@ export function mountLiveSandboxHud(
         <input id="cove-gps-input" placeholder="GPS Address (e.g. 18 Dorritt St, The Longy)" style="flex:1;padding:5px 8px;border-radius:6px;border:1px solid rgba(255,255,255,0.2);background:rgba(0,0,0,0.4);color:#fff;font-size:11px"/>
         <button id="cove-gps-go" style="padding:5px 8px;border-radius:6px;border:none;background:#f5b95b;color:#111;font-weight:700;cursor:pointer;font-size:11px">GPS</button>
       </div>
-      <div style="margin-top:6px;opacity:.85">${sandbox.phone.activeWaypoint ? `Waypoint: ${sandbox.phone.activeWaypoint.formattedAddress}` : 'No GPS waypoint set'}</div>
+      <div id="cove-gps-status" style="margin-top:6px;opacity:.85">${sandbox.phone.activeWaypoint ? `Waypoint: ${sandbox.phone.activeWaypoint.formattedAddress}` : 'No GPS waypoint set'}</div>
       <div style="margin-top:8px">${raceButtons}</div>
       <div style="margin-top:8px;display:flex;gap:6px">
         <button id="cove-act-coffee" style="flex:1;padding:5px;border-radius:6px;border:1px solid rgba(255,255,255,0.18);background:rgba(255,255,255,0.08);color:#fff;cursor:pointer;font-size:11px">Flat White ($5.50)</button>
@@ -165,8 +205,16 @@ export function mountLiveSandboxHud(
     });
   };
 
+  // Live WASD + Shift + Space keyboard state
+  const keys = new Set<string>();
+  const isTyping = (target: EventTarget | null) =>
+    target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement;
+
   const onKeyDown = (e: KeyboardEvent) => {
+    if (isTyping(e.target)) return;
     const k = e.key.toLowerCase();
+    keys.add(k);
+
     if (k === 'p') {
       sandbox.phone.toggleOpen();
       renderPhone();
@@ -174,26 +222,53 @@ export function mountLiveSandboxHud(
       e.preventDefault();
       weaponWheelVisible = !weaponWheelVisible;
       renderWeaponWheel();
+    } else if (k === 'f') {
+      const msg = sandbox.enterOrExitNearestVehicleOrTransit();
+      if (statusEl) statusEl.textContent = msg;
+      updateTopBanner();
+    } else if (k === 'e') {
+      const msg = sandbox.interactContext();
+      if (statusEl) statusEl.textContent = msg;
+      updateTopBanner();
+    } else if (k === 'x') {
+      const msg = sandbox.fireActiveWeapon();
+      if (statusEl) statusEl.textContent = msg;
+      updateTopBanner();
     } else if (k === 'r') {
       const st = sandbox.audio.cycleRadioStation();
       if (statusEl) statusEl.textContent = `RADIO: ${st.name} (${st.frequencyMHz})`;
       renderPhone();
-    } else if (k === 'e') {
-      const out = sandbox.runActivity('order_flat_white');
-      if (statusEl) statusEl.textContent = out.summary;
-      updateTopBanner();
     }
   };
+
+  const onKeyUp = (e: KeyboardEvent) => {
+    keys.delete(e.key.toLowerCase());
+  };
+
   window.addEventListener('keydown', onKeyDown);
+  window.addEventListener('keyup', onKeyUp);
 
   let lastTs = performance.now();
   const intervalId = window.setInterval(() => {
     const now = performance.now();
-    sandbox.step((now - lastTs) / 1000);
+    const dt = Math.min(0.1, (now - lastTs) / 1000);
     lastTs = now;
+
+    const forward = (keys.has('w') || keys.has('arrowup') ? 1 : 0) - (keys.has('s') || keys.has('arrowdown') ? 1 : 0);
+    const strafe = (keys.has('d') || keys.has('arrowright') ? 1 : 0) - (keys.has('a') || keys.has('arrowleft') ? 1 : 0);
+    sandbox.applyControlInput(
+      {
+        forward,
+        strafe,
+        sprint: keys.has('shift'),
+        handbrake: keys.has(' '),
+      },
+      dt
+    );
+    sandbox.step(dt);
     updateTopBanner();
     renderMinimap();
-  }, 250);
+  }, 50);
 
   renderMinimap();
 
@@ -202,6 +277,7 @@ export function mountLiveSandboxHud(
     dispose: () => {
       window.clearInterval(intervalId);
       window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('keyup', onKeyUp);
       phoneDrawer.remove();
       minimap.remove();
       weaponWheel.remove();

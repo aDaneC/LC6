@@ -50,4 +50,5 @@ export {
   LANE_COVE_RADIO_STATIONS,
   type RadioStationId,
   type RadioStation,
+  type SoundEffectId,
 } from './audio/SpatialAudioDirector.js';

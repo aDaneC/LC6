@@ -8,8 +8,10 @@ import {
 } from '../../packages/gameplay/src/index.js';
 import {
   LANE_COVE_ALL_ADDRESSES,
+  LANE_COVE_OSM,
   LANE_COVE_ROAD_GRAPH,
   findAddressById,
+  getOsmRoadsByName,
   queryWaterAt,
   sampleTerrainElevation,
 } from '../../packages/world-data/src/index.js';
@@ -89,5 +91,23 @@ describe('ARI-09: Unified 60Hz SandboxGameController & Render Snapshot Contract 
     expect(snap.transitServices.length).toBe(6);
     expect(snap.trafficCars.length).toBeGreaterThanOrEqual(20);
     expect(snap.npcs.length).toBe(6);
+
+    // Real OpenStreetMap footprints & road polylines for Dorritt St & Longueville Rd
+    expect(LANE_COVE_OSM.buildingCount).toBeGreaterThan(200);
+    expect(getOsmRoadsByName('Dorritt Street').length).toBeGreaterThan(0);
+    expect(getOsmRoadsByName('Longueville Road').length).toBeGreaterThan(0);
+
+    // Interactive enter/drive/exit Ute + Opal audio + weapon firing
+    const enterMsg = sandbox.enterOrExitNearestVehicleOrTransit();
+    expect(enterMsg).toContain('Tradie Dual-Cab 4x4 Ute');
+    sandbox.applyControlInput({ forward: 1, strafe: 0, sprint: false, handbrake: false }, 0.5);
+    const exitMsg = sandbox.enterOrExitNearestVehicleOrTransit();
+    expect(exitMsg).toContain('Exited');
+
+    sandbox.audio.playOpalTapBeep();
+    expect(sandbox.audio.getTelemetry().lastPlayedEffect).toBe('opal-tap');
+
+    const fireMsg = sandbox.fireActiveWeapon();
+    expect(fireMsg).toContain('Fired');
   });
 });
